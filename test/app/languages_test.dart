@@ -130,7 +130,6 @@ void main() {
   });
 
   test('clips still to record are named and not bundled yet', () {
-    expect(VoiceClips.pending, isNotEmpty);
     for (final id in VoiceClips.pending) {
       expect(VoiceClips.all, contains(id), reason: id);
       for (final language in AppLanguage.values.where((l) => l.voiced)) {

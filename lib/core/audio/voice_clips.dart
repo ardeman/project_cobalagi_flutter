@@ -169,20 +169,7 @@ abstract final class VoiceClips {
   /// Clips named here are not recorded yet. Playback skips a missing file,
   /// and a shipped language stays offered while only these are absent.
   /// Remove an id once its mp3 is in every voiced language.
-  static const pending = {
-    'tutorial_examples',
-    playGoalExamples,
-    'story_arrival_examples',
-    'story_arrival_examples_koba',
-    'story_thanks_examples',
-    sortSafe,
-    sortNotSafe,
-    sortKobaTries,
-    sortKobaWrong,
-    tourSortPicture,
-    tourSortSafe,
-    tourSortNot,
-  };
+  static const pending = <String>{};
 
   /// Clip id → ARB key.
   static final Map<String, String> all = {

@@ -361,7 +361,7 @@ VIDEO_FRAMES=1 flutter test tool/screenshots --update-goldens --plain-name 'vide
 
 ## Roadmap
 
-**Done:** the engine, picture blocks and typed code; the learning loop and the warm-up placement; ten planets in the released app (Warm-up, Directions, Step by step, Loops, Magic Block, Look ahead, Step Box, Fix it!, Until the flag, Otherwise) with "Watch me!" demos; hints, stickers, sound, music and Koba's voice; the Star fuel story; game controllers and folding phones; moving a child to another device with a progress file (parent area); releases on the App Store, Google Play (closed test, then production access) and GitHub. Teach Koba (learning from examples) is in the tree after Otherwise, with its sorting screen, and waits on voice clips and a device check before a release (see Next). The reasons behind each choice are in `AGENTS.md` → Decisions.
+**Done:** the engine, picture blocks and typed code; the learning loop and the warm-up placement; ten planets in the released app (Warm-up, Directions, Step by step, Loops, Magic Block, Look ahead, Step Box, Fix it!, Until the flag, Otherwise) with "Watch me!" demos; hints, stickers, sound, music and Koba's voice; the Star fuel story; game controllers and folding phones; moving a child to another device with a progress file (parent area); releases on the App Store, Google Play (closed test, then production access) and GitHub. Teach Koba (learning from examples) is in the tree after Otherwise, with its sorting screen and voiced clips (en/id/jv/su); it waits on a device check, store copy and a native word check before a release (see Next). The reasons behind each choice are in `AGENTS.md` → Decisions.
 
 ### Next: more platforms
 
@@ -408,11 +408,11 @@ Google Play warned that build 28 (2.10.0) is much bigger: about 31 MB to 41 MB f
 
 ### Next: Teach Koba before a release
 
-The planet is in the app (after Otherwise). The website and the store listings still describe the released ten planets. Before the release that ships Teach Koba:
+The planet is in the app (after Otherwise), with its sorting screen and voice clips for every voiced language (`VoiceClips.pending` is empty). The website and the store listings still describe the released ten planets. Before the release that ships Teach Koba:
 
-1. **Record the clips** named in `VoiceClips.pending` (Indonesian, Javanese, Sundanese and English). Drop an id from `pending` once every voiced language has the file. Do not add a silent placeholder.
-2. **Check the sorting screen** on a phone, upright and sideways, and on a half-folded phone: the pictures fit, a wrong bin shakes the picture back, "More pictures" then "Let's go", then the maze.
-3. **Check the words:** a native speaker reads the new lines in the regional ARB files.
+1. **Check the sorting screen** on a phone, upright and sideways, and on a half-folded phone: the pictures fit, a wrong bin shakes the picture back, "More pictures" then "Let's go", then the maze.
+2. **Check the words:** a native speaker reads the new lines in the regional ARB files.
+3. **Store and website:** say eleven coding planets (or twelve with Warm-up) in both listings and on the site, then bump and ship.
 
 ### Later
 
