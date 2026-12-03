@@ -3,7 +3,7 @@ description: "Coba Lagi: a coding-learning app for children."
 publish_to: 'none'
 
 # x.y.z+build → Android versionName+versionCode, iOS CFBundleShortVersionString+CFBundleVersion.
-version: 2.10.0+28
+version: 2.11.0+29
 
 environment:
   sdk: ^3.11.0

@@ -361,7 +361,7 @@ VIDEO_FRAMES=1 flutter test tool/screenshots --update-goldens --plain-name 'vide
 
 ## Roadmap
 
-**Done:** the engine, picture blocks and typed code; the learning loop and the warm-up placement; ten planets in the released app (Warm-up, Directions, Step by step, Loops, Magic Block, Look ahead, Step Box, Fix it!, Until the flag, Otherwise) with "Watch me!" demos; hints, stickers, sound, music and Koba's voice; the Star fuel story; game controllers and folding phones; moving a child to another device with a progress file (parent area); releases on the App Store, Google Play (closed test, then production access) and GitHub. Teach Koba (learning from examples) is in the tree after Otherwise, with its sorting screen and voiced clips (en/id/jv/su); it waits on a device check, store copy and a native word check before a release (see Next). The reasons behind each choice are in `AGENTS.md` → Decisions.
+**Done:** the engine, picture blocks and typed code; the learning loop and the warm-up placement; eleven planets (Warm-up, Directions, Step by step, Loops, Magic Block, Look ahead, Step Box, Fix it!, Until the flag, Otherwise, Teach Koba) with "Watch me!" demos; hints, stickers, sound, music and Koba's voice; the Star fuel story; game controllers and folding phones; moving a child to another device with a progress file (parent area); releases on the App Store, Google Play (closed test, then production access) and GitHub. Teach Koba ships in 2.11.0; a hand check on a real phone and a native word review of the new lines can still improve later builds (see Next). The reasons behind each choice are in `AGENTS.md` → Decisions.
 
 ### Next: more platforms
 
@@ -406,13 +406,10 @@ Google Play warned that build 28 (2.10.0) is much bigger: about 31 MB to 41 MB f
 1. **Smaller voice clips (done):** bundled clips are mono MP3 at 22.05 kHz and 32 kbps (`mp3_22050_32` in `tool/elevenlabs.json`). The API used to return 128 kbps and normalize stored 64 kbps; 32 kbps keeps the consonant band and about halves the voice download. `dart run tool/reencode_voice.dart` brings older clips in line. Listen to `play_how_to` in each language on a device. Play Asset Delivery per language is still the bigger fix, for Android only.
 2. **Memory:** once 2.10.0 is live, watch Play Console → Android vitals → Memory. If it is near a threshold, measure the heaviest screens (map sky, play world, story scenes) on a real phone: decode pictures at their shown size, free voice and music players when a screen closes. Recheck in January 2027 either way.
 
-### Next: Teach Koba before a release
-
-The planet is in the app (after Otherwise), with its sorting screen and voice clips for every voiced language (`VoiceClips.pending` is empty). Store and website copy name Teach Koba; re-upload the listings with the next release. Before that release:
+### Next: after Teach Koba ships
 
 1. **Check the sorting screen** on a real phone, upright and sideways, and on a half-folded phone: `test/features/examples/sorting_fit_test.dart` covers sizes in CI; still confirm by hand that a wrong bin shakes back, then "More pictures" / "Let's go", then the maze.
-2. **Check the words:** a native speaker reads the new lines in the regional ARB files.
-3. **Bump and ship:** raise the minor version, write changelogs, and upload the new store texts (and Duo screenshots when ready).
+2. **Check the words:** a native speaker reads the new Teach Koba lines in the regional ARB files.
 
 ### Later
 
