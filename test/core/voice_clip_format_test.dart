@@ -41,7 +41,10 @@ void main() {
         }
       }
     }
-    expect(clips, VoiceClips.all.length * languages.length);
+    // Pending clips are named but not bundled yet (Teach Koba).
+    final expected =
+        (VoiceClips.all.length - VoiceClips.pending.length) * languages.length;
+    expect(clips, expected);
     expect(bad, isEmpty);
   });
 }

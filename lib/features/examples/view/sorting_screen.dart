@@ -399,12 +399,25 @@ class _AskCard extends StatelessWidget {
   }
 }
 
-class _Bin extends StatelessWidget {
+class _Bin extends StatefulWidget {
   const _Bin({required this.safe, required this.clip, required this.words});
 
   final bool safe;
   final String clip;
   final String words;
+
+  @override
+  State<_Bin> createState() => _BinState();
+}
+
+class _BinState extends State<_Bin> {
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -413,16 +426,21 @@ class _Bin extends StatelessWidget {
     final state = sorting.state;
     final held = [
       for (final index in state.placed)
-        if (level.examples[index].safe == safe) level.examples[index].thing,
+        if (level.examples[index].safe == widget.safe)
+          level.examples[index].thing,
     ];
     final screen = context.findAncestorStateOfType<_SortingScreenState>()!;
-    final tint = safe ? const Color(0xFFC8E6C9) : const Color(0xFFFFE0B2);
+    final tint = widget.safe
+        ? const Color(0xFFC8E6C9)
+        : const Color(0xFFFFE0B2);
+    void listen() => screen._heard(widget.clip);
     return DragTarget<int>(
-      onAcceptWithDetails: (_) => sorting.place(safe),
+      onAcceptWithDetails: (_) => sorting.place(widget.safe),
       builder: (context, candidate, rejected) => FocusTap(
-        onTap: () => sorting.place(safe),
+        focusNode: _focus,
+        onTap: () => sorting.place(widget.safe),
         child: GlassSurface(
-          key: safe ? screen._safeKey : screen._notKey,
+          key: widget.safe ? screen._safeKey : screen._notKey,
           tint: candidate.isEmpty ? tint : const Color(0xFFFFF3C4),
           child: SizedBox.expand(
             child: Stack(
@@ -432,9 +450,11 @@ class _Bin extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        safe ? Icons.check_rounded : Icons.landscape_rounded,
+                        widget.safe
+                            ? Icons.check_rounded
+                            : Icons.landscape_rounded,
                         size: 36,
-                        color: safe
+                        color: widget.safe
                             ? const Color(0xFF2E7D32)
                             : const Color(0xFFEF6C00),
                       ),
@@ -451,10 +471,19 @@ class _Bin extends StatelessWidget {
                 Positioned(
                   top: 0,
                   right: 0,
-                  child: IconButton(
-                    tooltip: words,
-                    onPressed: () => screen._heard(clip),
-                    icon: const Icon(Icons.volume_up_rounded),
+                  // Menu only while this bin is highlighted, so two bins do
+                  // not fight over ☰.
+                  child: ListenableBuilder(
+                    listenable: _focus,
+                    builder: (context, _) => GamepadShortcut(
+                      button: PadButton.menu,
+                      onPressed: _focus.hasFocus ? listen : null,
+                      child: IconButton(
+                        tooltip: widget.words,
+                        onPressed: listen,
+                        icon: const Icon(Icons.volume_up_rounded),
+                      ),
+                    ),
                   ),
                 ),
               ],
