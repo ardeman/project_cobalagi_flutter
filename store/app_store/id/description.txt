@@ -3,7 +3,7 @@ Coba Lagi mengajak anak belajar dasar-dasar coding sambil bermain. Anak menyusun
 DIMULAI DENGAN PERMAINAN PEMANASAN
 Beberapa pertanyaan bergambar menemukan titik awal yang pas untuk anakmu: membaca, kiri dan kanan, pola, dan urutan. Rasanya seperti bermain, bukan ujian. Setelah itu, planet Pemanasan punya permainan ini dan lainnya, ditambah berhitung, warna, dan bentuk, untuk dimainkan dan dikuasai si kecil kapan saja.
 
-SEMBILAN PLANET CODING
+SEPULUH PLANET CODING
 • Arah: maju, belok kiri, belok kanan
 • Langkah demi langkah: menyusun urutan langkah yang tepat
 • Perulangan: memakai blok ulangi agar langkah lebih sedikit
@@ -13,6 +13,7 @@ SEMBILAN PLANET CODING
 • Perbaiki!: menemukan dan membetulkan blok yang belum pas
 • Sampai bendera: blok ulangi yang terus jalan sampai bendera
 • Kalau tidak: kalau jalannya kosong, melangkah; kalau tidak, belok
+• Ajar Koba: susun gambar aman dan tidak aman supaya Koba belajar apa yang dilihat mata
 Saat pertama kali, Koba menunjukkan fungsi tiap tombol dan blok. Setiap planet dimulai dengan contoh singkat yang menunjukkan idenya. Bintang di peta menunjukkan kemajuan anak di setiap planet. Pelajaran yang sudah selesai bisa dimainkan lagi dari planetnya, dan setiap planet serta permainan Pemanasan yang tuntas menambah stiker di buku stiker anak. Stiker planet berubah emas setelah semua bintangnya terkumpul.
 
 CERITA YANG IKUT DIMAINKAN

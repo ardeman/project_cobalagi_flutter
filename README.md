@@ -408,11 +408,11 @@ Google Play warned that build 28 (2.10.0) is much bigger: about 31 MB to 41 MB f
 
 ### Next: Teach Koba before a release
 
-The planet is in the app (after Otherwise), with its sorting screen and voice clips for every voiced language (`VoiceClips.pending` is empty). The website and the store listings still describe the released ten planets. Before the release that ships Teach Koba:
+The planet is in the app (after Otherwise), with its sorting screen and voice clips for every voiced language (`VoiceClips.pending` is empty). Store and website copy name Teach Koba; re-upload the listings with the next release. Before that release:
 
-1. **Check the sorting screen** on a phone, upright and sideways, and on a half-folded phone: the pictures fit, a wrong bin shakes the picture back, "More pictures" then "Let's go", then the maze.
+1. **Check the sorting screen** on a real phone, upright and sideways, and on a half-folded phone: `test/features/examples/sorting_fit_test.dart` covers sizes in CI; still confirm by hand that a wrong bin shakes back, then "More pictures" / "Let's go", then the maze.
 2. **Check the words:** a native speaker reads the new lines in the regional ARB files.
-3. **Store and website:** say eleven coding planets (or twelve with Warm-up) in both listings and on the site, then bump and ship.
+3. **Bump and ship:** raise the minor version, write changelogs, and upload the new store texts (and Duo screenshots when ready).
 
 ### Later
 

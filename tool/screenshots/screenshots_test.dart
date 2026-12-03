@@ -270,7 +270,12 @@ Future<Database> _seed(String language, {bool reader = false}) async {
       currentConcept: 'functions',
       // Past the guided tours and the story's intro, so they don't cover
       // the screens.
-      tutorialsSeen: const {'tour-play', 'tour-warmup', 'story-intro'},
+      tutorialsSeen: const {
+        'tour-play',
+        'tour-warmup',
+        'tour-sort',
+        'story-intro',
+      },
       placement: Placement(
         startConcept: 'directions',
         levels: const {},
@@ -816,6 +821,13 @@ void main() {
           );
           await _settle(tester);
           await shoot('${prefix}play-otherwise');
+        });
+
+        // Sorting pictures before the maze: Teach Koba's lesson screen.
+        testWidgets('teach koba', skip: prefix.isNotEmpty, (tester) async {
+          await device(tester);
+          await _open(tester, '/child/1/replay/examples-01');
+          await shoot('${prefix}play-examples');
         });
 
         // Frames of "Watch me!" demos, 10 per second, for the promo videos
