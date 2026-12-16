@@ -7,7 +7,7 @@ A coding-learning app for children, in Bahasa Indonesia and English. Koba the ro
 
 A short, voice-led warm-up game picks each child's starting point; after every lesson the app chooses to advance, practise or review.
 
-> **Status:** version 2.10.0 (build 28). Live on the [App Store](https://apps.apple.com/app/id6823508005) for iPhone, iPad and Mac, and on [Google Play](https://play.google.com/store/apps/details?id=com.ardeman.cobalagi) since 2026-10-30 (full production rollout). Android APKs, a Linux AppImage (also for the Steam Deck), macOS and Windows builds are on [GitHub Releases](https://github.com/ardeman/project_cobalagi_flutter/releases).
+> **Status:** version 2.11.1 (build 30). On [GitHub Releases](https://github.com/ardeman/project_cobalagi_flutter/releases). Waiting for review on the [App Store](https://apps.apple.com/app/id6823508005) (iPhone, iPad and Mac), and sent to [Google Play](https://play.google.com/store/apps/details?id=com.ardeman.cobalagi) production at a full rollout on 2026-12-16. The app has been on both stores since 2026-10-30.
 
 Website: [cobalagi.ardeman.com](https://cobalagi.ardeman.com) (source in `website/`).
 
@@ -186,7 +186,7 @@ dart run tool/reencode_voice.dart --check    # confirm the format, and that each
 
 ### Regional languages
 
-Javanese and Sundanese use direct text-to-speech with `eleven_v4`, following the user's sample review (Decisions, 2026-10-25). Generate their missing clips with `dart run tool/generate_voice.dart --lang jv` or `--lang su`. Javanese sets `language_code: jv`; Sundanese lets the model infer the language because it has no supported language code. Pronunciation and the draft texts still need a native speaker's review before release.
+Javanese and Sundanese use direct text-to-speech with `eleven_v4`, following the user's sample review (Decisions, 2026-10-25). Generate their missing clips with `dart run tool/generate_voice.dart --lang jv` or `--lang su`. Javanese sets `language_code: jv`; Sundanese lets the model infer the language because it has no supported language code. Those clips shipped in 2.10.0; a native speaker can still correct the words and the pronunciation in a later update.
 
 Acehnese and Minangkabau need native recordings (Decisions, 2026-10-24). Instead a native speaker reads the lines, and ElevenLabs speech-to-speech turns each reading into Koba's or the narrator's voice, keeping the pronunciation and removing background noise. These languages have `"recordings": true` in `tool/elevenlabs.json`. Raw recordings stay in the git-ignored `recordings/<language>/`.
 
@@ -247,7 +247,7 @@ keyPassword=<password>
 4. **Screenshots.** Run `flutter test tool/screenshots --update-goldens`, `tool/screenshots/export.sh` and `store/render.sh`. Headless Chrome is sometimes killed mid-render (exit 137): run `store/render.sh` again until it exits 0 and `ls store/google_play/*/phone_screenshots/*.png store/google_play/*/screenshots/*.png | wc -l` gives 32.
 5. **Drop render noise.** The solved and warm-up screens pick a random cheer and confetti on every render. If those screens didn't change, restore them: `git checkout -- 'store/google_play/*/6-solved.png' website/screenshots/solved*.png website/screenshots/phone-solved*.png website/screenshots/warm-up-pattern*.png website/screenshots/phone-warm-up*.png website/screenshots/warm-up-colors*.png website/screenshots/phone-warm-up-colors*.png`. Look at every other changed slide before keeping it.
 6. **Checks and builds.** Run the Checks, then `flutter build appbundle --release` (for Play) and `flutter build apk --release --split-per-abi`.
-7. **Tell the user what to upload:** the bundle path, the release notes, and which listing items changed (Store listing → Updating the Play listing), naming the Play Console field for each and marking slides that changed only slightly as optional. When the user says the listing is uploaded, mark that build `"listing": true` in `store/releases.json`.
+7. **Upload the Play bundle** with gcloud application-default credentials. The token from `gcloud auth application-default print-access-token` must include the `androidpublisher` scope; `gcloud auth print-access-token` does not. Send `X-Goog-User-Project` set to `quota_project_id` in `~/.config/gcloud/application_default_credentials.json`. Create an edit for `com.ardeman.cobalagi`, upload `build/app/outputs/bundle/release/app-release.aab`, read the production track, then replace its completed release with this version code at status `completed` and the notes from both changelog files (`id` and `en-US`). Commit the edit. Say which listing items changed (Store listing → Updating the Play listing), naming the Play Console field for each and marking slides that changed only slightly as optional. When the user says the listing is uploaded, mark that build `"listing": true` in `store/releases.json`.
 8. **Commit and push only when asked**, as two commits: the feature work, then `build: bump version to <name>+<build>` with `pubspec.yaml`, `store/` and `website/`. Pushing the version change publishes the GitHub Release; watch it with `gh run watch $(gh run list --workflow release-apks.yml --limit 1 --json databaseId --jq '.[0].databaseId') --exit-status`.
 9. **Full release on GitHub.** The workflow publishes every build as a pre-release by default. When the user confirms it is ready for a full GitHub release, mark it the latest full release: `gh release edit 'v<name>+<build>' --prerelease=false --latest`. Google Play may still offer an older version; approval of the same version on Google Play is not required.
 
@@ -404,9 +404,9 @@ Javanese and Sundanese have generated voices and shipped in 2.10.0 before a nati
 Google Play warned that build 28 (2.10.0) is much bigger: about 31 MB to 41 MB for arm64, nearly all of it the Javanese and Sundanese voice clips (4.4 MB each), which every device downloads. Each new language adds as much. From February 2027 Play also holds apps to new memory and optimisation thresholds.
 
 1. **Smaller voice clips (done):** bundled clips are mono MP3 at 22.05 kHz and 32 kbps (`mp3_22050_32` in `tool/elevenlabs.json`). The API used to return 128 kbps and normalize stored 64 kbps; 32 kbps keeps the consonant band and about halves the voice download. `dart run tool/reencode_voice.dart` brings older clips in line. Listen to `play_how_to` in each language on a device. Play Asset Delivery per language is still the bigger fix, for Android only.
-2. **Memory:** once 2.10.0 is live, watch Play Console → Android vitals → Memory. If it is near a threshold, measure the heaviest screens (map sky, play world, story scenes) on a real phone: decode pictures at their shown size, free voice and music players when a screen closes. Recheck in January 2027 either way.
+2. **Memory:** 2.10.0 and later are on Play. Watch Play Console → Android vitals → Memory. If it is near a threshold, measure the heaviest screens (map sky, play world, story scenes) on a real phone: decode pictures at their shown size, free voice and music players when a screen closes. Recheck in January 2027 either way.
 
-### Next: after Teach Koba ships
+### Next: Teach Koba on a device
 
 1. **Check the sorting screen** on a real phone, upright and sideways, and on a half-folded phone: `test/features/examples/sorting_fit_test.dart` covers sizes in CI; still confirm by hand that a wrong bin shakes back, then "More pictures" / "Let's go", then the maze.
 2. **Check the words:** a native speaker reads the new Teach Koba lines in the regional ARB files.
