@@ -1,0 +1,2 @@
+- Coba Lagi now speaks Acehnese too. Pick the language in the parent area.
+- Javanese and Sundanese now use everyday words.
