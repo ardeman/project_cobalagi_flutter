@@ -254,23 +254,69 @@ class _Loose extends StatelessWidget {
     final pictureKey = context
         .findAncestorStateOfType<_SortingScreenState>()!
         ._pictureKey;
-    return Row(
+    return _PictureGrid(
       children: [
         for (final (i, index) in loose.indexed)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: _Card(
-                key: i == 0 ? pictureKey : null,
-                thing: level.examples[index].thing,
-                selected: sorting.state.selected == index,
-                wobble: sorting.state.wobble == index,
-                onTap: () => sorting.tap(index),
-                onDrag: () => sorting.pick(index),
-              ),
-            ),
+          _Card(
+            key: i == 0 ? pictureKey : null,
+            thing: level.examples[index].thing,
+            selected: sorting.state.selected == index,
+            wobble: sorting.state.wobble == index,
+            onTap: () => sorting.tap(index),
+            onDrag: () => sorting.pick(index),
           ),
       ],
+    );
+  }
+}
+
+/// Lays [children] out in the grid whose pictures come out largest, so a
+/// round with many pictures stays tappable instead of becoming one thin row.
+class _PictureGrid extends StatelessWidget {
+  const _PictureGrid({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final n = children.length;
+        if (n == 0 || box.maxWidth <= 0 || box.maxHeight <= 0) {
+          return const SizedBox.shrink();
+        }
+        var cols = 1;
+        var best = -1.0;
+        for (var c = 1; c <= n; c++) {
+          final rows = (n + c - 1) ~/ c;
+          final side = math.min(box.maxWidth / c, box.maxHeight / rows);
+          if (side > best) {
+            best = side;
+            cols = c;
+          }
+        }
+        final rows = (n + cols - 1) ~/ cols;
+        return Column(
+          children: [
+            for (var r = 0; r < rows; r++)
+              Expanded(
+                child: Row(
+                  children: [
+                    for (var c = 0; c < cols; c++)
+                      Expanded(
+                        child: r * cols + c < n
+                            ? Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: children[r * cols + c],
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -285,18 +331,13 @@ class _Asks extends StatelessWidget {
   Widget build(BuildContext context) {
     final sorting = context.watch<SortingCubit>();
     final round = level.rounds[sorting.state.round];
-    return Row(
+    return _PictureGrid(
       children: [
         for (final (i, index) in round.ask.indexed)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: _AskCard(
-                thing: level.asks[index].thing,
-                guess: guesses[i],
-                safe: level.asks[index].safe,
-              ),
-            ),
+          _AskCard(
+            thing: level.asks[index].thing,
+            guess: guesses[i],
+            safe: level.asks[index].safe,
           ),
       ],
     );
@@ -321,38 +362,42 @@ class _Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final picture = LayoutBuilder(
+    return LayoutBuilder(
       builder: (context, box) {
         final side = math.min(box.maxWidth, box.maxHeight);
-        return Center(
+        if (side <= 0) return const SizedBox.shrink();
+        // The cell can be much wider than this square, which a tablet does.
+        // The lifted picture is the square itself, held where the finger
+        // grabbed it. A smaller picture anchored to the whole cell would
+        // sit a long way from the finger.
+        final card = DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: selected
+                  ? const Color(0xFF222244)
+                  : wobble
+                  ? const Color(0xFFEF6C00)
+                  : const Color(0x33222244),
+              width: selected || wobble ? 4 : 2,
+            ),
+          ),
           child: ExamplePicture(thing: thing, size: side),
         );
+        final child = wobble ? _Wobble(child: card) : card;
+        return Center(
+          child: Draggable<int>(
+            data: 1,
+            onDragStarted: onDrag,
+            feedback: Material(
+              type: MaterialType.transparency,
+              child: ExamplePicture(thing: thing, size: side),
+            ),
+            childWhenDragging: Opacity(opacity: 0.35, child: child),
+            child: FocusTap(onTap: onTap, child: child),
+          ),
+        );
       },
-    );
-    final card = DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: selected
-              ? const Color(0xFF222244)
-              : wobble
-              ? const Color(0xFFEF6C00)
-              : const Color(0x33222244),
-          width: selected || wobble ? 4 : 2,
-        ),
-      ),
-      child: picture,
-    );
-    final child = wobble ? _Wobble(child: card) : card;
-    return Draggable<int>(
-      data: 1,
-      onDragStarted: onDrag,
-      feedback: Material(
-        color: Colors.transparent,
-        child: ExamplePicture(thing: thing, size: 96),
-      ),
-      childWhenDragging: Opacity(opacity: 0.35, child: child),
-      child: FocusTap(onTap: onTap, child: child),
     );
   }
 }
@@ -370,30 +415,34 @@ class _AskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A green frame means safe and an orange one not safe, the same colours
+    // as the bins. A picture Koba is not sure about wobbles and names no bin.
     final right = guess == safe;
-    return Column(
-      children: [
-        Expanded(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: right
-                    ? const Color(0xFF2E7D32)
-                    : const Color(0xFFEF6C00),
-                width: 4,
-              ),
-            ),
-            child: LayoutBuilder(
-              builder: (context, box) => Center(
-                child: ExamplePicture(
-                  thing: thing,
-                  size: math.min(box.maxWidth, box.maxHeight),
-                ),
-              ),
-            ),
+    final safeGuess = right && safe;
+    final color = safeGuess ? const Color(0xFF2E7D32) : const Color(0xFFEF6C00);
+    final card = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color, width: 4),
+      ),
+      child: LayoutBuilder(
+        builder: (context, box) => Center(
+          child: ExamplePicture(
+            thing: thing,
+            size: math.min(box.maxWidth, box.maxHeight),
           ),
         ),
+      ),
+    );
+    return Column(
+      children: [
+        Expanded(child: right ? card : _Wobble(child: card)),
+        if (right)
+          Icon(
+            safe ? Icons.check_rounded : Icons.landscape_rounded,
+            size: 28,
+            color: color,
+          ),
       ],
     );
   }

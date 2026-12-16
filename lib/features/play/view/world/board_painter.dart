@@ -258,5 +258,8 @@ class BoardPainter {
     for (final obstacle in _obstacles) {
       obstacle.image.dispose();
     }
+    for (final thing in _things) {
+      thing.image.dispose();
+    }
   }
 }

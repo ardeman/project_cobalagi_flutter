@@ -213,8 +213,9 @@ class FullAgainScene extends StoryScene {
 }
 
 /// For a child who saw an ending when an update brings new planets (about
-/// 10 seconds): the space wind blows a few stars out of the full tank to a
-/// planet nobody had found yet, and Koba asks the commander for help again.
+/// 10 seconds): the space wind blows a few stars out of the full tank, then
+/// Koba says why this planet needs its skill, in that planet's own
+/// arrival line.
 class NewPlanetScene extends StoryScene {
   const NewPlanetScene(this.lastPlanet);
 
@@ -225,20 +226,27 @@ class NewPlanetScene extends StoryScene {
   String get id => Story.newPlanet(lastPlanet);
 
   @override
-  List<StoryBeat> get beats => [
-    StoryBeat(
-      clip: VoiceClips.storyNewPlanet,
-      words: (l10n) => l10n.storyNewPlanet,
-      length: const Duration(milliseconds: 6000),
-      effects: const [(0.05, SoundEffect.wind)],
-    ),
-    StoryBeat(
-      clip: VoiceClips.storyNewPlanetKoba,
-      words: (l10n) => l10n.storyNewPlanetKoba,
-      length: const Duration(milliseconds: 4500),
-      effects: const [(0.3, SoundEffect.star)],
-    ),
-  ];
+  List<StoryBeat> get beats {
+    final arrival = arrivalScenes[lastPlanet];
+    return [
+      StoryBeat(
+        clip: VoiceClips.storyNewPlanet,
+        words: (l10n) => l10n.storyNewPlanet,
+        length: const Duration(milliseconds: 6000),
+        effects: const [(0.05, SoundEffect.wind)],
+      ),
+      StoryBeat(
+        clip: arrival == null
+            ? VoiceClips.storyNewPlanetKoba
+            : VoiceClips.storyArrivalKoba(lastPlanet),
+        words: arrival == null
+            ? (l10n) => l10n.storyNewPlanetKoba
+            : arrival.kobaWords,
+        length: const Duration(milliseconds: 5500),
+        effects: const [(0.3, SoundEffect.star)],
+      ),
+    ];
+  }
 
   @override
   void paint(Canvas canvas, Rect stage, StoryFrame frame, StoryArt? art) {

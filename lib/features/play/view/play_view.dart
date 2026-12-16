@@ -295,8 +295,9 @@ class _PlayViewState extends State<PlayView> {
     _playClock?.start();
     // Koba watches the child's finger or the mouse anywhere on the screen.
     GestureBinding.instance.pointerRouter.addGlobalRoute(_pointed);
-    // With the tour, the goal is said once it is over.
-    if (!_touring) {
+    // With the tour, the goal is said once it is over. A Teach Koba lesson
+    // sorts pictures first, so the maze's goal waits until that is done.
+    if (!_touring && !_teach) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _sayGoal());
     }
   }
@@ -479,7 +480,10 @@ class _PlayViewState extends State<PlayView> {
         homePath: widget.homePath,
         showTour: learning.tourDue(LearningCubit.sortTour),
         onTourDone: () => learning.markTutorialSeen(LearningCubit.sortTour),
-        onDone: () => setState(() => _teach = false),
+        onDone: () {
+          setState(() => _teach = false);
+          if (!_touring) _sayGoal();
+        },
       );
     }
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;

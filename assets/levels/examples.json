@@ -61,9 +61,9 @@
         "b": {"colour": "red", "shape": "circle", "size": "medium"}
       },
       "rows": [
-        "######",
+        "####b#",
         "#G.a.#",
-        "b###.#",
+        "####.#",
         "####.#",
         "####S#",
         "######"
@@ -87,16 +87,16 @@
       ],
       "rounds": [{"show": [0, 1, 2, 3], "ask": [0, 1]}],
       "things": {
-        "a": {"colour": "green", "shape": "circle", "size": "small"},
-        "b": {"colour": "red", "shape": "triangle", "size": "medium"}
+        "a": {"colour": "green", "shape": "circle", "size": "medium"},
+        "b": {"colour": "red", "shape": "circle", "size": "medium"}
       },
       "rows": [
         "#####",
-        "#S.a#",
+        "#S.ab",
         "###.#",
         "###.#",
         "#G..#",
-        "b####"
+        "#####"
       ]
     },
     {
@@ -117,17 +117,17 @@
       ],
       "rounds": [{"show": [0, 1, 2, 3], "ask": [0, 1]}],
       "things": {
-        "a": {"colour": "green", "shape": "circle", "size": "small"},
-        "b": {"colour": "red", "shape": "triangle", "size": "medium"}
+        "a": {"colour": "green", "shape": "circle", "size": "medium"},
+        "b": {"colour": "red", "shape": "circle", "size": "medium"}
       },
       "rows": [
         "########",
-        "#S.a...#",
+        "#S.a...b",
         "######.#",
         "#G####.#",
         "#.####.#",
         "#......#",
-        "b#######"
+        "########"
       ]
     },
     {
@@ -148,16 +148,16 @@
       ],
       "rounds": [{"show": [0, 1, 2, 3], "ask": [0, 1]}],
       "things": {
-        "a": {"colour": "green", "shape": "circle", "size": "small"},
-        "b": {"colour": "red", "shape": "triangle", "size": "medium"}
+        "a": {"colour": "green", "shape": "circle", "size": "medium"},
+        "b": {"colour": "red", "shape": "circle", "size": "medium"}
       },
       "rows": [
-        "b#######",
+        "########",
         "#S##G..#",
         "#.####.#",
         "#.####.#",
         "#.####.#",
-        "#..a...#",
+        "#..a...b",
         "########"
       ]
     },
@@ -179,18 +179,18 @@
       ],
       "rounds": [{"show": [0, 1, 2, 3], "ask": [0, 1]}],
       "things": {
-        "a": {"colour": "green", "shape": "circle", "size": "small"},
-        "b": {"colour": "red", "shape": "triangle", "size": "medium"}
+        "a": {"colour": "green", "shape": "circle", "size": "medium"},
+        "b": {"colour": "red", "shape": "circle", "size": "medium"}
       },
       "rows": [
         "#########",
-        "#S.a....#",
+        "#S.a....b",
         "#######.#",
         "#...G##.#",
         "#.#####.#",
         "#.#####.#",
         "#.......#",
-        "b########"
+        "#########"
       ]
     }
   ]

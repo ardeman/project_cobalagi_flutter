@@ -83,6 +83,18 @@ void main() {
     }
   });
 
+  test('a new planet asks with that planet\'s own words', () {
+    final asked = <String>{};
+    for (final concept in arrivalScenes.keys) {
+      final [wind, koba] = NewPlanetScene(concept).beats;
+      expect(wind.clip, VoiceClips.storyNewPlanet);
+      expect(koba.clip, VoiceClips.storyArrivalKoba(concept), reason: concept);
+      expect(VoiceClips.speakerOf(koba.clip), Speaker.koba);
+      asked.add(koba.clip);
+    }
+    expect(asked, hasLength(arrivalScenes.length));
+  });
+
   test('every planet thanks the commander for its skill, in its own '
       'words', () {
     for (final concept in arrivalScenes.keys) {

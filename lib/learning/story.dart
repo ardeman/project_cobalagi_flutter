@@ -39,6 +39,7 @@ abstract final class Story {
 
   /// The scene telling a child who saw an ending that the space wind blew
   /// stars to a planet nobody had found yet, [lastPlanet] being the newest.
+  /// Koba's line is that planet's own.
   static String newPlanet(String lastPlanet) => 'story-new-$lastPlanet';
 
   static bool _sawEnding(LearnerState learner) =>

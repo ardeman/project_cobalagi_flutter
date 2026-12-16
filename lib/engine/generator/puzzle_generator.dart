@@ -2,6 +2,7 @@ import 'dart:math';
 
 import '../examples/example.dart';
 import '../interpreter/interpreter.dart';
+import '../interpreter/run_event.dart';
 import '../program/instruction.dart';
 import '../program/program.dart';
 import '../program/program_json.dart';
@@ -248,65 +249,111 @@ GeneratedPuzzle _otherwise(Random random, int difficulty, int seed) {
   throw StateError('no valid otherwise puzzle for seed $seed');
 }
 
-/// An Otherwise maze with creatures on it. Safe ones stand on the path and
-/// unsafe ones stand where a wall was, labeled by [canonicalExamples], so
-/// the same wall-following program still solves it and the eye is looking
-/// at what Koba learned.
+/// An Otherwise maze with creatures on it. Safe ones stand on tiles the
+/// answer walks through, and unsafe ones stand on walls the eye looks at,
+/// labeled by [canonicalExamples]. The same wall-following program still
+/// solves it, and it meets both kinds, whichever turn works.
 GeneratedPuzzle _examples(Random random, int difficulty, int seed) {
-  for (var attempt = 0; attempt < 8; attempt++) {
+  for (var attempt = 0; attempt < 16; attempt++) {
     final base = _otherwise(random, difficulty, seed + attempt * 1000);
     final level = _withCreatures(
       base.level,
       random,
       id: 'examples-d$difficulty-s$seed',
     );
-    if (level.things.isNotEmpty && runProgram(base.solution, level).succeeded) {
+    if (level != null && runProgram(base.solution, level).succeeded) {
       return GeneratedPuzzle(level, base.solution);
     }
   }
   throw StateError('no valid examples puzzle for seed $seed');
 }
 
-Level _withCreatures(Level maze, Random random, {required String id}) {
+/// Cells a wall-follow [program] looks at that are walls, and open tiles it
+/// steps on (not the start or the finish).
+(List<GridPoint>, List<GridPoint>) _routeSpots(Level maze, Program program) {
+  final blocked = <GridPoint>[];
+  final stepped = <GridPoint>[];
+  final seenBlocked = <GridPoint>{};
+  final seenStepped = <GridPoint>{};
+  for (final event in runProgram(program, maze).events) {
+    switch (event) {
+      case PathChecked(:final ahead, :final clear)
+          when !clear &&
+              maze.contains(ahead) &&
+              maze.tiles[ahead.y][ahead.x] == Tile.wall &&
+              seenBlocked.add(ahead):
+        blocked.add(ahead);
+      case Moved(:final to)
+          when to != maze.start &&
+              to != maze.goal &&
+              !maze.stars.contains(to) &&
+              maze.tiles[to.y][to.x] == Tile.floor &&
+              seenStepped.add(to):
+        stepped.add(to);
+      default:
+        break;
+    }
+  }
+  return (blocked, stepped);
+}
+
+/// Spots every working answer shares, or one from each answer when they
+/// share none, so every way of following the walls meets a creature.
+List<GridPoint> _sharedSpots(List<List<GridPoint>> groups, Random random) {
+  if (groups.isEmpty || groups.any((group) => group.isEmpty)) return const [];
+  var shared = groups.first.toSet();
+  for (final group in groups.skip(1)) {
+    shared = shared.intersection(group.toSet());
+  }
+  if (shared.isNotEmpty) {
+    final list = shared.toList()..shuffle(random);
+    return list.take(2).toList();
+  }
+  return [for (final group in groups) group[random.nextInt(group.length)]];
+}
+
+Level? _withCreatures(Level maze, Random random, {required String id}) {
+  final answers = [
+    for (final turn in const [TurnRight(), TurnLeft()])
+      Program([
+        RepeatUntilGoal([
+          IfElsePathClear([const Move()], [turn]),
+        ]),
+      ]),
+  ].where((program) => runProgram(program, maze).succeeded).toList();
+  if (answers.isEmpty) return null;
+  final spots = [for (final answer in answers) _routeSpots(maze, answer)];
+  final unsafe = _sharedSpots([
+    for (final (blocked, _) in spots) blocked,
+  ], random);
+  final safe = _sharedSpots([
+    for (final (_, stepped) in spots) stepped,
+  ], random);
+  if (unsafe.isEmpty || safe.isEmpty) return null;
   final rows = [for (final row in maze.rows) row.split('')];
-  final floors = <GridPoint>[];
-  final walls = <GridPoint>[];
-  for (var y = 0; y < rows.length; y++) {
-    for (var x = 0; x < rows[y].length; x++) {
-      final point = GridPoint(x, y);
-      switch (rows[y][x]) {
-        case '.':
-          floors.add(point);
-        case '#':
-          walls.add(point);
-      }
-    }
+  for (final point in safe) {
+    rows[point.y][point.x] = 'a';
   }
-  floors.shuffle(random);
-  walls.shuffle(random);
-  final catalog = <String, ExampleThing>{};
-  if (floors.isNotEmpty) {
-    catalog['a'] = safeNeighbours[random.nextInt(safeNeighbours.length)];
-    for (final point in floors.take(2)) {
-      rows[point.y][point.x] = 'a';
-    }
+  for (final point in unsafe) {
+    rows[point.y][point.x] = 'b';
   }
-  if (walls.isNotEmpty) {
-    catalog['b'] = unsafeNeighbours[random.nextInt(unsafeNeighbours.length)];
-    for (final point in walls.take(2)) {
-      rows[point.y][point.x] = 'b';
-    }
+  try {
+    return Level.fromRows(
+      id: id,
+      concept: PuzzleKind.examples.name,
+      rows: [for (final row in rows) row.join()],
+      startFacing: maze.startFacing,
+      palette: maze.palette,
+      maxBlocks: maze.maxBlocks,
+      catalog: {
+        'a': safeNeighbours[random.nextInt(safeNeighbours.length)],
+        'b': unsafeNeighbours[random.nextInt(unsafeNeighbours.length)],
+      },
+      examples: canonicalExamples,
+    );
+  } on LevelFormatException {
+    return null;
   }
-  return Level.fromRows(
-    id: id,
-    concept: PuzzleKind.examples.name,
-    rows: [for (final row in rows) row.join()],
-    startFacing: maze.startFacing,
-    palette: maze.palette,
-    maxBlocks: maze.maxBlocks,
-    catalog: catalog,
-    examples: canonicalExamples,
-  );
 }
 
 /// A working program with one bug planted in it, for the child to find and
