@@ -1,0 +1,3 @@
+- On Teach Koba, pictures are big enough to tap, and a dragged picture stays on the finger. A safe answer shows a green check, and one that is not safe shows the mountain.
+- The maze uses the pictures the child just sorted, and Koba looks at one that is not safe.
+- When a new planet appears, Koba says what that planet needs.
