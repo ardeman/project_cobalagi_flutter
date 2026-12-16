@@ -64,7 +64,7 @@ class AppLocalizationsJv extends AppLocalizations {
   String get language => 'Basa';
 
   @override
-  String get languageSystem => 'Manut piranti';
+  String get languageSystem => 'Nuruti HP';
 
   @override
   String get plan => 'Versi';
@@ -124,7 +124,7 @@ class AppLocalizationsJv extends AppLocalizations {
   String get statusPractising => 'Lagi latihan';
 
   @override
-  String get statusMastered => 'Wis dikuwasani';
+  String get statusMastered => 'Wis bisa';
 
   @override
   String progressLevels(int solved, int total) {
@@ -133,7 +133,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get progressSponsorOnly =>
-      'Sponsor bisa ndeleng laporan kemajuan sing jangkep: teka-teki sing rampung, wektu dolanan, lan kemajuan ing saben planet.';
+      'Sponsor bisa ndeleng laporan kemajuan sing lengkap: teka-teki sing rampung, wektu dolanan, lan kemajuan ing saben planet.';
 
   @override
   String get music => 'Musik latar';
@@ -155,7 +155,7 @@ class AppLocalizationsJv extends AppLocalizations {
   String get supportCobaLagi => 'Dhukung Coba Lagi';
 
   @override
-  String get debugPlanOverride => 'Debug: nganggo versi jangkep';
+  String get debugPlanOverride => 'Debug: nganggo versi lengkap';
 
   @override
   String get players => 'Pemain';
@@ -228,7 +228,7 @@ class AppLocalizationsJv extends AppLocalizations {
   String get feedbackTooManySteps => 'Langkahe kakehan! Coba luwih sithik.';
 
   @override
-  String get home => 'Ngarep';
+  String get home => 'Omah';
 
   @override
   String get conceptDirections => 'Arah';
@@ -252,13 +252,13 @@ class AppLocalizationsJv extends AppLocalizations {
   String get bonusAdventure => 'Petualangan bonus!';
 
   @override
-  String get decisionReview => 'Ayo golek bandha karun ing planet sadurunge.';
+  String get decisionReview => 'Ayo golek harta karun ing planet sadurunge.';
 
   @override
   String get decisionReturn => 'Bali menyang petualanganmu!';
 
   @override
-  String get decisionMapComplete => 'Kowe wis njelajahi kabeh planet!';
+  String get decisionMapComplete => 'Kowe wis ngubengi kabeh planet!';
 
   @override
   String get hint => 'Tuduhna dalane';
@@ -294,18 +294,17 @@ class AppLocalizationsJv extends AppLocalizations {
   String get promptCounting => 'Ana pira?';
 
   @override
-  String get promptSideLeft => 'Demok sing ing sisih kiwa.';
+  String get promptSideLeft => 'Pencet sing ing sisih kiwa.';
 
   @override
-  String get promptSideRight => 'Demok sing ing sisih tengen.';
+  String get promptSideRight => 'Pencet sing ing sisih tengen.';
 
   @override
-  String get promptTurnLeft =>
-      'Panahe menggok ngiwa. Saiki nuding menyang endi?';
+  String get promptTurnLeft => 'Panahe belok ngiwa. Saiki nuding menyang endi?';
 
   @override
   String get promptTurnRight =>
-      'Panahe menggok nengen. Saiki nuding menyang endi?';
+      'Panahe belok nengen. Saiki nuding menyang endi?';
 
   @override
   String get promptPattern => 'Apa sing sabanjure?';
@@ -421,7 +420,7 @@ class AppLocalizationsJv extends AppLocalizations {
       'Coba Lagi gratis. Donasi pira wae mbukak fitur sponsor kanggo kulawargamu lan mbantu awake dewe nggawe luwih akeh petualangan.';
 
   @override
-  String get donateUnavailable => 'Donasi ora ana ing piranti iki.';
+  String get donateUnavailable => 'Donasi ora ana ing HP iki.';
 
   @override
   String get restoreDonation => 'Balekna donasi sadurunge';
@@ -431,7 +430,7 @@ class AppLocalizationsJv extends AppLocalizations {
       'Coba Lagi gratis. Tip pira wae mbukak fitur sponsor kanggo kulawargamu lan mbantu awake dewe nggawe luwih akeh petualangan.';
 
   @override
-  String get tipsUnavailable => 'Tip ora ana ing piranti iki.';
+  String get tipsUnavailable => 'Tip ora ana ing HP iki.';
 
   @override
   String get restorePurchases => 'Balekna sing wis dituku';
@@ -553,7 +552,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get codeGuide =>
-      'Demok prentah kanggo nambahake, utawa ketik dewe. Jeneng prentah tetep padha ing kabeh basa. Pungkasi aksi nganggo (); lan selehna isi baleni lan pamriksan ing antarane kurung kurawal buka lan tutup. Cacahe baleni 1–9. Gawe Blok Ajaib nganggo define star, banjur lakokna nganggo star();. // miwiti komentar. Saben prentah dietung siji blok, kalebu prentah ing njero kurung kurawal. Simpen angka nganggo steps = 3; lan nganggo move(steps); kanggo maju semono. Angkane tetep padha nganti kowe nyimpen sing anyar. Simpen sadurunge nganggo. until_flag mbaleni isi kurung kurawale nganti robot tekan gendera, tanpa etungan.';
+      'Pencet prentah kanggo nambahake, utawa ketik dewe. Jeneng prentah tetep padha ing kabeh basa. Pungkasi aksi nganggo (); lan selehna isi baleni lan pamriksan ing antarane kurung kurawal buka lan tutup. Cacahe baleni 1–9. Gawe Blok Ajaib nganggo define star, banjur lakokna nganggo star();. // miwiti komentar. Saben prentah dietung siji blok, kalebu prentah ing njero kurung kurawal. Simpen angka nganggo steps = 3; lan nganggo move(steps); kanggo maju semono. Angkane tetep padha nganti kowe nyimpen sing anyar. Simpen sadurunge nganggo. until_flag mbaleni isi kurung kurawale nganti robot tekan gendera, tanpa etungan.';
 
   @override
   String get codeSyntax =>
@@ -589,7 +588,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get codeRecursiveStar =>
-      'Nganggo langkah, menggok, baleni, utawa pamriksan ing njero define star.';
+      'Nganggo langkah, belok, baleni, utawa pamriksan ing njero define star.';
 
   @override
   String get codeReady => 'Siap dilakokake';
@@ -715,7 +714,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get storyArrivalSequencing =>
-      'Ing kene, lintange ana ing sadawane dalan sing menggak-menggok.';
+      'Ing kene, lintange ana ing sadawane dalan sing belok-belok.';
 
   @override
   String get storyArrivalSequencingKoba =>
@@ -723,7 +722,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get storyArrivalLoops =>
-      'Ing planet iki, dalane maju, menggok, maju, menggok, terus bola-bali.';
+      'Ing planet iki, dalane maju, belok, maju, belok, terus bola-bali.';
 
   @override
   String get storyArrivalLoopsKoba =>
@@ -743,7 +742,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get storyArrivalConditionsKoba =>
-      'Aku nguripake lampuku lan ndeleng ngarep sadurunge jumangkah.';
+      'Aku nguripake lampuku lan ndeleng ngarep sadurunge mlaku.';
 
   @override
   String get storyArrivalVariables =>
@@ -775,7 +774,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get storyArrivalOtherwiseKoba =>
-      'Yen dalane kosong, aku maju. Yen ora, aku menggok!';
+      'Yen dalane kosong, aku maju. Yen ora, aku belok!';
 
   @override
   String get storyEnding =>
@@ -841,7 +840,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get tutorialDirections =>
-      'Demok blok panah kanggo ngandhani aku kudu menyang endi: maju, menggok ngiwa, menggok nengen. Banjur pencet Mlaku!';
+      'Pencet blok panah kanggo ngandhani aku kudu menyang endi: maju, belok ngiwa, belok nengen. Banjur pencet Mlaku!';
 
   @override
   String get tutorialSequencing =>
@@ -865,7 +864,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get tutorialDebugging =>
-      'Blok iki durung pas. Pencet Mlaku lan gatekna. Banjur demok blok sing kudu dibenakake, lan demok blok sing bener!';
+      'Blok iki durung pas. Pencet Mlaku lan delengen. Banjur pencet blok sing kudu dibenakake, lan pencet blok sing bener!';
 
   @override
   String get tutorialUntil =>
@@ -877,7 +876,7 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get hintAgain =>
-      'Demok lampu maneh kanggo ndeleng blok sing bola-bali!';
+      'Pencet lampu maneh kanggo ndeleng blok sing bola-bali!';
 
   @override
   String get hintLookHere =>
@@ -897,25 +896,25 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get tourPalette =>
-      'Iki blok-blokmu. Demok siji, utawa seret menyang programmu.';
+      'Iki blok-blokmu. Pencet siji, utawa seret menyang programmu.';
 
   @override
   String get tourProgram =>
-      'Programmu ana ing kene. Aku nglakokake bloke urut, saka sing kapisan. Demok blok kanggo ngganti.';
+      'Programmu ana ing kene. Aku nglakokake bloke urut, saka sing kapisan. Pencet blok kanggo ngganti.';
 
   @override
   String get tourGo => 'Pencet Mlaku, lan aku manut blok-blokmu!';
 
   @override
   String get tourStep =>
-      'Tombol iki nglakokake siji blok saben pisan, dadi kowe bisa ndeleng kanthi tliti.';
+      'Tombol iki nglakokake siji blok saben pisan, dadi kowe bisa ndeleng pelan-pelan.';
 
   @override
   String get tourReset => 'Sing iki nggawa aku bali menyang wiwitan.';
 
   @override
   String get tourHint =>
-      'Bingung? Sawise nyoba kaping pira-pira, lampune murup. Saben didemok nuduhake sithik engkas: kapisan dalane, banjur blok endi sing kudu diganti. Tandha cilik ing lampu nuduhake apa sing sabanjure.';
+      'Bingung? Sawise nyoba kaping pira-pira, lampune murup. Saben dipencet nuduhake sithik engkas: kapisan dalane, banjur blok endi sing kudu diganti. Tandha cilik ing lampu nuduhake apa sing sabanjure.';
 
   @override
   String get tourFollow =>
@@ -923,18 +922,18 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get tourBoards =>
-      'Ing kene ana sawetara peta. Demok titik kanggo ndeleng saben peta. Blokmu kudu nggawa aku tekan gendera ing saben peta!';
+      'Ing kene ana sawetara peta. Pencet titik kanggo ndeleng saben peta. Blokmu kudu nggawa aku tekan gendera ing saben peta!';
 
   @override
   String get tourListen =>
-      'Demok speaker kanggo ngrungokake maneh apa sing kudu ditindakake.';
+      'Pencet speaker kanggo ngrungokake maneh apa sing kudu ditindakake.';
 
   @override
   String get tourWarmUpListen =>
-      'Rungokna pitakone. Demok speaker kanggo ngrungokake maneh.';
+      'Rungokna pitakone. Pencet speaker kanggo ngrungokake maneh.';
 
   @override
-  String get tourWarmUpAnswer => 'Banjur demok gambar sing miturutmu bener!';
+  String get tourWarmUpAnswer => 'Banjur pencet gambar sing miturutmu bener!';
 
   @override
   String get tourWarmUpSteps =>
@@ -945,19 +944,19 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get tourBlockTurnLeft =>
-      'Panah biru nggawe aku menggok ngiwa, tanpa pindhah.';
+      'Panah biru nggawe aku belok ngiwa, tanpa pindhah.';
 
   @override
   String get tourBlockTurnRight =>
-      'Panah oranye nggawe aku menggok nengen, tanpa pindhah.';
+      'Panah oranye nggawe aku belok nengen, tanpa pindhah.';
 
   @override
   String get tourBlockRepeat =>
-      'Blok baleni nglakokake blok ing njerone bola-bali. Demok min utawa plus kanggo milih ping pira.';
+      'Blok baleni nglakokake blok ing njerone bola-bali. Pencet min utawa plus kanggo milih ping pira.';
 
   @override
   String get tourBlockSetSteps =>
-      'Kothak Langkah nyimpen cacahe langkah. Demok min utawa plus kanggo ngowahi.';
+      'Kothak Langkah nyimpen cacahe langkah. Pencet min utawa plus kanggo ngowahi.';
 
   @override
   String get tourBlockMoveSteps =>
@@ -1065,28 +1064,28 @@ class AppLocalizationsJv extends AppLocalizations {
   String get playAgain => 'Dolanan maneh';
 
   @override
-  String get promptColorRed => 'Demok sing abang!';
+  String get promptColorRed => 'Pencet sing abang!';
 
   @override
-  String get promptColorBlue => 'Demok sing biru!';
+  String get promptColorBlue => 'Pencet sing biru!';
 
   @override
-  String get promptColorGreen => 'Demok sing ijo!';
+  String get promptColorGreen => 'Pencet sing ijo!';
 
   @override
-  String get promptColorYellow => 'Demok sing kuning!';
+  String get promptColorYellow => 'Pencet sing kuning!';
 
   @override
-  String get promptShapeCircle => 'Demok bunderan!';
+  String get promptShapeCircle => 'Pencet bunderan!';
 
   @override
-  String get promptShapeSquare => 'Demok kothak!';
+  String get promptShapeSquare => 'Pencet kothak!';
 
   @override
-  String get promptShapeTriangle => 'Demok segitiga!';
+  String get promptShapeTriangle => 'Pencet segitiga!';
 
   @override
-  String get promptShapeHeart => 'Demok ati!';
+  String get promptShapeHeart => 'Pencet ati!';
 
   @override
   String playLevel(int number) {
@@ -1122,11 +1121,11 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get playGoalOtherwise =>
-      'Nganggo blok mripat sing rong baris: yen dalane kosong, jumangkah. Yen ora, menggok!';
+      'Nganggo blok mripat sing rong baris: yen dalane kosong, mlaku. Yen ora, belok!';
 
   @override
   String get tutorialOtherwise =>
-      'Mripat ndeleng ngarep. Yen dalane kosong, jumangkah. Yen ora, menggok. Banjur kabeh dibaleni nganti gendera!';
+      'Mripat ndeleng ngarep. Yen dalane kosong, mlaku. Yen ora, belok. Banjur kabeh dibaleni nganti gendera!';
 
   @override
   String starsEarned(int count) {
@@ -1134,11 +1133,11 @@ class AppLocalizationsJv extends AppLocalizations {
   }
 
   @override
-  String get progressFileTitle => 'Pindhah menyang piranti liya';
+  String get progressFileTitle => 'Pindhah menyang HP liya';
 
   @override
   String progressFileHint(String name) {
-    return 'Simpen kemajuane $name menyang file, banjur bukak ing Coba Lagi ing piranti liya. Mbukak mung nambahi sing wis ana; ora ana sing ilang.';
+    return 'Simpen kemajuane $name menyang file, banjur bukak ing Coba Lagi ing HP liya. Mbukak mung nambahi sing wis ana; ora ana sing ilang.';
   }
 
   @override
@@ -1176,11 +1175,11 @@ class AppLocalizationsJv extends AppLocalizations {
 
   @override
   String get playGoalExamples =>
-      'Mripat ndeleng barang ing ngarep. Yen katon aman, jumangkah. Yen ora, menggok!';
+      'Mripat ndeleng barang ing ngarep. Yen katon aman, mlaku. Yen ora, belok!';
 
   @override
   String get tutorialExamples =>
-      'Kowe wis nuduhake gambar sing aman. Mripat ndeleng ngarep. Yen katon aman, aku jumangkah. Yen ora, aku menggok, nganti gendera!';
+      'Kowe wis nuduhake gambar sing aman. Mripat ndeleng ngarep. Yen katon aman, aku mlaku. Yen ora, aku belok, nganti gendera!';
 
   @override
   String get storyArrivalExamples => 'Ana barang anyar ing dalane planet iki.';

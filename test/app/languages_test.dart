@@ -92,6 +92,7 @@ void main() {
     () {
       expect(AppLanguage.offered, [
         AppLanguage.indonesian,
+        AppLanguage.acehnese,
         AppLanguage.javanese,
         AppLanguage.sundanese,
         AppLanguage.english,

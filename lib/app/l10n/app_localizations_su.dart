@@ -30,10 +30,10 @@ class AppLocalizationsSu extends AppLocalizations {
   String get save => 'Simpen';
 
   @override
-  String get cancel => 'Bolay';
+  String get cancel => 'Batal';
 
   @override
-  String get delete => 'Pupus';
+  String get delete => 'Hapus';
 
   @override
   String get ok => 'Oke';
@@ -64,7 +64,7 @@ class AppLocalizationsSu extends AppLocalizations {
   String get language => 'Basa';
 
   @override
-  String get languageSystem => 'Nuturkeun alat';
+  String get languageSystem => 'Nuruti HP';
 
   @override
   String get plan => 'Versi';
@@ -98,7 +98,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String progressPuzzles(int count) {
-    return '$count tatarucingan rengse';
+    return '$count teka-teki rengse';
   }
 
   @override
@@ -112,7 +112,7 @@ class AppLocalizationsSu extends AppLocalizations {
   }
 
   @override
-  String get progressNotPlayed => 'Can ngarengsekeun tatarucingan';
+  String get progressNotPlayed => 'Can ngarengsekeun teka-teki';
 
   @override
   String get progressIslands => 'Planet';
@@ -124,7 +124,7 @@ class AppLocalizationsSu extends AppLocalizations {
   String get statusPractising => 'Keur latihan';
 
   @override
-  String get statusMastered => 'Geus dikawasa';
+  String get statusMastered => 'Geus bisa';
 
   @override
   String progressLevels(int solved, int total) {
@@ -133,7 +133,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get progressSponsorOnly =>
-      'Sponsor bisa nempo laporan kamajuan nu lengkep: tatarucingan nu rengse, waktu ulin, jeung kamajuan di unggal planet.';
+      'Sponsor bisa nempo laporan kamajuan nu lengkep: teka-teki nu rengse, waktu ulin, jeung kamajuan di unggal planet.';
 
   @override
   String get music => 'Musik latar';
@@ -162,7 +162,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String deletePlayerConfirm(String name) {
-    return 'Pupus $name jeung sakabeh kamajuanana?';
+    return 'Hapus $name jeung sakabeh kamajuanana?';
   }
 
   @override
@@ -179,16 +179,16 @@ class AppLocalizationsSu extends AppLocalizations {
   String get reset => 'Mimitian deui';
 
   @override
-  String get undo => 'Bolaykeun';
+  String get undo => 'Batalkeun';
 
   @override
   String get redo => 'Balikan deui';
 
   @override
-  String get clearBlocks => 'Pupus sakabeh blok';
+  String get clearBlocks => 'Hapus sakabeh blok';
 
   @override
-  String get removeBlock => 'Pupus blok ieu';
+  String get removeBlock => 'Hapus blok ieu';
 
   @override
   String get blockForward => 'Maju';
@@ -216,7 +216,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get feedbackStoppedShort =>
-      'Saeutik deui! Terus leumpang nepi ka bandera.';
+      'Saeutik deui! Terus jalan nepi ka bandera.';
 
   @override
   String get feedbackOtherBoard =>
@@ -230,7 +230,7 @@ class AppLocalizationsSu extends AppLocalizations {
       'Lengkahna loba teuing! Coba leuwih saeutik.';
 
   @override
-  String get home => 'Tepas';
+  String get home => 'Imah';
 
   @override
   String get conceptDirections => 'Arah';
@@ -257,10 +257,10 @@ class AppLocalizationsSu extends AppLocalizations {
   String get decisionReview => 'Hayu neangan harta karun di planet samemehna.';
 
   @override
-  String get decisionReturn => 'Balik deui ka petualangan anjeun!';
+  String get decisionReturn => 'Balik deui ka petualangan maneh!';
 
   @override
-  String get decisionMapComplete => 'Anjeun geus ngajajah sakabeh planet!';
+  String get decisionMapComplete => 'Maneh geus keliling sakabeh planet!';
 
   @override
   String get hint => 'Tuduhkeun jalanna';
@@ -316,7 +316,7 @@ class AppLocalizationsSu extends AppLocalizations {
   String get promptSequencing => 'Lengkah mana nu nepi ka bandera?';
 
   @override
-  String get pretestDone => 'Rengse! Petualangan anjeun dimimitian ayeuna.';
+  String get pretestDone => 'Rengse! Petualangan maneh dimimitian ayeuna.';
 
   @override
   String get startAdventure => 'Hayu!';
@@ -392,7 +392,7 @@ class AppLocalizationsSu extends AppLocalizations {
   String get cheerCelebrate2 => 'Keren!';
 
   @override
-  String get cheerCelebrate3 => 'Anjeun hasil!';
+  String get cheerCelebrate3 => 'Maneh hasil!';
 
   @override
   String get cheerCelebrate4 => 'Super!';
@@ -416,14 +416,14 @@ class AppLocalizationsSu extends AppLocalizations {
   String get cheerEncourage4 => 'Nuhun geus nyoba!';
 
   @override
-  String get cheerEncourage5 => 'Anjeun hebat!';
+  String get cheerEncourage5 => 'Maneh hebat!';
 
   @override
   String get donateExplainer =>
       'Coba Lagi gratis. Donasi sabaraha wae muka fitur sponsor keur kulawarga anjeun jeung ngabantu kami nyieun leuwih loba petualangan.';
 
   @override
-  String get donateUnavailable => 'Donasi teu aya dina alat ieu.';
+  String get donateUnavailable => 'Donasi teu aya dina HP ieu.';
 
   @override
   String get restoreDonation => 'Pulihkeun donasi samemehna';
@@ -433,10 +433,10 @@ class AppLocalizationsSu extends AppLocalizations {
       'Coba Lagi gratis. Tip sabaraha wae muka fitur sponsor keur kulawarga anjeun jeung ngabantu kami nyieun leuwih loba petualangan.';
 
   @override
-  String get tipsUnavailable => 'Tip teu aya dina alat ieu.';
+  String get tipsUnavailable => 'Tip teu aya dina HP ieu.';
 
   @override
-  String get restorePurchases => 'Pulihkeun pameulian';
+  String get restorePurchases => 'Pulihkeun nu geus dibeuli';
 
   @override
   String get haveUnlockCode => 'Boga kode?';
@@ -509,7 +509,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get playGoalConditions =>
-      'Tempo ka hareup! Teundeun blok maju di jero blok panon. Eta ngan maju lamun jalan di hareup kosong. Blok anjeun kudu hasil di unggal peta!';
+      'Tempo ka hareup! Teundeun blok maju di jero blok panon. Eta ngan maju lamun jalan di hareup kosong. Blok maneh kudu hasil di unggal peta!';
 
   @override
   String get updateAvailableTitle => 'Aya pembaruan';
@@ -543,17 +543,17 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get codeDrafts =>
-      'Unggal editor nyimpen draf sorangan. Draf kode kahiji asalna tina blok anjeun.';
+      'Unggal editor nyimpen draf sorangan. Draf kode kahiji asalna tina blok maneh.';
 
   @override
   String get codeHelp => 'Pituduh kode';
 
   @override
-  String get codeSource => 'Kode anjeun';
+  String get codeSource => 'Kode maneh';
 
   @override
   String get codeGuide =>
-      'Toel parentah pikeun nambahkeunana, atawa ketik sorangan. Ngaran parentah tetep sarua dina sakabeh basa. Tungtungan aksi ku (); jeung teundeun eusi ulangan jeung pamariksaan di antara kurung kurawal muka jeung nutup. Jumlah ulangan 1–9. Jieun Blok Ajaib ku define star, terus jalankeun ku star();. // ngamimitian komentar. Unggal parentah diitung hiji blok, kaasup parentah di jero kurung kurawal. Simpen angka ku steps = 3; jeung pake move(steps); pikeun maju sakitu. Angkana tetep sarua nepi ka anjeun nyimpen nu anyar. Simpen samemeh makena. until_flag ngulang eusi kurung kurawalna nepi ka robot nepi ka bandera, tanpa itungan.';
+      'Toel parentah pikeun nambahkeunana, atawa ketik sorangan. Ngaran parentah tetep sarua dina sakabeh basa. Tungtungan aksi ku (); jeung teundeun eusi ulangan jeung pamariksaan di antara kurung kurawal muka jeung nutup. Jumlah ulangan 1–9. Jieun Blok Ajaib ku define star, terus jalankeun ku star();. // ngamimitian komentar. Unggal parentah diitung hiji blok, kaasup parentah di jero kurung kurawal. Simpen angka ku steps = 3; jeung pake move(steps); pikeun maju sakitu. Angkana tetep sarua nepi ka maneh nyimpen nu anyar. Simpen samemeh makena. until_flag ngulang eusi kurung kurawalna nepi ka robot nepi ka bandera, tanpa itungan.';
 
   @override
   String get codeSyntax =>
@@ -574,7 +574,7 @@ class AppLocalizationsSu extends AppLocalizations {
       'Coba program nu leuwih pondok kalawan leuwih saeutik bagian nu ngarundak.';
 
   @override
-  String get codeDisallowed => 'Pake parentah nu aya keur tatarucingan ieu.';
+  String get codeDisallowed => 'Pake parentah nu aya keur teka-teki ieu.';
 
   @override
   String get codeLimit =>
@@ -615,14 +615,14 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get playGoalUntil =>
-      'Pake blok ulang nepi ka bandera: blok eta terus jalan sorangan, jadi anjeun teu kudu ngitung!';
+      'Pake blok ulang nepi ka bandera: blok eta terus jalan sorangan, jadi maneh teu kudu ngitung!';
 
   @override
-  String get conceptDebugging => 'Omean!';
+  String get conceptDebugging => 'Benerkeun!';
 
   @override
   String get playGoalDebugging =>
-      'Ups, blok ieu can pas! Pencet Jalan, tempo naon nu kajadian, terus omean.';
+      'Ups, blok ieu can pas! Pencet Jalan, tempo naon nu kajadian, terus benerkeun.';
 
   @override
   String get conceptVariables => 'Kotak Lengkah';
@@ -641,7 +641,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get playGoalVariables =>
-      'Simpen angka dina Kotak Lengkah anjeun, terus pake pikeun maju sakitu! Angkana bisa dipake deui atawa diganti. Nepi ka bandera jeung kumpulkeun sakabeh bentang.';
+      'Simpen angka dina Kotak Lengkah maneh, terus pake pikeun maju sakitu! Angkana bisa dipake deui atawa diganti. Nepi ka bandera jeung kumpulkeun sakabeh bentang.';
 
   @override
   String stepBoxValue(String value) {
@@ -654,7 +654,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get variableHint =>
-      'Simpen heula angka, terus pake kotak pikeun maju. Angkana tetep sarua nepi ka anjeun ngaganti.';
+      'Simpen heula angka, terus pake kotak pikeun maju. Angkana tetep sarua nepi ka maneh ngaganti.';
 
   @override
   String get tutorialTitle => 'Tempo kuring!';
@@ -692,7 +692,7 @@ class AppLocalizationsSu extends AppLocalizations {
       'Wuusss! Angin angkasa niup bentang tina tangkina, ka sakabeh planet.';
 
   @override
-  String get storyIntroLand => 'Bentangna beak, jadi kapalna kudu badarat.';
+  String get storyIntroLand => 'Bentangna beak, jadi kapalna kudu ndarat.';
 
   @override
   String get storyIntroBump => 'Ups, aya batu! Teu nanaon. Kuring coba deui!';
@@ -707,7 +707,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyArrivalDirections =>
-      'Kapalna badarat di planet nu pinuh ku papan pituduh. Arahna ka mana-mana!';
+      'Kapalna ndarat di planet nu pinuh ku papan pituduh. Arahna ka mana-mana!';
 
   @override
   String get storyArrivalDirectionsKoba =>
@@ -739,11 +739,11 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyArrivalConditions =>
-      'Halimun kandel nutupan planet ieu. Koba teu bisa nempo jalanna!';
+      'Kabut kandel nutupan planet ieu. Koba teu bisa nempo jalanna!';
 
   @override
   String get storyArrivalConditionsKoba =>
-      'Kuring ngahurungkeun lampu kuring jeung nempo ka hareup samemeh ngalengkah.';
+      'Kuring ngahurungkeun lampu kuring jeung nempo ka hareup samemeh maju.';
 
   @override
   String get storyArrivalVariables =>
@@ -751,15 +751,15 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyArrivalVariablesKoba =>
-      'Kotak ieu nginget angka! Angkana nyebutkeun sabaraha lengkah kuring leumpang.';
+      'Kotak ieu nginget angka! Angkana nyebutkeun sabaraha lengkah kuring jalan.';
 
   @override
   String get storyArrivalDebugging =>
-      'Aya nu ninggalkeun blok di jalan, sakabehna pagalo.';
+      'Aya nu ninggalkeun blok di jalan, sakabehna kusut.';
 
   @override
   String get storyArrivalDebuggingKoba =>
-      'Blok ieu can pas. Hayu neangan nu kudu diomean!';
+      'Blok ieu can pas. Hayu neangan nu kudu dibenerkeun!';
 
   @override
   String get storyArrivalUntil =>
@@ -767,7 +767,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyArrivalUntilKoba =>
-      'Lengkahna loba teuing keur diitung! Kuring leumpang wae terus nepi ka bandera.';
+      'Lengkahna loba teuing keur diitung! Kuring jalan wae terus nepi ka bandera.';
 
   @override
   String get storyArrivalOtherwise =>
@@ -775,7 +775,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyArrivalOtherwiseKoba =>
-      'Lamun jalanna kosong, kuring maju. Lamun henteu, kuring mengkol!';
+      'Lamun jalanna kosong, kuring maju. Lamun teu, kuring mengkol!';
 
   @override
   String get storyEnding =>
@@ -783,7 +783,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyEndingKoba =>
-      'Nuhun, Komandan! Anjeun ngabantu kuring manggihan sakabeh bentang.';
+      'Nuhun, Komandan! Maneh ngabantu kuring manggihan sakabeh bentang.';
 
   @override
   String get storyEndingMore =>
@@ -826,15 +826,15 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get storyThanksDebugging =>
-      'Pinuh deui! Nuhun geus ngajarkeun kuring ngomean blok, Komandan!';
+      'Pinuh deui! Nuhun geus ngajarkeun kuring ngabenerkeun blok, Komandan!';
 
   @override
   String get storyThanksUntil =>
-      'Pinuh deui! Nuhun geus ngajarkeun kuring leumpang nepi ka bandera, Komandan!';
+      'Pinuh deui! Nuhun geus ngajarkeun kuring jalan nepi ka bandera, Komandan!';
 
   @override
   String get storyThanksOtherwise =>
-      'Pinuh deui! Nuhun geus ngajarkeun kuring naon nu dipigawe lamun henteu, Komandan!';
+      'Pinuh deui! Nuhun geus ngajarkeun kuring naon nu dilakukeun lamun teu, Komandan!';
 
   @override
   String get watchHow => 'Tempo carana';
@@ -853,23 +853,23 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get tutorialFunctions =>
-      'Jieun blok ajaib anjeun sorangan dina baris bentang. Terus pake bentangna sababaraha kali!';
+      'Jieun blok ajaib maneh sorangan dina baris bentang. Terus pake bentangna sababaraha kali!';
 
   @override
   String get tutorialConditions =>
-      'Blok panon nempo ka hareup. Lamun jalanna kosong, kuring maju. Lamun henteu, kuring nungguan. Jadi blok nu sarua hasil di unggal peta!';
+      'Blok panon nempo ka hareup. Lamun jalanna kosong, kuring maju. Lamun teu, kuring nungguan. Jadi blok nu sarua hasil di unggal peta!';
 
   @override
   String get tutorialVariables =>
-      'Simpen angka dina Kotak Lengkah. Terus pake lengkah pikeun leumpang sakitu!';
+      'Simpen angka dina Kotak Lengkah. Terus pake lengkah pikeun jalan sakitu!';
 
   @override
   String get tutorialDebugging =>
-      'Blok ieu can pas. Pencet Jalan jeung perhatikeun. Terus toel blok nu kudu diomean, jeung toel blok nu bener!';
+      'Blok ieu can pas. Pencet Jalan jeung perhatikeun. Terus toel blok nu kudu dibenerkeun, jeung toel blok nu bener!';
 
   @override
   String get tutorialUntil =>
-      'Ulang nepi ka bandera terus jalan sorangan, jadi anjeun teu kudu ngitung!';
+      'Ulang nepi ka bandera terus jalan sorangan, jadi maneh teu kudu ngitung!';
 
   @override
   String get hintPattern =>
@@ -895,18 +895,18 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get tourPalette =>
-      'Ieu blok-blok anjeun. Toel hiji, atawa sered ka program anjeun.';
+      'Ieu blok-blok maneh. Toel hiji, atawa sered ka program maneh.';
 
   @override
   String get tourProgram =>
-      'Program anjeun aya di dieu. Kuring ngajalankeun blokna runtut, ti nu kahiji. Toel blok pikeun ngagantina.';
+      'Program maneh aya di dieu. Kuring ngajalankeun blokna runtut, ti nu kahiji. Toel blok pikeun ngagantina.';
 
   @override
-  String get tourGo => 'Pencet Jalan, jeung kuring nuturkeun blok-blok anjeun!';
+  String get tourGo => 'Pencet Jalan, jeung kuring nuturkeun blok-blok maneh!';
 
   @override
   String get tourStep =>
-      'Tombol ieu ngajalankeun hiji blok unggal kali, jadi anjeun bisa nempo kalawan taliti.';
+      'Tombol ieu ngajalankeun hiji blok unggal kali, jadi maneh bisa nempo pelan-pelan.';
 
   @override
   String get tourReset => 'Nu ieu mawa kuring balik deui ka awal.';
@@ -917,26 +917,26 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get tourFollow =>
-      'Ieu muterkeun peta saparapat puteran unggal kali, jadi anjeun bisa nempo tina sisi kuring.';
+      'Ieu muterkeun peta saparapat puteran unggal kali, jadi maneh bisa nempo tina sisi kuring.';
 
   @override
   String get tourBoards =>
-      'Di dieu aya sababaraha peta. Toel titik pikeun nempo unggal peta. Blok anjeun kudu mawa kuring nepi ka bandera di unggal peta!';
+      'Di dieu aya sababaraha peta. Toel titik pikeun nempo unggal peta. Blok maneh kudu mawa kuring nepi ka bandera di unggal peta!';
 
   @override
   String get tourListen =>
-      'Toel spiker pikeun ngadengekeun deui naon nu kudu dipigawe.';
+      'Toel spiker pikeun ngadengekeun deui naon nu kudu dilakukeun.';
 
   @override
   String get tourWarmUpListen =>
       'Dengekeun pananyana. Toel spiker pikeun ngadengekeun deui.';
 
   @override
-  String get tourWarmUpAnswer => 'Terus toel gambar nu ceuk anjeun bener!';
+  String get tourWarmUpAnswer => 'Terus toel gambar nu ceuk maneh bener!';
 
   @override
   String get tourWarmUpSteps =>
-      'Tapak suku nuduhkeun geus nepi ka mana anjeun ulin.';
+      'Tapak suku nuduhkeun geus nepi ka mana maneh ulin.';
 
   @override
   String get tourBlockForward => 'Panah hejo nyieun kuring maju hiji lengkah.';
@@ -967,7 +967,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get tourBlockIfElse =>
-      'Blok panon ieu boga dua baris: baris luhur jalan lamun jalanna kosong, baris handap lamun henteu.';
+      'Blok panon ieu boga dua baris: baris luhur jalan lamun jalanna kosong, baris handap lamun teu.';
 
   @override
   String get tourBlockUntilGoal =>
@@ -975,7 +975,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get tourBlockStar =>
-      'Blok bentang ngajalankeun blok dina baris bentang anjeun: blok ajaib jieunan anjeun sorangan.';
+      'Blok bentang ngajalankeun blok dina baris bentang maneh: blok ajaib jieunan maneh sorangan.';
 
   @override
   String get tourNext => 'Teruskeun';
@@ -991,7 +991,7 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get breakBody =>
-      'Anjeun geus ulin kalawan hebat. Reureuhkeun panon anjeun, coba ngolet, terus ulin deui engke.';
+      'Maneh geus ulin hebat pisan. Reureuhkeun panon maneh, coba ngolet, terus ulin deui engke.';
 
   @override
   String get breakHome => 'Balik deui ka pamaen';
@@ -1001,14 +1001,14 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get breakVoice =>
-      'Waktuna reureuh! Anjeun geus ulin kalawan hebat. Reureuhkeun panon anjeun, coba ngolet, terus ulin deui engke.';
+      'Waktuna reureuh! Maneh geus ulin hebat pisan. Reureuhkeun panon maneh, coba ngolet, terus ulin deui engke.';
 
   @override
   String get breakReminder => 'Pangeling reureuh';
 
   @override
   String get breakReminderHint =>
-      'Sanggeus ulin tatarucingan salila ieu, barudak diajak reureuh. Ngan kolot nu bisa neruskeun.';
+      'Sanggeus ulin teka-teki salila ieu, barudak diajak reureuh. Ngan kolot nu bisa neruskeun.';
 
   @override
   String get breakOff => 'Pareum';
@@ -1023,8 +1023,8 @@ class AppLocalizationsSu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ngan $count tatarucingan deui bisa mawa anjeun ka $island!',
-      one: 'Tatarucingan saterusna bisa mawa anjeun ka $island!',
+      other: 'Ngan $count teka-teki deui bisa mawa maneh ka $island!',
+      one: 'Teka-teki saterusna bisa mawa maneh ka $island!',
     );
     return '$_temp0';
   }
@@ -1095,7 +1095,7 @@ class AppLocalizationsSu extends AppLocalizations {
   String get stickerBook => 'Buku stiker';
 
   @override
-  String get stickerBookHello => 'Tempo sakabeh stiker anjeun!';
+  String get stickerBookHello => 'Tempo sakabeh stiker maneh!';
 
   @override
   String get stickersIslands => 'Planet';
@@ -1107,24 +1107,24 @@ class AppLocalizationsSu extends AppLocalizations {
   String get stickerGold => 'Sakabeh bentang geus kakumpulkeun!';
 
   @override
-  String get blockIfElse => 'Lamun kosong, lamun henteu';
+  String get blockIfElse => 'Lamun kosong, lamun teu';
 
   @override
   String get otherwiseRowClear => 'Lamun jalanna kosong';
 
   @override
-  String get otherwiseRowBlocked => 'Lamun henteu';
+  String get otherwiseRowBlocked => 'Lamun teu';
 
   @override
-  String get conceptOtherwise => 'Lamun henteu';
+  String get conceptOtherwise => 'Lamun teu';
 
   @override
   String get playGoalOtherwise =>
-      'Pake blok panon nu dua baris: lamun jalanna kosong, ngalengkah. Lamun henteu, mengkol!';
+      'Pake blok panon nu dua baris: lamun jalanna kosong, maju. Lamun teu, mengkol!';
 
   @override
   String get tutorialOtherwise =>
-      'Panon nempo ka hareup. Lamun jalanna kosong, ngalengkah. Lamun henteu, mengkol. Terus sakabehna diulang nepi ka bandera!';
+      'Panon nempo ka hareup. Lamun jalanna kosong, maju. Lamun teu, mengkol. Terus sakabehna diulang nepi ka bandera!';
 
   @override
   String starsEarned(int count) {
@@ -1132,11 +1132,11 @@ class AppLocalizationsSu extends AppLocalizations {
   }
 
   @override
-  String get progressFileTitle => 'Pindah ka alat sejen';
+  String get progressFileTitle => 'Pindah ka HP sejen';
 
   @override
   String progressFileHint(String name) {
-    return 'Simpen kamajuan $name kana file, terus buka dina Coba Lagi di alat sejen. Muka ngan ukur nambahan nu geus aya; euweuh nu leungit.';
+    return 'Simpen kamajuan $name kana file, terus buka dina Coba Lagi di HP sejen. Muka ngan ukur nambahan nu geus aya; euweuh nu leungit.';
   }
 
   @override
@@ -1174,22 +1174,22 @@ class AppLocalizationsSu extends AppLocalizations {
 
   @override
   String get playGoalExamples =>
-      'Panon nempo barang di hareup. Lamun katempo aman, ngalengkah. Lamun henteu, mengkol!';
+      'Panon nempo barang di hareup. Lamun katempo aman, maju. Lamun teu, mengkol!';
 
   @override
   String get tutorialExamples =>
-      'Anjeun geus nembongkeun gambar nu aman. Panon nempo ka hareup. Lamun katempo aman, kuring ngalengkah. Lamun henteu, kuring mengkol, nepi ka bandera!';
+      'Maneh geus nembongkeun gambar nu aman. Panon nempo ka hareup. Lamun katempo aman, kuring maju. Lamun teu, kuring mengkol, nepi ka bandera!';
 
   @override
   String get storyArrivalExamples => 'Aya barang anyar di jalanna planet ieu.';
 
   @override
   String get storyArrivalExamplesKoba =>
-      'Aya nu aman diliwatan, aya nu henteu. Ajar kuring ku gambar, engke kuring diajar!';
+      'Aya nu aman diliwatan, aya nu teu. Ajar kuring ku gambar, engke kuring diajar!';
 
   @override
   String get storyThanksExamples =>
-      'Pinuh deui! Nuhun geus ngajarkeun aku diajar tina conto, Komandan!';
+      'Pinuh deui! Nuhun geus ngajarkeun kuring diajar tina conto, Komandan!';
 
   @override
   String get sortSafe => 'Nu aman taroh di dieu.';
@@ -1208,7 +1208,7 @@ class AppLocalizationsSu extends AppLocalizations {
   String get sortMore => 'Gambar deui';
 
   @override
-  String get sortLetsGo => 'Hayu maen!';
+  String get sortLetsGo => 'Hayu ulin!';
 
   @override
   String get tourSortPicture => 'Gambar anyar. Taroh dina kelompok nu pas.';

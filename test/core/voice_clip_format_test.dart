@@ -18,7 +18,7 @@ void main() {
     final format = VoiceFormat.load();
     expect(format.name, 'mp3_22050_32');
     final languages = bundledVoiceLanguages();
-    expect(languages, ['en', 'id', 'jv', 'su']);
+    expect(languages, ['ace', 'en', 'id', 'jv', 'su']);
 
     final bad = <String>[];
     var clips = 0;

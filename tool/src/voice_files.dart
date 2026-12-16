@@ -17,6 +17,90 @@ Map<String, Object?> loadStrings(String language) =>
     jsonDecode(File('lib/app/l10n/app_$language.arb').readAsStringSync())
         as Map<String, Object?>;
 
+/// Words on screen stay unmarked. Acehnese speech to ElevenLabs gets the
+/// vowel marks back from [aceVowelFile], so lôn is not read as lon.
+const aceVowelFile = 'tool/speech/ace_vowels.json';
+
+final _aceMark = RegExp(r'[àáâäèéêëìíîïòóôöùúûü]');
+
+String _stripAceMark(String text) => text.replaceAllMapped(_aceMark, (match) {
+  return switch (match[0]!) {
+    'à' || 'á' || 'â' || 'ä' => 'a',
+    'è' || 'é' || 'ê' || 'ë' => 'e',
+    'ì' || 'í' || 'î' || 'ï' => 'i',
+    'ò' || 'ó' || 'ô' || 'ö' => 'o',
+    'ù' || 'ú' || 'û' || 'ü' => 'u',
+    _ => match[0]!,
+  };
+});
+
+class _AceVowels {
+  _AceVowels(this.phrases, this.words, this.pattern);
+
+  final List<(String, String)> phrases;
+  final Map<String, String> words;
+  final RegExp pattern;
+
+  static _AceVowels load() {
+    final json =
+        jsonDecode(File(aceVowelFile).readAsStringSync())
+            as Map<String, Object?>;
+    final phrases = (json['phrases']! as Map).cast<String, String>();
+    final words = (json['words']! as Map).cast<String, String>();
+    final keys = words.keys.toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    return _AceVowels(
+      [for (final entry in phrases.entries) (entry.key, entry.value)]
+        ..sort((a, b) => b.$1.length.compareTo(a.$1.length)),
+      words,
+      RegExp(
+        '\\b(${keys.map(RegExp.escape).join('|')})\\b',
+        caseSensitive: false,
+      ),
+    );
+  }
+}
+
+_AceVowels? _aceVowels;
+
+/// [display] as Acehnese should be spoken: vowel marks restored, the verb
+/// bôh (put) distinguished from boh (a thing), and IPA where a mark still
+/// comes out as the wrong sound.
+String markAceVowels(String display) {
+  final table = _aceVowels ??= _AceVowels.load();
+  var text = display;
+  for (final (from, to) in table.phrases) {
+    text = text.replaceAll(from, to);
+  }
+  return text.replaceAllMapped(table.pattern, (match) {
+    final found = match[0]!;
+    final spoken = table.words[found.toLowerCase()]!;
+    if (found.startsWith(RegExp('[A-Z]'))) {
+      return spoken[0].toUpperCase() + spoken.substring(1);
+    }
+    return spoken;
+  });
+}
+
+/// The screen spelling of [spoken], undoing [markAceVowels].
+///
+/// göt is written get on screen: ö cannot be shown, and the plain letter
+/// used there is e, not o. Phrase replacements, including IPA for sounds
+/// the vowel marks still mispronounce, are put back before the marks go.
+String aceAsShown(String spoken) {
+  final table = _aceVowels ??= _AceVowels.load();
+  var text = spoken;
+  final phrases = [...table.phrases]
+    ..sort((a, b) => b.$2.length.compareTo(a.$2.length));
+  for (final (from, to) in phrases) {
+    text = text.replaceAll(to, from);
+  }
+  return _stripAceMark(text).replaceAllMapped(
+    RegExp(r'\b[Gg]ot\b'),
+    (match) => match[0] == 'Got' ? 'Get' : 'get',
+  );
+}
+
 /// The MP3 voice format in `tool/elevenlabs.json` (`mp3_<sampleRate>_<kbps>`).
 ///
 /// Clips are stored mono. One speaker has no stereo image, so a second

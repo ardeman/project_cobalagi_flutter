@@ -48,6 +48,7 @@ flutter:
   assets:
     - assets/audio/en/
     - assets/audio/id/
+    - assets/audio/ace/
     - assets/audio/jv/
     - assets/audio/su/
     - assets/audio/music/

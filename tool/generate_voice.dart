@@ -21,11 +21,15 @@
 // voices.<speaker>.<lang>.clip_models (e.g. Indonesian lines that sound
 // Malay: eleven_multilingual_v2 ignores language_code).
 //
-// A language ElevenLabs can't speak (Acehnese, Minangkabau) sets
+// A language ElevenLabs can't speak (Minangkabau) sets
 // voices.<speaker>.<lang>.recordings: its clips are a native speaker's
 // recordings (tool/record_voice.dart) turned into the speaker's voice with
 // speech-to-speech; a line not recorded yet is skipped, so the app plays
-// the Indonesian clip instead.
+// the Indonesian clip instead. Acehnese is spoken directly by eleven_v4
+// with language_code ace. The screen text has no vowel marks; markAceVowels
+// puts them back for the request only. buët keeps the diphthong in one
+// syllable, and IPA keeps keu from splitting onto trôk and the review line
+// from being read with the wrong consonants.
 //
 // Voices, model and settings live in tool/elevenlabs.json. The stored clip is
 // mono at that file's output_format (sample rate and bitrate); normalize
@@ -119,7 +123,8 @@ Future<void> main(List<String> args) async {
         unrecorded++;
         continue;
       }
-      final text = strings[arbKey]! as String;
+      final shown = strings[arbKey]! as String;
+      final text = language == 'ace' ? markAceVowels(shown) : shown;
       // Some clips sound better on another model, e.g. when the default
       // model drifts into Malay: voices.<lang>.model_id or clip_models.
       final clipModels =

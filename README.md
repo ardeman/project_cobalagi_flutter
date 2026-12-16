@@ -164,7 +164,7 @@ Repeats take counts from 1 to 9 and `//` starts a comment. Command buttons offer
 
 Every clip is listed in `lib/core/audio/voice_clips.dart` with its words and its speaker: Koba (tours, goals, hints, cheers, demos, in the first person) or the narrator (warm-up questions, announcements, the story's narration). Missing clips are skipped silently. Clips live in `assets/audio/<language>/<clipId>.mp3` and are committed.
 
-**ElevenLabs** makes the Indonesian, English, Javanese and Sundanese clips. Put the API key in `.env` (copy `.env.example`; git-ignored). Voices, models and settings are in `tool/elevenlabs.json` under `voices.<speaker>.<language>`. Shipping clips needs a paid plan with a commercial license.
+**ElevenLabs** makes the Indonesian, English, Acehnese, Javanese and Sundanese clips. Put the API key in `.env` (copy `.env.example`; git-ignored). Voices, models and settings are in `tool/elevenlabs.json` under `voices.<speaker>.<language>`. Shipping clips needs a paid plan with a commercial license.
 
 ```sh
 dart run tool/generate_voice.dart --voices    # list voices in the account
@@ -186,18 +186,18 @@ dart run tool/reencode_voice.dart --check    # confirm the format, and that each
 
 ### Regional languages
 
-Javanese and Sundanese use direct text-to-speech with `eleven_v4`, following the user's sample review (Decisions, 2026-10-25). Generate their missing clips with `dart run tool/generate_voice.dart --lang jv` or `--lang su`. Javanese sets `language_code: jv`; Sundanese lets the model infer the language because it has no supported language code. Those clips shipped in 2.10.0; a native speaker can still correct the words and the pronunciation in a later update.
+Javanese, Sundanese and Acehnese use direct text-to-speech with `eleven_v4`. Generate missing clips with `dart run tool/generate_voice.dart --lang jv`, `--lang su` or `--lang ace`. Javanese sets `language_code: jv` and Acehnese sets `language_code: ace` (Decisions, 2026-10-25 and 2026-12-16). Sundanese leaves the language for the model to infer. Javanese and Sundanese shipped in 2.10.0. On 2026-12-16 their screen text was rewritten toward everyday child speech and the clips were regenerated; a native speaker can still correct the words and the pronunciation. Acehnese is offered; the user approved the samples on 2026-12-16. The words on screen have no vowel marks; `tool/speech/ace_vowels.json` restores them only in the text sent to ElevenLabs. Sounds the marks still mispronounce are written there in IPA.
 
-Acehnese and Minangkabau need native recordings (Decisions, 2026-10-24). Instead a native speaker reads the lines, and ElevenLabs speech-to-speech turns each reading into Koba's or the narrator's voice, keeping the pronunciation and removing background noise. These languages have `"recordings": true` in `tool/elevenlabs.json`. Raw recordings stay in the git-ignored `recordings/<language>/`.
+Minangkabau needs native recordings (Decisions, 2026-10-24). A native speaker reads the lines, and ElevenLabs speech-to-speech turns each reading into Koba's or the narrator's voice, keeping the pronunciation and removing background noise. Minangkabau has `"recordings": true` in `tool/elevenlabs.json`. Raw recordings stay in the git-ignored `recordings/min/`.
 
 ```sh
-# <lang> is ace (Acehnese) or min (Minangkabau)
-dart run tool/record_voice.dart --lang <lang>                   # record at the Mac, in your own terminal
+dart run tool/generate_voice.dart --lang ace --sample            # 5 Acehnese lines, to listen
+dart run tool/record_voice.dart --lang min                      # record at the Mac, in your own terminal
 dart run tool/record_voice.dart --mics                          # list microphones; pick one with --mic <index>
-dart run tool/record_voice.dart --lang <lang> --sheet           # script sheet for a speaker recording on a phone
-dart run tool/record_voice.dart --lang <lang> --import <folder> # their files, named 001, 002…
-dart run tool/generate_voice.dart --lang <lang> --sample        # convert 5 lines first, to listen
-dart run tool/generate_voice.dart --lang <lang>                 # convert every recorded line
+dart run tool/record_voice.dart --lang min --sheet              # script sheet for a speaker recording on a phone
+dart run tool/record_voice.dart --lang min --import <folder>    # their files, named 001, 002…
+dart run tool/generate_voice.dart --lang min --sample           # convert 5 lines first, to listen
+dart run tool/generate_voice.dart --lang min                    # convert every recorded line
 ```
 
 Sheet numbers follow `VoiceClips.all`, so make a new sheet when clips are added. Until every clip is recorded, a language plays the Indonesian clips and stays out of the language picker. Then list `assets/audio/<lang>/` in `pubspec.yaml` and drop `voiced: false` from its `AppLanguage`; `test/app/languages_test.dart` checks both.
@@ -393,11 +393,11 @@ Sponsors without store billing (GitHub builds) will buy through Dahlunas, Ardema
 
 ### Next: regional languages
 
-Javanese and Sundanese have generated voices and shipped in 2.10.0 before a native speaker's review (the user's choice); corrections to their texts or pronunciation go out in a later update. Acehnese and Minangkabau need recordings and remain hidden (see Voice-over → Regional languages).
+Javanese and Sundanese have generated voices and shipped in 2.10.0 before a native speaker's review (the user's choice). On 2026-12-16 their words were rewritten toward everyday child speech and the clips regenerated in the unreleased 2.12.0; a native speaker can still correct them. Acehnese is offered in the app (everyday speech, `eleven_v4`, clips bundled 2026-12-16 after the user approved the samples). Minangkabau still needs recordings (see Voice-over → Regional languages).
 
-1. **Check the texts:** a native speaker reads each ARB file and fixes stiff words.
-2. **Record the voices:** the user records Acehnese and Minangkabau. Convert, listen, then turn those languages on. Review the generated Javanese and Sundanese clips and replace any inaccurate lines.
-3. **Tell people:** a release that turns a language on is a new feature (minor version) and goes in the release notes, both listings and the website.
+1. **Check the texts:** a native speaker reads each ARB file and fixes stiff words. Acehnese was rewritten toward everyday speech on 2026-12-16 and the user approved its voice. Javanese and Sundanese were rewritten the same day (ngoko, and loma with `kuring` and `maneh`); a native speaker has not checked them.
+2. **Record the voices:** Acehnese clips are generated. The user records Minangkabau. Javanese and Sundanese clips were regenerated from the new words on 2026-12-16; replace any line a native speaker marks as inaccurate.
+3. **Tell people:** build 31 (2.12.0) names Acehnese in the release notes, the store descriptions and the website. Commit the version when asked, then upload the listing. A release that turns a language on is a new feature (minor version).
 
 ### Next: app size and memory
 

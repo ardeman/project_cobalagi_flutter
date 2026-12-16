@@ -21,7 +21,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get addPlayer => 'Ureueng meu\'en baro';
 
   @override
-  String get nickname => 'Nan panggilan';
+  String get nickname => 'Nan julok';
 
   @override
   String get chooseAvatar => 'Pileh gamba';
@@ -30,10 +30,10 @@ class AppLocalizationsAce extends AppLocalizations {
   String get save => 'Keubah';
 
   @override
-  String get cancel => 'Batai';
+  String get cancel => 'Batal';
 
   @override
-  String get delete => 'Hapoh';
+  String get delete => 'Sampoh';
 
   @override
   String get ok => 'Nyo';
@@ -47,7 +47,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get play => 'Meu\'en';
 
   @override
-  String get askAGrownUp => 'Lakee bantu bak ureueng tuha';
+  String get askAGrownUp => 'Lakee tulong bak ureueng tuha';
 
   @override
   String parentGateQuestion(int a, int b) {
@@ -64,7 +64,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get language => 'Bahsa';
 
   @override
-  String get languageSystem => 'Ikot perangkat';
+  String get languageSystem => 'Ikot alat';
 
   @override
   String get plan => 'Versi';
@@ -84,17 +84,17 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String progressTitle(String name) {
-    return 'Kemajuan $name';
+    return 'Kamajuan $name';
   }
 
   @override
   String get changeStartingIsland => 'Gantoe planet phon';
 
   @override
-  String get progressThisWeek => '7 uroe nyang ka lheueh';
+  String get progressThisWeek => '7 uroe keu likot';
 
   @override
-  String get progressAllTime => 'Yoh phon';
+  String get progressAllTime => 'Nibak phon';
 
   @override
   String progressPuzzles(int count) {
@@ -133,71 +133,71 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get progressSponsorOnly =>
-      'Sponsor jeuet geukalon laporan kemajuan nyang leungkap: teka-teki nyang ka lheueh, watee meu\'en, ngon kemajuan bak tiep-tiep planet.';
+      'Sponsor jeuet kalon laporan kamajuan nyang lengkap: teka-teki nyang ka lheueh, watee meu\'en, ngon kamajuan bak tiep-tiep planet.';
 
   @override
   String get music => 'Musik';
 
   @override
-  String get soundEffects => 'Su efek';
+  String get soundEffects => 'Bunyi';
 
   @override
-  String get hintArrowsFollowRoad => 'Panah peutunjok ikot jalan';
+  String get hintArrowsFollowRoad => 'Panah tunyok ikot jalan';
 
   @override
   String get hintArrowsFollowRoadHint =>
-      'Mate: panah ngadap u ateuh, lagee bak blok.';
+      'Mate: panah jih u ateuh, lagee bak blok.';
 
   @override
-  String get soundEffectsHint => 'Su peutunjok teutap meudeungo.';
+  String get soundEffectsHint => 'Su tunyok teutap jeuet deungo.';
 
   @override
-  String get supportCobaLagi => 'Dukong Coba Lagi';
+  String get supportCobaLagi => 'Bantu Coba Lagi';
 
   @override
-  String get debugPlanOverride => 'Debug: pake versi leungkap';
+  String get debugPlanOverride => 'Debug: pake versi lengkap';
 
   @override
   String get players => 'Ureueng meu\'en';
 
   @override
   String deletePlayerConfirm(String name) {
-    return 'Hapoh $name ngon mandum kemajuan jih?';
+    return 'Sampoh $name ngon mandum kamajuan jih?';
   }
 
   @override
   String get playerLimitReached =>
-      'Versi nyoe keu sidroe ureueng meu\'en mantong. Lakee bantu bak ureueng tuha.';
+      'Versi nyoe keu sidroe ureueng meu\'en mantong. Lakee tulong bak ureueng tuha.';
 
   @override
   String get run => 'Jak!';
 
   @override
-  String get step => 'Sa langkah';
+  String get step => 'Saboh langkah';
 
   @override
   String get reset => 'Phon lom';
 
   @override
-  String get undo => 'Peuriwang';
+  String get undo => 'Woe keu';
 
   @override
-  String get redo => 'Peubalek';
+  String get redo => 'Ulang keu';
 
   @override
-  String get clearBlocks => 'Hapoh mandum blok';
+  String get clearBlocks => 'Sampoh mandum blok';
 
   @override
-  String get removeBlock => 'Hapoh blok nyoe';
+  String get removeBlock => 'Sampoh blok nyoe';
 
   @override
   String get blockForward => 'U keue';
 
   @override
-  String get blockTurnLeft => 'Beulok u wie';
+  String get blockTurnLeft => 'Belok u wie';
 
   @override
-  String get blockTurnRight => 'Beulok u uneun';
+  String get blockTurnRight => 'Belok u uneun';
 
   @override
   String get blockRepeat => 'Ulang';
@@ -219,23 +219,23 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get feedbackOtherBoard =>
-      'Peta nyan ka jadeh! Peta nyoe laen, jadi kalon u keue sigohlom tiep langkah.';
+      'Peta nyan ka jeuet! Peta nyoe laen, jadi kalon u keue sigohlom tiep langkah.';
 
   @override
-  String get feedbackMissedStars => 'Kumpoi mandum bintang dilee.';
+  String get feedbackMissedStars => 'Peusapat mandum bintang dilee.';
 
   @override
   String get feedbackTooManySteps =>
       'Langkah jih le that! Cuba nyang leubeh bacut.';
 
   @override
-  String get home => 'Beranda';
+  String get home => 'Rumoh';
 
   @override
   String get conceptDirections => 'Arah';
 
   @override
-  String get conceptSequencing => 'Langkah keu langkah';
+  String get conceptSequencing => 'Langkah sa-sa';
 
   @override
   String get conceptLoops => 'Ulang-ulang';
@@ -253,34 +253,34 @@ class AppLocalizationsAce extends AppLocalizations {
   String get bonusAdventure => 'Petualangan bonus!';
 
   @override
-  String get decisionReview => 'Jak tamita harta karon bak planet nyang ilee.';
+  String get decisionReview => 'Jak tamita harta karun bak planet nyang ilee.';
 
   @override
   String get decisionReturn => 'Woe u petualangan kah!';
 
   @override
-  String get decisionMapComplete => 'Kah ka kajeulajah mandum planet!';
+  String get decisionMapComplete => 'Kah ka jak u mandum planet!';
 
   @override
-  String get hint => 'Peuleumah jalan jih';
+  String get hint => 'Tunyok jalan jih';
 
   @override
-  String get hintNextPattern => 'Peuleumah blok nyang meu-ulang';
+  String get hintNextPattern => 'Tunyok blok nyang meu-ulang';
 
   @override
-  String get hintNextRing => 'Peuleumah blok nyang peureulee gantoe';
+  String get hintNextRing => 'Tunyok blok nyang peureulee gantoe';
 
   @override
   String get repeatMore => 'Tamah sigo';
 
   @override
-  String get repeatFewer => 'Kurang sigo';
+  String get repeatFewer => 'Kureueng sigo';
 
   @override
   String get dropBlocksHere => 'Boh blok keunoe';
 
   @override
-  String get pretestWelcome => 'Hai, lon Koba! Jak tameu\'en peumanaih dilee!';
+  String get pretestWelcome => 'Hai, lon Koba! Jak tameu\'en pemanasan dilee!';
 
   @override
   String get pretestStart => 'Phon';
@@ -289,28 +289,28 @@ class AppLocalizationsAce extends AppLocalizations {
   String get listenAgain => 'Deungo lom';
 
   @override
-  String get promptReading => 'Gamba pat nyang pah ngon tuleh nyoe?';
+  String get promptReading => 'Gamba toh nyang pah ngon tuleh nyoe?';
 
   @override
   String get promptCounting => 'Padum boh?';
 
   @override
-  String get promptSideLeft => 'Teukan nyang di wie.';
+  String get promptSideLeft => 'Pencet nyang di wie.';
 
   @override
-  String get promptSideRight => 'Teukan nyang di uneun.';
+  String get promptSideRight => 'Pencet nyang di uneun.';
 
   @override
-  String get promptTurnLeft => 'Panah beulok u wie. Jinoe jih tunjok u pat?';
+  String get promptTurnLeft => 'Panah belok u wie. Jinoe jih tunyok u pat?';
 
   @override
-  String get promptTurnRight => 'Panah beulok u uneun. Jinoe jih tunjok u pat?';
+  String get promptTurnRight => 'Panah belok u uneun. Jinoe jih tunyok u pat?';
 
   @override
-  String get promptPattern => 'Peue nyang lheuh nyoe?';
+  String get promptPattern => 'Peue nyang treuk?';
 
   @override
-  String get promptSequencing => 'Langkah pat nyang trok u bandera?';
+  String get promptSequencing => 'Langkah toh nyang trok u bandera?';
 
   @override
   String get pretestDone => 'Ka lheueh! Petualangan kah phon jinoe.';
@@ -346,7 +346,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get wordBird => 'cicem';
 
   @override
-  String get wordCake => 'kueh';
+  String get wordCake => 'kue';
 
   @override
   String get colorRed => 'mirah';
@@ -369,7 +369,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get startingIsland => 'Planet phon';
 
   @override
-  String get retakePretest => 'Meu\'en peumanaih lom';
+  String get retakePretest => 'Meu\'en pemanasan lom';
 
   @override
   String placementNowAt(String island) {
@@ -377,10 +377,10 @@ class AppLocalizationsAce extends AppLocalizations {
   }
 
   @override
-  String get placementNotYet => 'Goh lom meu\'en peumanaih';
+  String get placementNotYet => 'Goh lom meu\'en pemanasan';
 
   @override
-  String get setByParent => 'geuato le ureueng tuha';
+  String get setByParent => 'ato le ureueng tuha';
 
   @override
   String get cheerCelebrate1 => 'Hebat!';
@@ -398,16 +398,16 @@ class AppLocalizationsAce extends AppLocalizations {
   String get cheerCelebrate5 => 'Wah, get that!';
 
   @override
-  String get cheerCelebrate6 => 'Luar biasa!';
+  String get cheerCelebrate6 => 'Get lumpah!';
 
   @override
-  String get cheerEncourage1 => 'Pikiran nyang get!';
+  String get cheerEncourage1 => 'Akal nyang get!';
 
   @override
-  String get cheerEncourage2 => 'Usaha nyang get!';
+  String get cheerEncourage2 => 'Buet nyang get!';
 
   @override
-  String get cheerEncourage3 => 'Jak tajak laju!';
+  String get cheerEncourage3 => 'Jak laju!';
 
   @override
   String get cheerEncourage4 => 'Teurimong gaseh ka kacuba!';
@@ -417,23 +417,23 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get donateExplainer =>
-      'Coba Lagi gratis. Donasi padum mantong jeuet geupeuhah fitur sponsor keu keluarga droeneuh ngon geubantu kamoe peugot leubeh le petualangan.';
+      'Coba Lagi gratis. Donasi padum mantong jeuet peuhah fitur sponsor keu keluarga droeneuh, ngon bantu kamoe peugot leubeh le petualangan.';
 
   @override
-  String get donateUnavailable => 'Donasi hana bak perangkat nyoe.';
+  String get donateUnavailable => 'Donasi hana bak alat nyoe.';
 
   @override
-  String get restoreDonation => 'Peuriwang donasi nyang ilee';
+  String get restoreDonation => 'Peuwoe donasi nyang ilee';
 
   @override
   String get tipExplainer =>
-      'Coba Lagi gratis. Tip padum mantong jeuet geupeuhah fitur sponsor keu keluarga droeneuh ngon geubantu kamoe peugot leubeh le petualangan.';
+      'Coba Lagi gratis. Tip padum mantong jeuet peuhah fitur sponsor keu keluarga droeneuh, ngon bantu kamoe peugot leubeh le petualangan.';
 
   @override
-  String get tipsUnavailable => 'Tip hana bak perangkat nyoe.';
+  String get tipsUnavailable => 'Tip hana bak alat nyoe.';
 
   @override
-  String get restorePurchases => 'Peuriwang peubloe';
+  String get restorePurchases => 'Peuwoe nyang ka teubloe';
 
   @override
   String get haveUnlockCode => 'Na kode?';
@@ -443,7 +443,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get buyUnlockCodeExplainer =>
-      'Bloe kode bak situs kamoe. Kode geukirem lewat email; laju peutamong lewat \"Na kode?\".';
+      'Bloe kode bak web kamoe. Kode jikirim lewat email; lheueh nyan tamong lewat \"Na kode?\".';
 
   @override
   String get unlockCode => 'Kode';
@@ -453,36 +453,36 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get unlockCodeRejected =>
-      'Kode nyan hana beulaku. Neupareksa lom, lheuh nyan neucuba sigo treuk.';
+      'Kode nyan hana jeuet. Neupareksa lom, lheueh nyan neucuba sigo treuk.';
 
   @override
   String get unlockCodeGithubOnly =>
-      'Kode nyoe keu aplikasi nibak GitHub. Bak aplikasi nyoe, bantuan meulalui toko aplikasi.';
+      'Kode nyoe keu aplikasi nibak GitHub. Bak aplikasi nyoe, bantu lewat toko aplikasi.';
 
   @override
-  String get thanksForSupport => 'Teurimong gaseh ka neudukong Coba Lagi!';
+  String get thanksForSupport => 'Teurimong gaseh ka neudukung Coba Lagi!';
 
   @override
   String get playGoal => 'Bantu lon trok u bandera!';
 
   @override
-  String get playGoalStars => 'Kumpoi mandum bintang, lheuh nyan u bandera!';
+  String get playGoalStars => 'Peusapat mandum bintang, lheueh nyan u bandera!';
 
   @override
   String get playGoalLoops => 'Pake blok ulang keu trok u bandera!';
 
   @override
   String get playGoalFunctions =>
-      'Pasoe blok bintang, lheuh nyan pake beule go keu trok u bandera!';
+      'Pasoe blok bintang, lheueh nyan pake le go keu trok u bandera!';
 
   @override
-  String get playHowTo => 'Tarek blok u kotak puteh, lheuh nyan teukan Jak!';
+  String get playHowTo => 'Tarek blok u kotak puteh, lheueh nyan pencet Jak!';
 
   @override
   String get backToIsland => 'Woe u planet';
 
   @override
-  String get continueAdventure => 'Lanjut petualangan';
+  String get continueAdventure => 'Terus petualangan';
 
   @override
   String levelNumber(int number) {
@@ -493,7 +493,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get levelLocked => 'Goh lom teuhah';
 
   @override
-  String get answerWas => 'Jaweuban jih nyang nyoe!';
+  String get answerWas => 'Jaweueb jih nyoe!';
 
   @override
   String get conceptConditions => 'Kalon u keue';
@@ -506,31 +506,31 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get playGoalConditions =>
-      'Kalon u keue! Boh blok u keue lam blok mata. Jih jak u keue meunyo jalan di keue soh mantong. Blok kah beu jeuet bak tiep-tiep peta!';
+      'Kalon u keue! Boh blok u keue lam blok mata. Jih cuma jak u keue meunyo jalan di keue soh. Blok kah beu jeuet bak tiep-tiep peta!';
 
   @override
   String get updateAvailableTitle => 'Na versi baro';
 
   @override
   String get updateAvailableBody =>
-      'Versi baro Coba Lagi ka na. Lakee bantu bak ureueng tuha keu peubaro aplikasi.';
+      'Versi baro Coba Lagi ka na. Lakee tulong bak ureueng tuha keu peubaro aplikasi.';
 
   @override
-  String get updateWithParent => 'Lakee bantu keu peubaro';
+  String get updateWithParent => 'Lakee tulong keu peubaro';
 
   @override
-  String get updateContinue => 'Lanjut meu\'en';
+  String get updateContinue => 'Terus meu\'en';
 
   @override
   String get updateOpenFailed =>
-      'Peubaro goh lom jeuet teuhah. Cuba lom atawa lanjut meu\'en.';
+      'Peubaro goh lom jeuet peuhah. Cuba lom atawa terus meu\'en.';
 
   @override
   String get codeTab => 'Tab Kode';
 
   @override
   String get codeTabHint =>
-      'Aneuk jeuet jiketik kode seulaen pake blok gamba. Meu\'en peumanaih geupeuudep keu aneuk nyang ka jeuet jibeuet.';
+      'Aneuk jeuet ketik kode, kon blok gamba mantong. Pemanasan jipeuudep nyan keu aneuk nyang ka jeuet beuet.';
 
   @override
   String get editorBlocks => 'Blok';
@@ -540,21 +540,21 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get codeDrafts =>
-      'Tiep-tiep editor jikeubah draf droe. Draf kode phon teuka nibak blok kah.';
+      'Tiep editor jikeubah draf droe. Draf kode phon teuka nibak blok kah.';
 
   @override
-  String get codeHelp => 'Panduan kode';
+  String get codeHelp => 'Cara kode';
 
   @override
   String get codeSource => 'Kode kah';
 
   @override
   String get codeGuide =>
-      'Teukan peurintah keu tamah, atawa ketik keudroe. Nan peurintah teutap sama bak bahsa pat mantong. Akhe aksi ngon (); ngon boh isi ulang ngon pareksa antara kurong kurawai buka ngon tutop. Jumlah ulang 1–9. Peugot Blok Ajaib ngon define star, lheuh nyan jalankan ngon star();. // phon komentar. Tiep peurintah teuhitong sa blok, meuhat peurintah lam kurong kurawai. Keubah angka ngon steps = 3; ngon pake move(steps); keu jak u keue sabe le nyan. Angka teutap sama trok kah keubah nyang baro. Keubah dilee sigohlom pake. until_flag jiulang isi kurong kurawai jih trok robot trok u bandera, hana peureulee bileung.';
+      'Pencet peurintah keu tamah, atawa ketik keudroe. Nan peurintah teutap saban bak bahsa pat mantong. Tamah (); bak akhe aksi, ngon boh isi ulang ngon pareksa lam kurung kurawal buka ngon tutop. Ulang nyan 1–9 go. Peugot Blok Ajaib ngon define star, lheueh nyan peujalan ngon star();. // phon komentar. Tiep peurintah jingeutong sa blok, meunan cit nyang lam kurung kurawal. Keubah angka ngon steps = 3; ngon pake move(steps); keu jak u keue saban le nyan. Angka teutap saban trok kah keubah nyang baro. Keubah dilee sigohlom pake. until_flag jiulang isi kurong kurawal jih trok robot trok u bandera, hana peureulee bileung.';
 
   @override
   String get codeSyntax =>
-      'Pareksa nan peurintah, kurong, kurong kurawai, ngon titek koma.';
+      'Pareksa nan peurintah, kurung, kurung kurawal, ngon titik koma.';
 
   @override
   String get codeNumber => 'Pileh angka nibak 1 trok 9.';
@@ -567,16 +567,17 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get codeTooLarge =>
-      'Cuba program nyang leubeh paneuk ngon leubeh bacut bagian meutingkat.';
+      'Cuba program nyang leubeh paneuk, ngon bacut bagian meususon.';
 
   @override
   String get codeDisallowed => 'Pake peurintah nyang na keu teka-teki nyoe.';
 
   @override
-  String get codeLimit => 'Cuba kurang peurintah mangat pah ngon bateue blok.';
+  String get codeLimit =>
+      'Cuba kureueng peurintah supaya pah ngon bateue blok.';
 
   @override
-  String get codeEmptyBody => 'Tamah peurintah lam kurong kurawai.';
+  String get codeEmptyBody => 'Tamah peurintah lam kurung kurawal.';
 
   @override
   String get codeEmptyStar =>
@@ -584,7 +585,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get codeRecursiveStar =>
-      'Pake langkah, beulok, ulang, atawa pareksa lam define star.';
+      'Pake langkah, belok, ulang, atawa pareksa lam define star.';
 
   @override
   String get codeReady => 'Ka siap keu jalan';
@@ -594,12 +595,12 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String codeLine(int line, String message) {
-    return 'Bareh $line: $message';
+    return 'Baris $line: $message';
   }
 
   @override
   String codeRunningLine(int line) {
-    return 'Teungoh jalan bareh $line';
+    return 'Teungoh jalan baris $line';
   }
 
   @override
@@ -617,7 +618,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get playGoalDebugging =>
-      'Ups, blok nyoe goh lom pah! Teukan Jak, kalon peue nyang teujadi, lheuh nyan peugot.';
+      'Ups, blok nyoe goh lom pah! Pencet Jak, kalon peue nyang teujadi, lheueh nyan peugot.';
 
   @override
   String get conceptVariables => 'Kotak Langkah';
@@ -636,7 +637,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get playGoalVariables =>
-      'Keubah angka lam Kotak Langkah kah, lheuh nyan pake keu jak u keue sabe le nyan! Angka jih jeuet pake lom atawa gantoe. Trok u bandera ngon kumpoi mandum bintang.';
+      'Keubah angka lam Kotak Langkah kah, lheueh nyan pake keu jak u keue saban le nyan! Angka jih jeuet pake lom atawa gantoe. Trok u bandera ngon peusapat mandum bintang.';
 
   @override
   String stepBoxValue(String value) {
@@ -649,7 +650,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get variableHint =>
-      'Keubah angka dilee, lheuh nyan pake kotak keu jak u keue. Angka teutap sama trok kah gantoe.';
+      'Keubah angka dilee, lheueh nyan pake kotak keu jak u keue. Angka teutap saban trok kah gantoe.';
 
   @override
   String get tutorialTitle => 'Kalon lon!';
@@ -667,7 +668,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get storyTitle => 'Kapai bintang Koba';
 
   @override
-  String get storyShelfIntro => 'Phon hikayat';
+  String get storyShelfIntro => 'Phon cerita';
 
   @override
   String get storyShelfNewPlanet => 'Planet baro';
@@ -684,7 +685,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyIntroWind =>
-      'Wuusss! Angen angkasa jipeu-ayon bintang nibak tangki jih, u mandum planet.';
+      'Wuusss! Angen angkasa jipup bintang nibak tangki jih, u mandum planet.';
 
   @override
   String get storyIntroLand => 'Bintang jih ka habeh, jadi kapai jih beutron.';
@@ -694,35 +695,35 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyIntroHelp =>
-      'Jak tamita bintang jih sajan-sajan. Keuneuk kah bantu lon, Komandan?';
+      'Jak tamita bintang jih sajan-sajan. Tem kah bantu lon, Komandan?';
 
   @override
   String get storyFly =>
-      'Tangki lon ka meutamah bintang! Jak u planet nyang lheuh nyoe!';
+      'Bintang lam tangki lon ka leubeh! Jak u planet nyang treuk!';
 
   @override
   String get storyArrivalDirections =>
-      'Kapai jih tron bak planet nyang peunoh papan peutunjok. Arah jih u pat-pat mantong!';
+      'Kapai jih tron bak planet nyang peunoh papan tunyok. Arah jih u pat-pat mantong!';
 
   @override
   String get storyArrivalDirectionsKoba =>
-      'Lon beujak u pat? Peuleumah ngon panah: u keue, u wie, atawa u uneun!';
+      'Lon beujak u pat? Tunyok ngon panah: u keue, u wie, atawa u uneun!';
 
   @override
   String get storyArrivalSequencing =>
-      'Di sinoe, bintang jih na sapanjang jalan nyang meubeulok-beulok.';
+      'Di sinoe, bintang jih na sapanjang jalan nyang meubelok-belok.';
 
   @override
   String get storyArrivalSequencingKoba =>
-      'Lon peureulee mandum langkah jih meuurot, sa-sa!';
+      'Lon peureulee mandum langkah jih meu-urot, sa-sa!';
 
   @override
   String get storyArrivalLoops =>
-      'Bak planet nyoe, jalan jih u keue, beulok, u keue, beulok, meu-ulang-ulang.';
+      'Bak planet nyoe, jalan jih u keue, belok, u keue, belok, meu-ulang-ulang.';
 
   @override
   String get storyArrivalLoopsKoba =>
-      'Le that langkah jih! Na jalan pintaih, hana?';
+      'Le that langkah jih! Na jalan pintas, hana?';
 
   @override
   String get storyArrivalFunctions =>
@@ -730,15 +731,15 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyArrivalFunctionsKoba =>
-      'Blok nyoe jeuet jiingat gerakan lon! Peurunoe sigo, lheuh nyan pake beule go.';
+      'Blok nyoe jeuet ingat gerakan lon! Peurunoe sigo, lheueh nyan pake le go.';
 
   @override
   String get storyArrivalConditions =>
-      'Kabot teubai jitop planet nyoe. Koba hana jeuet jikalon jalan jih!';
+      'Kabut teubai jitop planet nyoe. Koba hana jeuet jikalon jalan jih!';
 
   @override
   String get storyArrivalConditionsKoba =>
-      'Lon peuudep lampu lon ngon lon kalon u keue sigohlom lon melangkah.';
+      'Lon peuudep lampu lon, lheueh nyan lon kalon u keue sigohlom lon jak.';
 
   @override
   String get storyArrivalVariables =>
@@ -746,11 +747,11 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyArrivalVariablesKoba =>
-      'Kotak nyoe jiingat angka! Angka jih jipeugah padum langkah lon jak.';
+      'Kotak nyoe ingat angka! Angka jih peugah padum langkah lon jak.';
 
   @override
   String get storyArrivalDebugging =>
-      'Na nyang jitinggai blok bak jalan, mandum jih ka meutuka.';
+      'Na nyang tinggai blok bak jalan, mandum ka meutuka.';
 
   @override
   String get storyArrivalDebuggingKoba =>
@@ -770,7 +771,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyArrivalOtherwiseKoba =>
-      'Meunyo jalan jih soh, lon jak u keue. Meunyo hana, lon beulok!';
+      'Meunyo jalan jih soh, lon jak u keue. Meunyo hana, lon belok!';
 
   @override
   String get storyEnding =>
@@ -789,11 +790,11 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyNewPlanet =>
-      'Wuusss! Angen angkasa jipeu-ayon padum boh bintang nibak tangki, u planet nyang goh lom meuteumee.';
+      'Wuusss! Angen angkasa jipup padum boh bintang nibak tangki, u planet nyang goh lom meuteumee.';
 
   @override
   String get storyNewPlanetKoba =>
-      'Planet baro! Keuneuk kah bantu lon mita bintang lom, Komandan?';
+      'Planet baro! Tem kah bantu lon mita bintang lom, Komandan?';
 
   @override
   String get storyThanksDirections =>
@@ -801,7 +802,7 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get storyThanksSequencing =>
-      'Peunoh lom! Teurimong gaseh ka kapeurunoe lon langkah meuurot, Komandan!';
+      'Peunoh lom! Teurimong gaseh ka kapeurunoe lon langkah meu-urot, Komandan!';
 
   @override
   String get storyThanksLoops =>
@@ -836,31 +837,31 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get tutorialDirections =>
-      'Teukan blok panah keu peugah bak lon u pat lon beujak: u keue, beulok u wie, beulok u uneun. Lheuh nyan teukan Jak!';
+      'Pencet blok panah keu peugah bak lon u pat lon beujak: u keue, belok u wie, belok u uneun. Lheueh nyan pencet Jak!';
 
   @override
   String get tutorialSequencing =>
-      'Suson langkah jih meuurot, sa-sa, trok u bandera.';
+      'Suson langkah jih meu-urot, sa-sa, trok u bandera.';
 
   @override
   String get tutorialLoops =>
-      'Langkah jih sama laju? Peutamong u blok ulang, lheuh nyan pileh padum go!';
+      'Langkah jih saban laju? Pasoe lam blok ulang, lheueh nyan pileh padum go!';
 
   @override
   String get tutorialFunctions =>
-      'Peugot blok ajaib kah keudroe bak bareh bintang. Lheuh nyan pake bintang jih beule go!';
+      'Peugot blok ajaib kah keudroe bak baris bintang. Lheueh nyan pake bintang jih le go!';
 
   @override
   String get tutorialConditions =>
-      'Blok mata jikalon u keue. Meunyo jalan jih soh, lon jak u keue. Meunyo hana, lon preh. Jadi blok nyang sama jeuet bak tiep-tiep peta!';
+      'Blok mata jikalon u keue. Meunyo jalan jih soh, lon jak u keue. Meunyo hana, lon preh. Jadi blok nyang saban jeuet bak tiep-tiep peta!';
 
   @override
   String get tutorialVariables =>
-      'Keubah angka lam Kotak Langkah. Lheuh nyan pake langkah keu jak sabe le nyan!';
+      'Keubah angka lam Kotak Langkah. Lheueh nyan pake langkah keu jak saban le nyan!';
 
   @override
   String get tutorialDebugging =>
-      'Blok nyoe goh lom pah. Teukan Jak ngon kalon beugot. Lheuh nyan teukan blok nyang peureulee peugot, ngon teukan blok nyang beutoi!';
+      'Blok nyoe goh lom pah. Pencet Jak ngon kalon beugot. Lheueh nyan pencet blok nyang peureulee peugot, ngon pencet blok nyang beutoi!';
 
   @override
   String get tutorialUntil =>
@@ -868,10 +869,10 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get hintPattern =>
-      'Blok-blok nyoe jiteuka lom ngon lom. Cuba pake blok ulang!';
+      'Blok-blok nyoe teuka lom ngon lom. Cuba pake blok ulang!';
 
   @override
-  String get hintAgain => 'Teukan lampu lom keu kalon blok nyang meu-ulang!';
+  String get hintAgain => 'Pencet lampu lom keu kalon blok nyang meu-ulang!';
 
   @override
   String get hintLookHere =>
@@ -891,121 +892,120 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get tourPalette =>
-      'Nyoe blok-blok kah. Teukan saboh, atawa tarek u program kah.';
+      'Nyoe blok-blok kah. Pencet saboh, atawa tarek u program kah.';
 
   @override
   String get tourProgram =>
-      'Program kah na di sinoe. Lon jalankan blok jih meuurot, nibak nyang phon. Teukan blok keu gantoe.';
+      'Program kah na di sinoe. Lon peujalan blok jih meu-urot, nibak nyang phon. Pencet blok keu gantoe.';
 
   @override
-  String get tourGo => 'Teukan Jak, ngon lon ikot blok-blok kah!';
+  String get tourGo => 'Pencet Jak, ngon lon ikot blok-blok kah!';
 
   @override
   String get tourStep =>
-      'Tumboi nyoe jijalankan saboh blok tiep go, jadi kah jeuet kakalon beugot.';
+      'Tombol nyoe peujalan saboh blok tiep go, jadi kah jeuet kalon beugot.';
 
   @override
-  String get tourReset => 'Nyang nyoe jiba lon woe u phon.';
+  String get tourReset => 'Nyang nyoe ba lon woe u phon.';
 
   @override
   String get tourHint =>
-      'Bingong? Lheuh padum go cuba, lampu jiudep. Tiep go teukan jipeuleumah bacut treuk: phon jalan jih, lheuh nyan blok pat nyang peureulee gantoe. Tanda ubit bak lampu jipeuleumah peue nyang lheuh nyoe.';
+      'Bingong? Lheueh padum go cuba, lampu jipeuudep. Tiep go pencet, leumah bacut treuk: phon jalan jih, lheueh nyan blok toh nyang peureulee gantoe. Tanda ubit bak lampu peuleumah peue nyang treuk.';
 
   @override
   String get tourFollow =>
-      'Nyoe jiputa peta seuperpeuet putaran tiep go, jadi kah jeuet kakalon nibak sisi lon.';
+      'Nyoe puta peta seperempat putaran tiep go, jadi kah jeuet kalon nibak sisi lon.';
 
   @override
   String get tourBoards =>
-      'Di sinoe na padum boh peta. Teukan titek keu kalon tiep peta. Blok kah beujiba lon trok u bandera bak tiep-tiep peta!';
+      'Di sinoe na padum boh peta. Pencet titik keu kalon tiep peta. Blok kah beu ba lon trok u bandera bak tiep-tiep peta!';
 
   @override
   String get tourListen =>
-      'Teukan speaker keu deungo lom peue nyang beukapeugot.';
+      'Pencet speaker keu deungo lom peue nyang beupeugot.';
 
   @override
   String get tourWarmUpListen =>
-      'Deungo pertanyaan jih. Teukan speaker keu deungo lom.';
+      'Deungo soalan jih. Pencet speaker keu deungo lom.';
 
   @override
   String get tourWarmUpAnswer =>
-      'Lheuh nyan teukan gamba nyang kah pikee beutoi!';
+      'Lheueh nyan pencet gamba nyang kah pike beutoi!';
 
   @override
-  String get tourWarmUpSteps =>
-      'Bekaih gaki jipeuleumah padum jeuoh kah ka meu\'en.';
+  String get tourWarmUpSteps => 'Tapak gaki tunyok padum jeuoh kah ka meu\'en.';
 
   @override
-  String get tourBlockForward => 'Panah ijo jipeujak lon u keue sa langkah.';
+  String get tourBlockForward => 'Panah ijo peujak lon u keue saboh langkah.';
 
   @override
   String get tourBlockTurnLeft =>
-      'Panah biru jipeubeulok lon u wie, hana meupinah.';
+      'Panah biru peubelok lon u wie, hana meupinah.';
 
   @override
   String get tourBlockTurnRight =>
-      'Panah oranye jipeubeulok lon u uneun, hana meupinah.';
+      'Panah oranye peubelok lon u uneun, hana meupinah.';
 
   @override
   String get tourBlockRepeat =>
-      'Blok ulang jijalankan blok lam jih meu-ulang go. Teukan kurang atawa tamah keu pileh padum go.';
+      'Blok ulang peujalan blok lam jih meu-ulang. Pencet kureueng atawa tamah keu pileh padum go.';
 
   @override
   String get tourBlockSetSteps =>
-      'Kotak Langkah jikeubah jumlah langkah. Teukan kurang atawa tamah keu gantoe.';
+      'Kotak Langkah jikeubah padum langkah. Pencet kureueng atawa tamah keu gantoe.';
 
   @override
   String get tourBlockMoveSteps =>
-      'Panah nyoe jipeujak lon u keue sabe le angka lam Kotak Langkah.';
+      'Panah nyoe peujak lon u keue saban angka lam Kotak Langkah.';
 
   @override
   String get tourBlockIfPathClear =>
-      'Blok mata jikalon u keue. Blok lam jih jijak meunyo jalan jih soh mantong.';
+      'Blok mata kalon u keue. Blok lam jih jak meunyo jalan jih soh mantong.';
 
   @override
   String get tourBlockIfElse =>
-      'Blok mata nyoe na dua bareh: bareh ateuh jijak meunyo jalan jih soh, bareh yup meunyo hana.';
+      'Blok mata nyoe na dua baris: baris ateuh jak meunyo jalan jih soh, baris yup meunyo hana.';
 
   @override
   String get tourBlockUntilGoal =>
-      'Ulang trok u bandera jijalankan blok lam jih laju-laju, trok lon trok u bandera.';
+      'Ulang trok u bandera peujalan blok lam jih laju-laju, trok lon trok u bandera.';
 
   @override
   String get tourBlockStar =>
-      'Blok bintang jijalankan blok bak bareh bintang kah: blok ajaib peugot kah keudroe.';
+      'Blok bintang peujalan blok bak baris bintang kah: blok ajaib peugot kah keudroe.';
 
   @override
-  String get tourNext => 'Lanjut';
+  String get tourNext => 'Treuk';
 
   @override
   String get tourDone => 'Ka meuphom!';
 
   @override
-  String get tourHelp => 'Pakriban cara jih?';
+  String get tourHelp => 'Pakri cara jih?';
 
   @override
-  String get breakTitle => 'Watee meupioh!';
+  String get breakTitle => 'Watee piyoh!';
 
   @override
   String get breakBody =>
-      'Kah ka meu\'en ngon hebat. Peupioh mata kah, cuba meuregang, lheuh nyan meu\'en lom teuma.';
+      'Kah ka meu\'en ngon hebat. Piyoh mata kah, cuba meuregang, lheueh nyan meu\'en lom teuma.';
 
   @override
   String get breakHome => 'Woe u ureueng meu\'en';
 
   @override
-  String get breakContinue => 'Ureueng tuha jeuet geulanjut';
+  String get breakContinue => 'Ureueng tuha jeuet terus';
 
   @override
   String get breakVoice =>
-      'Watee meupioh! Kah ka meu\'en ngon hebat. Peupioh mata kah, cuba meuregang, lheuh nyan meu\'en lom teuma.';
+      'Watee piyoh! Kah ka meu\'en ngon hebat. Piyoh mata kah, cuba meuregang, lheueh nyan meu\'en lom teuma.';
 
   @override
-  String get breakReminder => 'Peuingat meupioh';
+  String get breakReminder => 'Peuingat piyoh';
 
   @override
   String get breakReminderHint =>
-      'Lheuh meu\'en teka-teki sabe treb nyoe, aneuk geujak meupioh. Ureueng tuha mantong nyang jeuet geulanjut.';
+      'Lheueh meu\'en teka-teki treb nyoe, aneuk teujak piyoh. Ureueng tuha mantong nyang jeuet terus.';
 
   @override
   String get breakOff => 'Mate';
@@ -1020,14 +1020,14 @@ class AppLocalizationsAce extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count teka-teki treuk jeuet jiba kah u $island!',
-      one: 'Teka-teki nyang lheuh nyoe jeuet jiba kah u $island!',
+      other: 'Cuma $count teka-teki treuk jeuet ba kah u $island!',
+      one: 'Teka-teki nyang treuk jeuet ba kah u $island!',
     );
     return '$_temp0';
   }
 
   @override
-  String get conceptWarmUp => 'Peumanaih';
+  String get conceptWarmUp => 'Pemanasan';
 
   @override
   String get warmUpCounting => 'Bileung';
@@ -1060,28 +1060,28 @@ class AppLocalizationsAce extends AppLocalizations {
   String get playAgain => 'Meu\'en lom';
 
   @override
-  String get promptColorRed => 'Teukan nyang mirah!';
+  String get promptColorRed => 'Pencet nyang mirah!';
 
   @override
-  String get promptColorBlue => 'Teukan nyang biru!';
+  String get promptColorBlue => 'Pencet nyang biru!';
 
   @override
-  String get promptColorGreen => 'Teukan nyang ijo!';
+  String get promptColorGreen => 'Pencet nyang ijo!';
 
   @override
-  String get promptColorYellow => 'Teukan nyang kuneng!';
+  String get promptColorYellow => 'Pencet nyang kuneng!';
 
   @override
-  String get promptShapeCircle => 'Teukan lingkaran!';
+  String get promptShapeCircle => 'Pencet lingkaran!';
 
   @override
-  String get promptShapeSquare => 'Teukan persegi!';
+  String get promptShapeSquare => 'Pencet persegi!';
 
   @override
-  String get promptShapeTriangle => 'Teukan segitiga!';
+  String get promptShapeTriangle => 'Pencet segitiga!';
 
   @override
-  String get promptShapeHeart => 'Teukan ate!';
+  String get promptShapeHeart => 'Pencet ate!';
 
   @override
   String playLevel(int number) {
@@ -1089,7 +1089,7 @@ class AppLocalizationsAce extends AppLocalizations {
   }
 
   @override
-  String get stickerBook => 'Kitab stiker';
+  String get stickerBook => 'Buku stiker';
 
   @override
   String get stickerBookHello => 'Kalon mandum stiker kah!';
@@ -1101,7 +1101,7 @@ class AppLocalizationsAce extends AppLocalizations {
   String get stickerNotYet => 'Goh lom meuteumee';
 
   @override
-  String get stickerGold => 'Mandum bintang ka meukumpoi!';
+  String get stickerGold => 'Mandum bintang ka meuteumee!';
 
   @override
   String get blockIfElse => 'Meunyo soh, meunyo hana';
@@ -1117,11 +1117,11 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get playGoalOtherwise =>
-      'Pake blok mata ngon dua bareh: meunyo jalan jih soh, jak sa langkah. Meunyo hana, beulok!';
+      'Pake blok mata ngon dua baris: meunyo jalan jih soh, saboh langkah. Meunyo hana, belok!';
 
   @override
   String get tutorialOtherwise =>
-      'Mata jikalon u keue. Meunyo jalan jih soh, jak sa langkah. Meunyo hana, beulok. Lheuh nyan mandum jih meu-ulang trok u bandera!';
+      'Mata kalon u keue. Meunyo jalan jih soh, saboh langkah. Meunyo hana, belok. Lheueh nyan mandum meu-ulang trok u bandera!';
 
   @override
   String starsEarned(int count) {
@@ -1133,31 +1133,31 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String progressFileHint(String name) {
-    return 'Keubah kemajuan $name lam file, lheuh nyan peuhah bak Coba Lagi lam alat laen. Peuhah cit meutamah bak nyang ka na; hana nyang gadoh.';
+    return 'Keubah kamajuan $name lam file, lheueh nyan peuhah bak Coba Lagi lam alat laen. Peuhah nyan mantong tamah bak nyang ka na; hana nyang gadoh.';
   }
 
   @override
-  String get saveProgress => 'Keubah kemajuan';
+  String get saveProgress => 'Keubah kamajuan';
 
   @override
-  String get loadProgress => 'Peuhah kemajuan';
+  String get loadProgress => 'Peuhah kamajuan';
 
   @override
   String loadProgressConfirm(String fileName, String name) {
-    return 'Tamah kemajuan nibak file $fileName u $name? Bintang ngon pelajaran nyang ka seuleusoe nibak duwa jih teutap meukeubah.';
+    return 'Tamah kamajuan nibak file $fileName u $name? Bintang ngon pelajaran nyang ka lheueh nibak dua jih teutap meukeubah.';
   }
 
   @override
   String get load => 'Peuhah';
 
   @override
-  String get progressSaved => 'Kemajuan ka meukeubah';
+  String get progressSaved => 'Kamajuan ka meukeubah';
 
   @override
-  String get progressLoaded => 'Kemajuan ka meupeuhah';
+  String get progressLoaded => 'Kamajuan ka meupeuhah';
 
   @override
-  String get progressFileNotProgress => 'File nyoe kon kemajuan Coba Lagi.';
+  String get progressFileNotProgress => 'File nyoe kon kamajuan Coba Lagi.';
 
   @override
   String get progressFileTooNew =>
@@ -1171,25 +1171,25 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String get playGoalExamples =>
-      'Mata jikalon barang di keue. Meunyo katingeh aman, jak sa langkah. Meunyo hana, beulok!';
+      'Mata kalon barang di keue. Meunyo leumah aman, saboh langkah. Meunyo hana, belok!';
 
   @override
   String get tutorialExamples =>
-      'Kah ka tunyok gamba nyang aman. Mata jikalon u keue. Meunyo katingeh aman, lon jak. Meunyo hana, lon beulok, trok u bandera!';
+      'Kah ka tunyok gamba nyang aman. Mata kalon u keue. Meunyo leumah aman, lon jak. Meunyo hana, lon belok, trok u bandera!';
 
   @override
-  String get storyArrivalExamples => 'Na barang baro di jalan planet nyoe.';
+  String get storyArrivalExamples => 'Na barang baro bak jalan planet nyoe.';
 
   @override
   String get storyArrivalExamplesKoba =>
-      'Na nyang aman dilewati, na nyang hana. Peurunoe lon ngon gamba, lon meurunoe!';
+      'Na nyang aman lewat, na nyang hana. Peurunoe lon ngon gamba, lon meurunoe!';
 
   @override
   String get storyThanksExamples =>
-      'Peunoh lom! Teurimong gaseh ka peurunoe lon meurunoe nibak conto, Komandan!';
+      'Peunoh lom! Teurimong gaseh ka kapeurunoe lon meurunoe nibak conto, Komandan!';
 
   @override
-  String get sortSafe => 'Nyang aman pasoe keunoe.';
+  String get sortSafe => 'Nyang aman boh keunoe.';
 
   @override
   String get sortNotSafe => 'Nyang nyoe hana aman.';
@@ -1198,16 +1198,16 @@ class AppLocalizationsAce extends AppLocalizations {
   String get sortKobaTries => 'Lon cuba nyang baro.';
 
   @override
-  String get sortKobaWrong => 'Lon teuka dari gamba. Gamba jih mirip that.';
+  String get sortKobaWrong => 'Lon tebak nibak gamba. Gamba jih saban that.';
 
   @override
   String get sortMore => 'Gamba lom';
 
   @override
-  String get sortLetsGo => 'Jak main!';
+  String get sortLetsGo => 'Jak meu\'en!';
 
   @override
-  String get tourSortPicture => 'Gamba baro. Pasoe lam kelompok nyang pas.';
+  String get tourSortPicture => 'Gamba baro. Boh lam kelompok nyang pah.';
 
   @override
   String get tourSortSafe => 'Gamba nyang aman tamong kelompok nyoe.';
@@ -1217,6 +1217,6 @@ class AppLocalizationsAce extends AppLocalizations {
 
   @override
   String playerLoaded(String name) {
-    return '$name ka meugabong';
+    return '$name ka tamong';
   }
 }
