@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Download statistics · Coba Lagi">Statistik unduhan · Coba Lagi</title>
+  <meta name="description" content="Berapa kali Coba Lagi diunduh: klik tombol unduh di situs ini dan jumlah unduhan dari GitHub.">
+  <meta name="theme-color" content="#0b0f2c">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" data-keep-lang aria-label="Coba Lagi">
+        <img src="robot.png" width="38" height="38" alt="">
+        Coba Lagi
+      </a>
+      <nav aria-label="Menu" id="nav">
+        <div class="links" id="menu">
+          <a href="index.html#features" data-keep-lang data-en="Features">Fitur</a>
+          <a href="index.html#how" data-keep-lang data-en="How it works">Cara kerja</a>
+          <a href="index.html#planets" data-keep-lang data-en="Planets">Planet</a>
+          <a href="index.html#parents" data-keep-lang data-en="Parents">Orang tua</a>
+          <a href="changelog.html" data-keep-lang data-en="What's new">Yang baru</a>
+          <a class="get" href="index.html#download" data-keep-lang data-en="Download">Unduh</a>
+        </div>
+        <a class="github" href="https://github.com/ardeman/project_cobalagi_flutter" aria-label="Kode sumber di GitHub" data-en-label="Source code on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-en-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-head">
+      <h1 data-en="Download statistics">Statistik unduhan</h1>
+      <div class="summary">
+        <p data-en="How often Coba Lagi is downloaded, open for everyone to see. These are totals only: we don’t know who clicked or downloaded.">Berapa kali Coba Lagi diunduh, terbuka untuk semua orang. Ini hanya jumlah total: kami tidak tahu siapa yang mengeklik atau mengunduh.</p>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="wrap doc stats" id="stats" aria-live="polite">
+        <noscript><p data-en="This page needs JavaScript to show the numbers.">Halaman ini memerlukan JavaScript untuk menampilkan angkanya.</p></noscript>
+        <p class="stats-note" id="stats-failed" hidden data-en="The numbers can’t be loaded right now. Please try again later.">Angkanya belum bisa dimuat. Coba lagi nanti, ya.</p>
+        <div id="stats-body" hidden>
+          <section>
+            <h2 data-en="Downloads from GitHub">Unduhan dari GitHub</h2>
+            <p class="stats-total" id="github-total"></p>
+            <p class="stats-note" data-en="All releases so far, for Android, Windows, Linux and macOS. GitHub counts every download of a file, automated ones included. Google Play and the App Store aren’t in these numbers.">Semua rilis sejauh ini, untuk Android, Windows, Linux, dan macOS. GitHub menghitung setiap unduhan file, termasuk yang otomatis. Google Play dan App Store tidak termasuk dalam angka ini.</p>
+            <div id="github-platforms"></div>
+            <details>
+              <summary data-en="Downloads per release">Unduhan per rilis</summary>
+              <div class="stats-scroll" id="github-releases"></div>
+            </details>
+          </section>
+          <section>
+            <h2 data-en="Clicks on this website">Klik di situs ini</h2>
+            <p class="stats-total" id="click-total"></p>
+            <p class="stats-note" data-en="Clicks on the download buttons of this website in the last 30 days, counted since 27 December 2026. A click isn’t always a finished download.">Klik pada tombol unduh di situs ini dalam 30 hari terakhir, dihitung sejak 27 Desember 2026. Satu klik belum tentu satu unduhan yang selesai.</p>
+            <div id="click-platforms"></div>
+            <h3 data-en="Clicks per day">Klik per hari</h3>
+            <div id="click-days"></div>
+            <details>
+              <summary data-en="Clicks per day as a table">Klik per hari dalam tabel</summary>
+              <div class="stats-scroll" id="click-table"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="foot-brand" href="index.html" data-keep-lang>
+        <img src="robot.png" width="28" height="28" alt="">
+        Coba Lagi
+      </a>
+      <nav class="foot-links" aria-label="Footer" data-en-label="Footer">
+        <a href="support.html" data-keep-lang data-en="Support">Dukungan</a>
+        <a href="privacy.html" data-keep-lang data-en="Privacy">Privasi</a>
+        <a href="terms.html" data-keep-lang data-en="Terms">Ketentuan</a>
+        <a href="stats.html" data-keep-lang data-en="Statistics">Statistik</a>
+        <a href="https://github.com/ardeman/project_cobalagi_flutter" data-en="Source code">Kode sumber</a>
+      </nav>
+      <p class="foot-fine" data-en="© 2026 <a href=&quot;https://ardeman.com&quot;>Ardeman</a>. Free software under the <a href=&quot;https://www.gnu.org/licenses/gpl-3.0.html&quot;>GNU GPL v3</a>.">© 2026 <a href="https://ardeman.com">Ardeman</a>. Perangkat lunak bebas di bawah <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>.</p>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

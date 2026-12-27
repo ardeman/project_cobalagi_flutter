@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import worker, { BUTTONS } from './worker.js';
+import worker, { BUTTONS, releaseRow } from './worker.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -35,4 +35,23 @@ test('every download link on the home page has a button the counter knows', () =
     found.add(button);
   }
   assert.deepEqual([...found].sort(), [...BUTTONS].sort());
+});
+
+test('the statistics page places every button', () => {
+  const source = read('../website/stats.js').match(/var BUTTONS = ({[\s\S]*?});/)[1];
+  assert.deepEqual(Object.keys(vm.runInNewContext(`(${source})`)).sort(), [...BUTTONS].sort());
+});
+
+test('adds up a release per platform, without checksums or the Steam installer', () => {
+  const asset = (name, download_count) => ({ name, download_count });
+  assert.deepEqual(releaseRow({
+    tag_name: 'v1.0.0+1',
+    published_at: '2026-12-01T10:00:00Z',
+    assets: [
+      asset('cobalagi-arm64-v8a.apk', 3), asset('cobalagi-universal.apk', 2),
+      asset('CobaLagi-Windows-x64.zip', 4), asset('CobaLagi-x86_64.AppImage', 5),
+      asset('CobaLagi-macOS.zip', 6), asset('CobaLagi-Steam-Installer.desktop', 7),
+      asset('SHA256SUMS.txt', 8),
+    ],
+  }), { tag: 'v1.0.0+1', published: '2026-12-01', android: 5, windows: 4, linux: 5, macos: 6 });
 });

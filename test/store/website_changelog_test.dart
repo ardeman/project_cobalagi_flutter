@@ -87,5 +87,7 @@ void main() {
     expect(part('support.html', 'footer'), footer);
     expect(part('terms.html', 'header'), header);
     expect(part('terms.html', 'footer'), footer);
+    expect(part('stats.html', 'header'), header);
+    expect(part('stats.html', 'footer'), footer);
   });
 }

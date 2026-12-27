@@ -550,3 +550,37 @@ footer { padding: 40px 0 48px; color: var(--space-muted); font-size: 0.95rem; }
   .koba .pupils { transition: none; }
   .koba.poked .head { animation: none; }
 }
+
+/* The statistics page, and the link to it on the home page. */
+.stats-link { text-align: center; margin: 28px 0 0; }
+.stats-link a { display: inline-block; padding: 8px; color: var(--space-link); font-weight: 600; }
+#stats-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; }
+#stats-body[hidden] { display: none; }
+.stats section { padding: 0; }
+.stats h2 { font-size: 1.4rem; margin: 0; }
+.stats h3 { font-size: 1.05rem; margin: 32px 0 0; }
+.stats-total { font-size: 3rem; font-weight: 700; line-height: 1.2; margin: 4px 0; }
+.stats-note { color: var(--muted); font-size: 0.95rem; margin: 0 0 20px; }
+.stats-bars { display: grid; grid-template-columns: max-content 1fr; gap: 12px 14px; align-items: center; }
+.stats-bars .track { display: flex; align-items: center; gap: 8px; padding-right: 56px; border-left: 1px solid var(--line); }
+.stats-bars .track span { margin-right: -56px; }
+.stats-bars i { height: 18px; background: var(--teal-deep); border-radius: 0 4px 4px 0; }
+.stats-plot { position: relative; height: 180px; margin: 24px 0 36px 40px; border-bottom: 1px solid var(--muted); }
+.stats-plot .line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.stats-plot .line span { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); font-size: 0.8rem; color: var(--muted); }
+.stats-plot .cols { position: absolute; inset: 0; display: flex; }
+.stats-plot .col { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
+.stats-plot .col i { width: 100%; max-width: 24px; background: var(--teal-deep); border-radius: 4px 4px 0 0; }
+.stats-plot .col b { position: absolute; top: 100%; margin-top: 6px; font-weight: 400; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.stats-plot .col em { display: none; position: absolute; right: 0; bottom: 100%; z-index: 1; padding: 4px 10px; border-radius: 10px; background: var(--text); color: var(--surface); font-style: normal; font-size: 0.85rem; white-space: nowrap; }
+.stats-plot .col.early em { right: auto; left: 0; }
+.stats-plot .col:hover { background: var(--surface-2); }
+.stats-plot .col:hover em { display: block; }
+.stats details { margin-top: 20px; }
+.stats summary { cursor: pointer; color: var(--teal-deep); font-weight: 600; padding: 8px 0; }
+.stats-scroll { overflow-x: auto; }
+.stats table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.stats th, .stats td { padding: 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.stats th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.stats th:first-child, .stats td:first-child { padding-left: 0; text-align: left; }
+@media (max-width: 860px) { #stats-body { grid-template-columns: minmax(0, 1fr); } }

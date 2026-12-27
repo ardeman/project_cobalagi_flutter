@@ -311,6 +311,8 @@ flutter build windows --release   # → build/windows/x64/runner/Release/cobalag
 
 Clicks on its download buttons are counted by `click_counter/`, a Cloudflare Worker with a D1 database. Test it with `node --test click_counter/*.test.mjs`. After changing it, run `npx wrangler@4 deploy` in that folder (first `npx wrangler@4 d1 migrations apply cobalagi-clicks --remote` for a new migration).
 
+The statistics page (`website/stats.html`, `stats.js`) shows those clicks with GitHub's download counts, both from the Worker's `/stats.json`; the Worker refreshes GitHub's counts every half hour.
+
 ## Branding
 
 Koba, its ship and the app icon are built from the files in `branding/`; see [branding/README.md](branding/README.md). After changing the icon, run `branding/render.sh`.
