@@ -6,7 +6,7 @@ name: Deploy website
 on:
   push:
     branches: [master]
-    paths: ['website/**', '.github/workflows/pages.yml', 'tool/website_downloads.sh']
+    paths: ['website/**', '.github/workflows/pages.yml', 'tool/website_downloads.sh', 'tool/app_store_downloads.mjs']
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
@@ -33,6 +33,13 @@ jobs:
         run: tool/website_downloads.sh
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Save the App Store's download counts
+        run: node tool/app_store_downloads.mjs
+        env:
+          ASC_SALES_KEY: ${{ secrets.ASC_SALES_KEY }}
+          ASC_SALES_KEY_ID: ${{ secrets.ASC_SALES_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

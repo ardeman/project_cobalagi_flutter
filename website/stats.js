@@ -1,6 +1,7 @@
 // The statistics page: GitHub's download counts, saved with the website when it
-// is published (tool/website_downloads.sh), and clicks from our own counter
-// (click_counter/). One can fail without hiding the other.
+// is published (tool/website_downloads.sh), the App Store's, saved the same way
+// (tool/app_store_downloads.mjs), and clicks from our own counter
+// (click_counter/). One can fail without hiding the others.
 (function () {
   var FIRST_DAY = '2026-12-27';
   var DAYS = 30;
@@ -14,11 +15,13 @@
     'apk-arm64': 'Android (APK)', 'apk-universal': 'Android (APK)'
   };
   var PLATFORMS = { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS' };
+  var DEVICES = { iphone: 'iPhone', ipad: 'iPad', mac: 'Mac' };
   var WORDS = {
-    id: { day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total' },
-    en: { day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total' }
+    id: { day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total', other: 'Lainnya' },
+    en: { day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total', other: 'Other' }
   };
   var releases = null;
+  var appStore = null;
   var data = null;
 
   function $(id) { return document.getElementById(id); }
@@ -115,6 +118,16 @@
       [words.release, words.total].concat(keys.map(function (k) { return PLATFORMS[k]; })), rows));
   }
 
+  function renderAppStore() {
+    if (!appStore) return;
+    var devices = {};
+    var all = appStore.other;
+    Object.keys(DEVICES).forEach(function (d) { devices[DEVICES[d]] = appStore[d]; all += appStore[d]; });
+    if (appStore.other) devices[WORDS[lang()].other] = appStore.other;
+    $('app-store-total').textContent = number(all);
+    show('app-store-devices', bars(devices));
+  }
+
   function renderClicks() {
     if (!data) return;
     var words = WORDS[lang()];
@@ -139,17 +152,19 @@
       days.slice().reverse().map(function (d) { return [dayName(d[0], true), d[1]]; })));
   }
 
-  function load(url, section, use) {
+  function load(url, section, use, optional) {
     fetch(url)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { use(d); $(section).hidden = false; })
-      .catch(function () { $(section).hidden = true; $('stats-failed').hidden = false; });
+      .catch(function () { $(section).hidden = true; if (!optional) $('stats-failed').hidden = false; });
   }
 
-  function render() { renderGitHub(); renderClicks(); }
+  function render() { renderGitHub(); renderAppStore(); renderClicks(); }
   document.addEventListener('langchange', render);
   addEventListener('resize', render);
   load('github.json', 'stats-github', function (d) { releases = d; renderGitHub(); });
+  // Not there until the website is published with an App Store key.
+  load('app_store.json', 'stats-app-store', function (d) { appStore = d; renderAppStore(); }, true);
   load('https://cobalagi-count.ardeman.com/stats.json', 'stats-clicks', function (d) {
     data = d;
     renderClicks();
