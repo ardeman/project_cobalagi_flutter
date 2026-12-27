@@ -339,7 +339,9 @@ Play Console → Grow → Store presence → Main store listing, once per langua
 | Video | The landscape promo's YouTube link |
 | Release notes (in the release) | `store/changelogs/<locale>/<build>.txt` |
 
-Delete the old slides first (Play takes at most eight), then upload 1 to 8 in order. To see what changed since the listing on Play (the newest build marked `"listing": true` in `store/releases.json`): `git diff --stat $(git log -1 --format=%h --grep 'bump version to .*+<build>$') -- store/ branding/play_store_icon.png`.
+When the user asks, the same can be done with the API and the credentials of Bump and build step 7, in one edit: `PATCH …/listings/<locale>` with `fullDescription`, then for each image type (`featureGraphic`, `phoneScreenshots`, `sevenInchScreenshots`, `tenInchScreenshots`) `DELETE` the old images and upload the files in order. Compare each image's `sha256` with the files before committing the edit, and don't open another edit meanwhile: it can invalidate this one.
+
+By hand: delete the old slides first (Play takes at most eight), then upload 1 to 8 in order. To see what changed since the listing on Play (the newest build marked `"listing": true` in `store/releases.json`): `git diff --stat $(git log -1 --format=%h --grep 'bump version to .*+<build>$') -- store/ branding/play_store_icon.png`.
 
 ### App Store listing
 
