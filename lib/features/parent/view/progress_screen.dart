@@ -7,6 +7,7 @@ import 'package:cobalagi/core/widgets/glass_surface.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/entitlement/entitlement_cubit.dart';
 import '../../../core/entitlement/plan.dart';
+import '../../../core/settings/app_language.dart';
 import '../../../learning/learner_state.dart';
 import '../../../learning/progress_report.dart';
 import '../../learning/data/curriculum_repository.dart';
@@ -185,6 +186,12 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 }
 
+/// Dates in the language [code], or in its fallback when intl has no month
+/// names for it, as for most regional languages.
+DateFormat _dateFormat(String code) => DateFormat.yMMMMd(
+  DateFormat.localeExists(code) ? code : AppLanguage.of(code)?.fallback,
+);
+
 class _Report extends StatelessWidget {
   const _Report({required this.report});
 
@@ -215,7 +222,7 @@ class _Report extends StatelessWidget {
             lastPlayed == null
                 ? l10n.progressNotPlayed
                 : l10n.progressLastPlayed(
-                    DateFormat.yMMMMd(l10n.localeName).format(lastPlayed),
+                    _dateFormat(l10n.localeName).format(lastPlayed),
                   ),
           ),
           const SizedBox(height: 32),
