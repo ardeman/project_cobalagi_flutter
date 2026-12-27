@@ -1,5 +1,6 @@
-// The statistics page: GitHub's download counts, saved with the website when it
-// is published (tool/website_downloads.sh), the App Store's, saved the same way
+// The statistics page: download counts saved with the website when it is
+// published, from GitHub (tool/website_downloads.sh), Google Play
+// (tool/google_play_downloads.mjs) and the App Store
 // (tool/app_store_downloads.mjs), and clicks from our own counter
 // (click_counter/). One can fail without hiding the others.
 (function () {
@@ -22,6 +23,7 @@
   };
   var releases = null;
   var appStore = null;
+  var googlePlay = null;
   var data = null;
 
   function $(id) { return document.getElementById(id); }
@@ -118,6 +120,10 @@
       [words.release, words.total].concat(keys.map(function (k) { return PLATFORMS[k]; })), rows));
   }
 
+  function renderGooglePlay() {
+    if (googlePlay) $('google-play-total').textContent = number(googlePlay.downloads);
+  }
+
   function renderAppStore() {
     if (!appStore) return;
     var devices = {};
@@ -159,11 +165,12 @@
       .catch(function () { $(section).hidden = true; if (!optional) $('stats-failed').hidden = false; });
   }
 
-  function render() { renderGitHub(); renderAppStore(); renderClicks(); }
+  function render() { renderGitHub(); renderGooglePlay(); renderAppStore(); renderClicks(); }
   document.addEventListener('langchange', render);
   addEventListener('resize', render);
   load('github.json', 'stats-github', function (d) { releases = d; renderGitHub(); });
-  // Not there until the website is published with an App Store key.
+  // These two aren't there until the website is published with access to them.
+  load('google_play.json', 'stats-google-play', function (d) { googlePlay = d; renderGooglePlay(); }, true);
   load('app_store.json', 'stats-app-store', function (d) { appStore = d; renderAppStore(); }, true);
   load('https://cobalagi-count.ardeman.com/stats.json', 'stats-clicks', function (d) {
     data = d;

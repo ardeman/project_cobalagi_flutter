@@ -6,7 +6,7 @@ name: Deploy website
 on:
   push:
     branches: [master]
-    paths: ['website/**', '.github/workflows/pages.yml', 'tool/website_downloads.sh', 'tool/app_store_downloads.mjs']
+    paths: ['website/**', '.github/workflows/pages.yml', 'tool/website_downloads.sh', 'tool/app_store_downloads.mjs', 'tool/google_play_downloads.mjs']
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
@@ -40,6 +40,25 @@ jobs:
           ASC_SALES_KEY_ID: ${{ secrets.ASC_SALES_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+      # Signs in as a service account that may only read Play Console's reports,
+      # for a few minutes and without a stored key.
+      - name: Sign in to Google
+        id: google
+        if: vars.GOOGLE_SERVICE_ACCOUNT != ''
+        continue-on-error: true
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 300s
+          access_token_scopes: https://www.googleapis.com/auth/devstorage.read_only
+          create_credentials_file: false
+      - name: Save Google Play's download count
+        run: node tool/google_play_downloads.mjs
+        env:
+          GOOGLE_PLAY_TOKEN: ${{ steps.google.outputs.access_token }}
+          GOOGLE_PLAY_BUCKET: ${{ vars.GOOGLE_PLAY_BUCKET }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
