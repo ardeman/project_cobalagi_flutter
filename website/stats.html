@@ -48,38 +48,49 @@
         <noscript><p data-en="This page needs JavaScript to show the numbers.">Halaman ini memerlukan JavaScript untuk menampilkan angkanya.</p></noscript>
         <p class="stats-note" id="stats-failed" hidden data-en="Some numbers can’t be loaded right now. Please try again later.">Sebagian angka belum bisa dimuat. Coba lagi nanti, ya.</p>
         <div id="stats-body">
-          <section id="stats-github" hidden>
-            <h2 data-en="Downloads from GitHub">Unduhan dari GitHub</h2>
-            <p class="stats-total" id="github-total"></p>
-            <p class="stats-note" data-en="All releases so far, for Android, Windows, Linux and macOS. GitHub counts every download of a file, automated ones included. Google Play and the App Store aren’t in these numbers.">Semua rilis sejauh ini, untuk Android, Windows, Linux, dan macOS. GitHub menghitung setiap unduhan file, termasuk yang otomatis. Google Play dan App Store tidak termasuk dalam angka ini.</p>
-            <div id="github-platforms"></div>
+          <section id="stats-downloads" hidden>
+            <h2 data-en="All downloads">Semua unduhan</h2>
+            <p class="stats-total" id="download-total"></p>
+            <div class="stats-sources" id="download-sources"></div>
+            <h3 data-en="Downloads per device">Unduhan per perangkat</h3>
+            <div id="download-devices"></div>
             <details>
-              <summary data-en="Downloads per release">Unduhan per rilis</summary>
+              <summary data-en="The same numbers as a table">Angka yang sama dalam tabel</summary>
+              <div class="stats-scroll" id="download-table"></div>
+            </details>
+            <details id="release-details">
+              <summary data-en="GitHub downloads per release">Unduhan GitHub per rilis</summary>
               <div class="stats-scroll" id="github-releases"></div>
             </details>
-          </section>
-          <section id="stats-google-play" hidden>
-            <h2 data-en="Downloads from Google Play">Unduhan dari Google Play</h2>
-            <p class="stats-total" id="google-play-total"></p>
-            <p class="stats-note" data-en="People who installed the app since October 2026, without updates. Google’s numbers can arrive about a week late.">Orang yang memasang aplikasi sejak Oktober 2026, tanpa pembaruan. Angka dari Google bisa terlambat sekitar seminggu.</p>
-          </section>
-          <section id="stats-app-store" hidden>
-            <h2 data-en="Downloads from the App Store">Unduhan dari App Store</h2>
-            <p class="stats-total" id="app-store-total"></p>
-            <p class="stats-note" data-en="First downloads since October 2026, without updates. Apple’s numbers arrive a day or two late.">Unduhan pertama sejak Oktober 2026, tanpa pembaruan. Angka dari Apple terlambat satu atau dua hari.</p>
-            <div id="app-store-devices"></div>
+            <details>
+              <summary data-en="How we count">Cara kami menghitung</summary>
+              <ul class="stats-how">
+                <li data-en="<b>Google Play:</b> people who installed the app since October 2026, without updates. The numbers can arrive about a week late."><b>Google Play:</b> orang yang memasang aplikasi sejak Oktober 2026, tanpa pembaruan. Angkanya bisa terlambat sekitar seminggu.</li>
+                <li data-en="<b>App Store:</b> first downloads since October 2026, without updates. The numbers arrive a day or two late."><b>App Store:</b> unduhan pertama sejak Oktober 2026, tanpa pembaruan. Angkanya terlambat satu atau dua hari.</li>
+                <li data-en="<b>GitHub:</b> every download of a file, for all releases, updates and automated downloads included."><b>GitHub:</b> setiap unduhan file dari semua rilis, termasuk pembaruan dan unduhan otomatis.</li>
+                <li data-en="Someone who downloads the app in more than one place is counted more than once.">Orang yang mengunduh di lebih dari satu tempat dihitung lebih dari sekali.</li>
+              </ul>
+            </details>
           </section>
           <section id="stats-clicks" hidden>
             <h2 data-en="Clicks on this website">Klik di situs ini</h2>
             <p class="stats-total" id="click-total"></p>
-            <p class="stats-note" data-en="Clicks on the download buttons of this website in the last 30 days, counted since 27 December 2026. A click isn’t always a finished download.">Klik pada tombol unduh di situs ini dalam 30 hari terakhir, dihitung sejak 27 Desember 2026. Satu klik belum tentu satu unduhan yang selesai.</p>
-            <div id="click-platforms"></div>
-            <h3 data-en="Clicks per day">Klik per hari</h3>
-            <div id="click-days"></div>
-            <details>
-              <summary data-en="Clicks per day as a table">Klik per hari dalam tabel</summary>
-              <div class="stats-scroll" id="click-table"></div>
-            </details>
+            <p class="stats-note" data-en="Clicks on the download buttons of this website in the last 30 days, counted since 27 December 2026. A click isn’t always a finished download, so clicks aren’t part of the downloads above.">Klik pada tombol unduh di situs ini dalam 30 hari terakhir, dihitung sejak 27 Desember 2026. Satu klik belum tentu satu unduhan yang selesai, jadi klik tidak termasuk dalam unduhan di atas.</p>
+            <p class="stats-empty" id="click-none" hidden data-en="No clicks yet. The chart appears after the first one.">Belum ada klik. Grafiknya muncul setelah klik pertama.</p>
+            <div class="stats-pair" id="click-charts">
+              <div>
+                <h3 data-en="Per button">Per tombol</h3>
+                <div id="click-platforms"></div>
+              </div>
+              <div>
+                <h3 data-en="Per day">Per hari</h3>
+                <div id="click-days"></div>
+                <details>
+                  <summary data-en="Clicks per day as a table">Klik per hari dalam tabel</summary>
+                  <div class="stats-scroll" id="click-table"></div>
+                </details>
+              </div>
+            </div>
           </section>
         </div>
       </div>

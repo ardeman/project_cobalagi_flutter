@@ -15,11 +15,11 @@
     'steam': 'Steam',
     'apk-arm64': 'Android (APK)', 'apk-universal': 'Android (APK)'
   };
-  var PLATFORMS = { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS' };
-  var DEVICES = { iphone: 'iPhone', ipad: 'iPad', mac: 'Mac' };
+  var PLATFORMS = { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'Mac' };
+  var SOURCES = ['Google Play', 'App Store', 'GitHub'];
   var WORDS = {
-    id: { day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total', other: 'Lainnya' },
-    en: { day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total', other: 'Other' }
+    id: { day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total', device: 'Perangkat', other: 'Lainnya' },
+    en: { day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total', device: 'Device', other: 'Other' }
   };
   var releases = null;
   var appStore = null;
@@ -56,17 +56,30 @@
     return t;
   }
 
-  // Bars from the most to the least, each with its number.
-  function bars(totals) {
-    var names = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
-    var most = Math.max(1, totals[names[0]]);
+  function sum(numbers) { return numbers.reduce(function (a, b) { return a + b; }, 0); }
+
+  // Bars from the most to the least, each with its number. A bar is one or more
+  // parts, [source, number]; a source has its own colour, named in the tiles.
+  function bars(rows) {
+    rows = rows.map(function (r) {
+      return { name: r[0], parts: r[1], total: sum(r[1].map(function (p) { return p[1]; })) };
+    }).sort(function (a, b) { return b.total - a.total; });
+    var most = Math.max(1, rows[0].total);
     var box = el('div', undefined, 'stats-bars');
-    names.forEach(function (name) {
+    rows.forEach(function (r) {
       var track = el('div', undefined, 'track');
-      var bar = track.appendChild(el('i'));
-      bar.style.width = totals[name] / most * 100 + '%';
-      track.append(el('span', number(totals[name])));
-      box.append(el('span', name), track);
+      var bar = track.appendChild(el('div', undefined, 'parts'));
+      bar.style.width = r.total / most * 100 + '%';
+      var parts = r.parts.filter(function (p) { return p[1]; });
+      parts.forEach(function (p) {
+        var part = bar.appendChild(el('i', undefined, SOURCES.indexOf(p[0]) < 0 ? '' : 'source-' + SOURCES.indexOf(p[0])));
+        part.style.flexGrow = p[1];
+      });
+      track.append(el('span', number(r.total)));
+      if (parts.length && parts[0][0]) {
+        track.append(el('em', parts.map(function (p) { return p[0] + ': ' + number(p[1]); }).join(' · ')));
+      }
+      box.append(el('span', r.name), track);
     });
     return box;
   }
@@ -101,37 +114,52 @@
     return plot;
   }
 
-  function renderGitHub() {
-    if (!releases) return;
+  // Google Play, the App Store and GitHub together; a source that isn't there
+  // is left out, and the tiles say which ones the total holds.
+  function renderDownloads() {
+    if (!releases && !appStore && !googlePlay) return;
     var words = WORDS[lang()];
     var keys = Object.keys(PLATFORMS);
-    var github = {};
-    var all = 0;
-    keys.forEach(function (k) { github[PLATFORMS[k]] = 0; });
-    var rows = releases.map(function (r) {
-      var total = 0;
-      keys.forEach(function (k) { github[PLATFORMS[k]] += r[k]; total += r[k]; });
-      all += total;
-      return [r.tag.replace(/^v(.+)\+(\d+)$/, '$1 ($2)'), total].concat(keys.map(function (k) { return r[k]; }));
-    });
-    $('github-total').textContent = number(all);
-    show('github-platforms', bars(github));
-    show('github-releases', table(
-      [words.release, words.total].concat(keys.map(function (k) { return PLATFORMS[k]; })), rows));
-  }
-
-  function renderGooglePlay() {
-    if (googlePlay) $('google-play-total').textContent = number(googlePlay.downloads);
-  }
-
-  function renderAppStore() {
-    if (!appStore) return;
     var devices = {};
-    var all = appStore.other;
-    Object.keys(DEVICES).forEach(function (d) { devices[DEVICES[d]] = appStore[d]; all += appStore[d]; });
-    if (appStore.other) devices[WORDS[lang()].other] = appStore.other;
-    $('app-store-total').textContent = number(all);
-    show('app-store-devices', bars(devices));
+    function add(device, source, n) {
+      devices[device] = devices[device] || {};
+      devices[device][source] = (devices[device][source] || 0) + n;
+    }
+    if (googlePlay) add('Android', 'Google Play', googlePlay.downloads);
+    if (appStore) {
+      add('iPhone', 'App Store', appStore.iphone);
+      add('iPad', 'App Store', appStore.ipad);
+      add('Mac', 'App Store', appStore.mac);
+      if (appStore.other) add(words.other, 'App Store', appStore.other);
+    }
+    if (releases) {
+      releases.forEach(function (r) { keys.forEach(function (k) { add(PLATFORMS[k], 'GitHub', r[k]); }); });
+      show('github-releases', table(
+        [words.release, words.total].concat(keys.map(function (k) { return PLATFORMS[k]; })),
+        releases.map(function (r) {
+          var counts = keys.map(function (k) { return r[k]; });
+          return [r.tag.replace(/^v(.+)\+(\d+)$/, '$1 ($2)'), sum(counts)].concat(counts);
+        })));
+    }
+    $('release-details').hidden = !releases;
+
+    var names = Object.keys(devices);
+    var sources = SOURCES.filter(function (s) { return names.some(function (d) { return s in devices[d]; }); });
+    function from(source) { return sum(names.map(function (d) { return devices[d][source] || 0; })); }
+    var tiles = document.createDocumentFragment();
+    sources.forEach(function (s) {
+      var tile = tiles.appendChild(el('div'));
+      tile.append(el('span', s, 'source-' + SOURCES.indexOf(s)), el('b', number(from(s))));
+    });
+    $('download-total').textContent = number(sum(sources.map(from)));
+    show('download-sources', tiles);
+    show('download-devices', bars(names.map(function (d) {
+      return [d, sources.map(function (s) { return [s, devices[d][s] || 0]; })];
+    })));
+    show('download-table', table([words.device, words.total].concat(sources), names.map(function (d) {
+      var counts = sources.map(function (s) { return devices[d][s] || 0; });
+      return [d, sum(counts)].concat(counts);
+    }).sort(function (a, b) { return b[1] - a[1]; })));
   }
 
   function renderClicks() {
@@ -142,38 +170,48 @@
     var clicks = {};
     Object.keys(BUTTONS).forEach(function (b) { clicks[BUTTONS[b]] = 0; });
     var perDay = {};
-    var sum = 0;
+    var all = 0;
     data.clicks.forEach(function (c) {
       if (c.day < from || !BUTTONS[c.button]) return;
       clicks[BUTTONS[c.button]] += c.count;
       perDay[c.day] = (perDay[c.day] || 0) + c.count;
-      sum += c.count;
+      all += c.count;
     });
     var days = [];
     for (var day = from; day <= data.today; day = addDays(day, 1)) days.push([day, perDay[day] || 0]);
-    $('click-total').textContent = number(sum);
-    show('click-platforms', bars(clicks));
+    $('click-total').textContent = number(all);
+    $('click-none').hidden = all > 0;
+    $('click-charts').hidden = !all;
+    if (!all) return;
+    show('click-platforms', bars(Object.keys(clicks).map(function (b) { return [b, [['', clicks[b]]]]; })));
     show('click-days', columns(days));
     show('click-table', table([words.day, words.clicks],
       days.slice().reverse().map(function (d) { return [dayName(d[0], true), d[1]]; })));
   }
 
-  function load(url, section, use, optional) {
-    fetch(url)
+  // The file's numbers, or null. A missing file that must be there says so.
+  function load(url, optional) {
+    return fetch(url)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { use(d); $(section).hidden = false; })
-      .catch(function () { $(section).hidden = true; if (!optional) $('stats-failed').hidden = false; });
+      .catch(function () { if (!optional) $('stats-failed').hidden = false; return null; });
   }
 
-  function render() { renderGitHub(); renderGooglePlay(); renderAppStore(); renderClicks(); }
+  function render() { renderDownloads(); renderClicks(); }
   document.addEventListener('langchange', render);
   addEventListener('resize', render);
-  load('github.json', 'stats-github', function (d) { releases = d; renderGitHub(); });
-  // These two aren't there until the website is published with access to them.
-  load('google_play.json', 'stats-google-play', function (d) { googlePlay = d; renderGooglePlay(); }, true);
-  load('app_store.json', 'stats-app-store', function (d) { appStore = d; renderAppStore(); }, true);
-  load('https://cobalagi-count.ardeman.com/stats.json', 'stats-clicks', function (d) {
+  // Together, so the total doesn't jump. The stores' numbers aren't there until
+  // the website is published with access to them.
+  Promise.all([load('github.json'), load('google_play.json', true), load('app_store.json', true)])
+    .then(function (d) {
+      releases = d[0];
+      googlePlay = d[1];
+      appStore = d[2];
+      renderDownloads();
+      $('stats-downloads').hidden = !(releases || googlePlay || appStore);
+    });
+  load('https://cobalagi-count.ardeman.com/stats.json').then(function (d) {
     data = d;
     renderClicks();
+    $('stats-clicks').hidden = !data;
   });
 })();
