@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:cobalagi/core/gamepad/gamepad_shortcut.dart';
 import 'package:cobalagi/core/gamepad/pad_input.dart';
 import 'package:cobalagi/core/widgets/glass_surface.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/core/widgets/paint_transition.dart';
 import 'package:cobalagi/core/widgets/coach_tour.dart';
 
@@ -1133,7 +1134,7 @@ class _TopBar extends StatelessWidget {
         const Spacer()
       else
         Expanded(
-          child: Text(
+          child: NameText(
             conceptName(l10n, plan.conceptId),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

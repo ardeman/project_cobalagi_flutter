@@ -5,6 +5,14 @@ import 'package:flutter/services.dart';
 abstract final class AppTheme {
   static const _seed = Color(0xFF00A6A6);
 
+  /// The app's own font, bundled so every device shows the same letters.
+  /// Text painted on a canvas has no theme and names it itself.
+  static const font = 'Fredoka';
+
+  /// Only for the names "Coba Lagi" and "Koba" in titles (`NameText`): the
+  /// file holds no other letters.
+  static const nameFont = 'DynaPuff';
+
   static ThemeData light() => _build(Brightness.light);
 
   static ThemeData dark() => _build(Brightness.dark);
@@ -21,14 +29,18 @@ abstract final class AppTheme {
     );
     const buttonSize = Size(64, 64);
     const buttonPadding = EdgeInsets.symmetric(horizontal: 32, vertical: 16);
-    // Based on the platform's label style, so buttons use the app's font.
     final typography = Typography.material2021(platform: defaultTargetPlatform);
     final buttonText =
         (brightness == Brightness.light ? typography.black : typography.white)
             .labelLarge!
-            .copyWith(fontSize: 22, fontWeight: FontWeight.w700);
+            .copyWith(
+              fontFamily: font,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            );
 
     return ThemeData(
+      fontFamily: font,
       colorScheme: scheme,
       scaffoldBackgroundColor: Colors.transparent,
       materialTapTargetSize: MaterialTapTargetSize.padded,

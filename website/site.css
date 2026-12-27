@@ -1,6 +1,20 @@
 /* Shared styles for cobalagi.ardeman.com. No external resources.
    The page is space, like the app: a starry sky (always dark) with light
    panels ("sheets") for the parts that are mostly reading. */
+/* Served from this site, never from a font service (tool/build_fonts.py). */
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+/* Only the letters of "Coba Lagi" and "Koba", for the names in titles. */
+@font-face {
+  font-family: "DynaPuff";
+  src: url("fonts/dynapuff-names.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
   --teal: #00a6a6;
   --teal-deep: #006d6d;
@@ -26,7 +40,7 @@
   --shadow: 0 18px 40px -18px rgba(0, 40, 60, 0.35);
   --space-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
   --radius: 28px;
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font: "Fredoka", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -87,7 +101,8 @@ header {
   border-bottom: 1px solid var(--space-line);
 }
 .bar { display: flex; align-items: center; gap: 16px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; color: var(--space-text); text-decoration: none; }
+.brand, .foot-brand, .name { font-family: "DynaPuff", var(--font); font-weight: 700; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; color: var(--space-text); text-decoration: none; }
 .brand img { width: 38px; height: 38px; }
 header nav { margin-left: auto; display: flex; gap: 18px; align-items: center; }
 header nav .links { display: flex; gap: 20px; align-items: center; }
@@ -440,7 +455,7 @@ footer { padding: 40px 0 48px; color: var(--space-muted); font-size: 0.95rem; }
   display: grid; grid-template-columns: auto 1fr; gap: 16px 24px; align-items: center;
   border-top: 1px solid var(--space-line); padding-top: 28px;
 }
-.foot-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--space-text); text-decoration: none; }
+.foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--space-text); text-decoration: none; }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 24px; }
 .foot-links a { color: var(--space-muted); font-weight: 600; text-decoration: none; }
 .foot-links a:hover, .foot-brand:hover { color: var(--space-link); }

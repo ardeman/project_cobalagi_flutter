@@ -4,6 +4,7 @@ import 'package:cobalagi/core/responsive/fold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/splash/cubit/app_update_cubit.dart';
 import 'package:cobalagi/features/parent/view/parent_gate.dart';
 import 'package:cobalagi/features/splash/view/app_update_notice.dart';
@@ -114,7 +115,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                     ),
                                   ),
                                   const SizedBox(height: 16),
-                                  Text(
+                                  NameText(
                                     l10n.appTitle,
                                     textAlign: TextAlign.center,
                                     style: theme.textTheme.displaySmall

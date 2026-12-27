@@ -21,6 +21,7 @@ import 'donation_sheet.dart';
 import 'placement_dialog.dart';
 import 'progress_file_buttons.dart';
 import 'package:cobalagi/core/widgets/glass_app_bar.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 
 /// One child's progress for a parent. Reached from the parent area, behind the
 /// parent gate. The full report is a sponsor feature.
@@ -289,7 +290,7 @@ class _IslandRow extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Icon(conceptIcon(id), color: conceptColor(id), size: 40),
-      title: Text(conceptName(l10n, id)),
+      title: NameText(conceptName(l10n, id)),
       subtitle: Text(
         '$status · '
         '${l10n.progressLevels(concept.solvedLessons, concept.totalLessons)}',
@@ -329,7 +330,7 @@ class _SponsorOnly extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => showDonationSheet(context),
-              child: Text(l10n.supportCobaLagi),
+              child: NameText(l10n.supportCobaLagi),
             ),
           ],
         ),

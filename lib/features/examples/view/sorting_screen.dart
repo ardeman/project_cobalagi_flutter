@@ -14,6 +14,7 @@ import '../../../core/widgets/coach_tour.dart';
 import '../../../core/widgets/focus_tap.dart';
 import '../../../core/widgets/glass_app_bar.dart';
 import '../../../core/widgets/glass_surface.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import '../../../engine/examples/example.dart';
 import '../../../engine/world/level.dart';
 import '../../learning/view/concepts.dart';
@@ -90,7 +91,7 @@ class _SortingScreenState extends State<SortingScreen> {
                 onPressed: () => context.go(widget.homePath),
                 icon: const Icon(Icons.home_rounded),
               ),
-              title: Text(conceptName(l10n, widget.level.concept)),
+              title: NameText(conceptName(l10n, widget.level.concept)),
             ),
             body: Builder(
               builder: (context) {

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -166,7 +167,7 @@ class _StoryPlayerState extends State<StoryPlayer>
         const Icon(Icons.theaters_rounded, color: Color(0xFFFFC83D), size: 36),
         const SizedBox(width: 12),
         Expanded(
-          child: Text(
+          child: NameText(
             l10n.storyTitle,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

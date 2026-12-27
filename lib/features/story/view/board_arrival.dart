@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 
+import 'package:cobalagi/app/theme/app_theme.dart';
 import 'package:cobalagi/core/audio/sound_effects.dart';
 import 'package:cobalagi/core/character/robot_face.dart';
 import 'package:cobalagi/core/character/robot_turn.dart';
@@ -697,9 +698,8 @@ void _paintText(
     text: TextSpan(
       text: text,
       style: TextStyle(
-        // A canvas has no theme; named so tests and recordings draw digits,
-        // not their test font's squares (iOS falls back to its system font).
-        fontFamily: 'Roboto',
+        // A canvas has no theme, so the font is named here.
+        fontFamily: AppTheme.font,
         fontSize: size,
         fontWeight: FontWeight.w900,
         color: color,

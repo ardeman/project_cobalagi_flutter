@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cobalagi/core/responsive/fold.dart';
 import 'package:cobalagi/core/gamepad/gamepad_shortcut.dart';
 import 'package:cobalagi/core/gamepad/pad_input.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/audio/audio_service.dart';
@@ -161,7 +162,7 @@ class _TutorialViewState extends State<TutorialView> {
         Icon(conceptIcon(concept), color: conceptColor(concept), size: 36),
         const SizedBox(width: 12),
         Expanded(
-          child: Text(
+          child: NameText(
             '${l10n.tutorialTitle} ${conceptName(l10n, concept)}',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

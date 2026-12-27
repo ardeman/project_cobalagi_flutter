@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'package:cobalagi/app/l10n/app_localizations.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/learning/view/concepts.dart';
 import 'package:cobalagi/features/adventure_map/view/map_connections.dart';
 import 'package:cobalagi/features/play/view/world/ink.dart';
@@ -752,7 +753,7 @@ class _IslandLabel extends StatelessWidget {
               ),
           ],
         ),
-        Text(
+        NameText(
           conceptName(l10n, island.conceptId),
           textAlign: TextAlign.center,
           style: textStyle,

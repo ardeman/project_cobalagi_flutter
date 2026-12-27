@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/adventure_map/view/fold_scenery.dart';
 import 'package:cobalagi/core/responsive/fold.dart';
 import 'package:cobalagi/core/character/koba_head.dart';
@@ -590,7 +591,7 @@ class _BonusBanner extends StatelessWidget {
                   l10n.bonusAdventure,
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
-                Text(conceptName(l10n, conceptId)),
+                NameText(conceptName(l10n, conceptId)),
               ],
             ),
           ),

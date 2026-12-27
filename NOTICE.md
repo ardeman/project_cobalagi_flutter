@@ -27,6 +27,12 @@ Ardeman.
 
 A fork that is sold, or changes them, must use its own.
 
+## Fonts: SIL Open Font License 1.1
+
+The fonts in `assets/fonts/` and `website/fonts/` keep their own license, in
+`OFL-*.txt` beside the files: Fredoka, copyright 2016 The Fredoka Project
+Authors, and DynaPuff, copyright 2021 The DynaPuff Project Authors.
+
 ## Name and icon
 
 "Coba Lagi" and its icon identify this app. The licenses above don't grant

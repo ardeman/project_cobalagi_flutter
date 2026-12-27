@@ -1,4 +1,5 @@
 import 'package:cobalagi/core/responsive/fold.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/adventure_map/view/fold_scenery.dart';
 import 'package:flutter/material.dart';
 import 'package:cobalagi/core/widgets/centered_scroll_view.dart';
@@ -181,7 +182,7 @@ class _Slot extends StatelessWidget {
               fresh: fresh,
             ),
             const SizedBox(height: 8),
-            Text(
+            NameText(
               name,
               textAlign: TextAlign.center,
               maxLines: 2,

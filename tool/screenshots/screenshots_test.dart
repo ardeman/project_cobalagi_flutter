@@ -10,6 +10,7 @@ import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
 import 'package:cobalagi/features/story/data/story_art.dart';
 import 'package:cobalagi/app/app.dart';
+import 'package:cobalagi/app/theme/app_theme.dart';
 import 'package:cobalagi/features/pretest/view/question_views.dart';
 import 'package:cobalagi/learning/placement/pretest_question.dart';
 import 'package:cobalagi/core/audio/audio_service.dart';
@@ -206,7 +207,8 @@ const List<_Device> _devices = [
   ),
 ];
 
-/// The Material fonts that ship with the Flutter SDK running this test.
+/// The app's font, and the Material fonts that ship with the Flutter SDK
+/// running this test.
 Future<void> _loadFonts() async {
   final tester = Platform.resolvedExecutable;
   final root = tester.substring(0, tester.indexOf('/bin/cache/'));
@@ -229,6 +231,14 @@ Future<void> _loadFonts() async {
     'Roboto-Bold.ttf',
     'Roboto-Black.ttf',
   ]);
+  final app = FontLoader(AppTheme.font);
+  for (final weight in [400, 500, 600, 700]) {
+    app.addFont(rootBundle.load('assets/fonts/Fredoka-$weight.ttf'));
+  }
+  await app.load();
+  final names = FontLoader(AppTheme.nameFont)
+    ..addFont(rootBundle.load('assets/fonts/DynaPuff-names.ttf'));
+  await names.load();
   await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
   // Typed code asks for 'monospace', which Android maps to its own mono
   // font; tests have none, so borrow the Mac's.

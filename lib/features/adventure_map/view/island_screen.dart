@@ -13,6 +13,7 @@ import '../../../core/responsive/window_class.dart';
 import '../../learning/cubit/learning_cubit.dart';
 import '../../learning/view/concepts.dart';
 import 'package:cobalagi/core/widgets/glass_app_bar.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/play/view/puzzle_stars.dart';
 
 /// One island's levels. Levels already played can be replayed for fun; the
@@ -66,7 +67,7 @@ class IslandScreen extends StatelessWidget {
           children: [
             Icon(conceptIcon(conceptId), color: color, size: 32),
             const SizedBox(width: 12),
-            Text(conceptName(l10n, conceptId)),
+            NameText(conceptName(l10n, conceptId)),
           ],
         ),
       ),

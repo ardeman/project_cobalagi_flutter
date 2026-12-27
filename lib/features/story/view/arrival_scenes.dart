@@ -4,6 +4,7 @@ import 'package:flutter/animation.dart';
 
 import 'package:flutter/painting.dart';
 
+import 'package:cobalagi/app/theme/app_theme.dart';
 import 'package:cobalagi/app/l10n/app_localizations.dart';
 import 'package:cobalagi/core/audio/sound_effects.dart';
 import 'package:cobalagi/core/audio/voice_clips.dart';
@@ -977,7 +978,7 @@ void paintStoryNumber(
       text: text,
       style: TextStyle(
         // As in board_arrival.dart's _paintText.
-        fontFamily: 'Roboto',
+        fontFamily: AppTheme.font,
         fontSize: size,
         fontWeight: FontWeight.w900,
         height: 1,

@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:cobalagi/app/theme/app_theme.dart';
 import 'package:flutter/services.dart';
 
-/// Loads the Roboto and Material icons that ship with the Flutter SDK. The
+/// Loads the app's font, and the Roboto and Material icons that ship with
+/// the Flutter SDK. The
 /// test font draws every letter as a square, far wider than real words, so
 /// tests that measure whether words fit load these first.
 Future<void> loadRealFonts() async {
@@ -24,4 +26,12 @@ Future<void> loadRealFonts() async {
     }
     await loader.load();
   }
+  final app = FontLoader(AppTheme.font);
+  for (final weight in [400, 500, 600, 700]) {
+    app.addFont(rootBundle.load('assets/fonts/Fredoka-$weight.ttf'));
+  }
+  await app.load();
+  final names = FontLoader(AppTheme.nameFont)
+    ..addFont(rootBundle.load('assets/fonts/DynaPuff-names.ttf'));
+  await names.load();
 }

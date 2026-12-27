@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:cobalagi/core/widgets/centered_scroll_view.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/play_time/cubit/break_reminder_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -144,7 +145,7 @@ class ParentScreen extends StatelessWidget {
                     plan == Plan.free
                         ? FilledButton(
                             onPressed: () => showDonationSheet(context),
-                            child: Text(l10n.supportCobaLagi),
+                            child: NameText(l10n.supportCobaLagi),
                           )
                         : const Icon(
                             Icons.favorite_rounded,

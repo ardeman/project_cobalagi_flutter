@@ -7,6 +7,7 @@ import '../../learning/data/parent_placement.dart';
 import '../../learning/view/concepts.dart';
 import '../../profiles/data/profile.dart';
 import 'package:cobalagi/core/widgets/glass_popups.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 
 /// Lets a parent pick a child's starting island or replay the warm-up game.
 Future<void> showPlacementDialog(
@@ -79,7 +80,7 @@ class _PlacementDialogState extends State<_PlacementDialog> {
                   for (final concept in concepts)
                     RadioListTile<String>(
                       value: concept.id,
-                      title: Text(conceptName(l10n, concept.id)),
+                      title: NameText(conceptName(l10n, concept.id)),
                       secondary: Icon(
                         conceptIcon(concept.id),
                         color: conceptColor(concept.id),

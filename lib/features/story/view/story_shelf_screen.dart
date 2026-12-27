@@ -1,4 +1,5 @@
 import 'package:cobalagi/core/responsive/fold.dart';
+import 'package:cobalagi/core/widgets/name_text.dart';
 import 'package:cobalagi/features/adventure_map/view/fold_scenery.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +102,7 @@ class _StoryShelfScreenState extends State<StoryShelfScreen> {
         extendBodyBehindAppBar: true,
         appBar: GlassAppBar(
           leading: BackButton(onPressed: () => context.go(map)),
-          title: Text(l10n.storyTitle),
+          title: NameText(l10n.storyTitle),
         ),
         body: SafeArea(
           top: false,
@@ -192,7 +193,7 @@ class _SceneCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
+                NameText(
                   title,
                   textAlign: TextAlign.center,
                   maxLines: 2,

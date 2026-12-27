@@ -134,6 +134,7 @@ click_counter/     Cloudflare Worker counting the site's download clicks
 assets/config/     Skill map, learning thresholds, placement rules, warm-up games, demos, donations
 assets/levels/     Hand-made lesson packs, one per concept
 assets/audio/      Voice clips (<language>/<clipId>.mp3), sfx/ and music/
+assets/fonts/      Fredoka for all text, DynaPuff for the names (built, with the website's copies, by tool/build_fonts.py)
 android/ ios/ web/ macos/ linux/ windows/   Platform runners, mostly generated
 ```
 
@@ -433,7 +434,7 @@ Each topic has one home. Update that file instead of copying its content elsewhe
 | `CLAUDE.md`, `GEMINI.md` | Claude Code, Gemini CLI | Only an import of `AGENTS.md` |
 | `.github/copilot-instructions.md` | GitHub Copilot (chat, code review) | Only a pointer to `AGENTS.md`; `copilot-setup-steps.yml` prepares its coding agent |
 | `branding/README.md` | Whoever changes the art | Koba, the ship and the app icon |
-| `LICENSE`, `NOTICE.md` | Everyone | Terms for the code (GPL-3.0), and for sounds, art and the name |
+| `LICENSE`, `NOTICE.md` | Everyone | Terms for the code (GPL-3.0), and for sounds, art, the fonts and the name |
 | `website/` | Visitors of cobalagi.ardeman.com | The landing page, privacy policy and screenshots |
 | `video_marketing.readme` in `external-projects.json` (separate repo) | Whoever makes the promo videos | Promo scripts, their YouTube text and uploads |
 | `payment_service.readme` in `external-projects.json` (separate repo, Dahlunas) | Whoever works on purchases | Checkout, minting and the unlock code format |
