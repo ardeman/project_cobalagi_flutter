@@ -1,0 +1,3 @@
+- Gambar pemain baru: 24 emoji warna-warni untuk dipilih, dua kali lebih banyak dari sebelumnya.
+- Pemain yang sudah ada otomatis mendapat gambar baru yang paling mirip.
+- Untuk keluarga sponsor, gambarnya kini bergerak.

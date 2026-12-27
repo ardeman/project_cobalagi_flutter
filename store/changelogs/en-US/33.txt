@@ -1,0 +1,3 @@
+- New player pictures: 24 colorful emoji to choose from, twice as many as before.
+- Players you already have get the closest new picture by themselves.
+- For sponsor families, the pictures now move.
