@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:cobalagi/features/learning/cubit/learning_cubit.dart';
 import 'package:cobalagi/features/profiles/cubit/profiles_cubit.dart';
-import 'package:cobalagi/features/profiles/view/profile_avatar.dart';
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:cobalagi/features/story/data/story_scene.dart';
 import 'package:cobalagi/features/story/view/arrival_scenes.dart';
 import 'package:cobalagi/features/story/view/ending_scenes.dart';
@@ -105,7 +105,7 @@ class StoryScreen extends StatelessWidget {
     final profile = context.read<ProfilesCubit>().state.byId(profileId);
     return StoryPlayer(
       scene: story,
-      emblem: profile == null ? null : avatarEmblem(profile.avatar),
+      emblem: profile == null ? null : Avatar.of(profile.avatar),
       onDone: () {
         if (!replay) context.read<LearningCubit>().markTutorialSeen(story.id);
         context.go(back);

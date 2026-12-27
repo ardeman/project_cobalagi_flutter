@@ -8,7 +8,7 @@ import '../../../learning/story.dart';
 import '../../learning/cubit/learning_cubit.dart';
 import '../../play_time/cubit/break_reminder_cubit.dart';
 import '../../profiles/cubit/profiles_cubit.dart';
-import '../../profiles/view/profile_avatar.dart';
+import '../../profiles/data/avatar.dart';
 import '../../play_time/data/play_clock.dart';
 import '../../play_time/view/break_screen.dart';
 import '../../story/view/arrival_scenes.dart';
@@ -71,7 +71,7 @@ class _PlayScreenState extends State<PlayScreen> {
       return StoryPlayer(
         key: ValueKey(arrival.id),
         scene: arrival,
-        emblem: profile == null ? null : avatarEmblem(profile.avatar),
+        emblem: profile == null ? null : Avatar.of(profile.avatar),
         onDone: () {
           setState(() => _watched.add(arrival.id));
           learning.markTutorialSeen(arrival.id);

@@ -14,7 +14,7 @@ import 'package:cobalagi/core/widgets/glass_surface.dart';
 import 'package:cobalagi/features/learning/cubit/learning_cubit.dart';
 import 'package:cobalagi/features/learning/view/concepts.dart';
 import 'package:cobalagi/features/profiles/cubit/profiles_cubit.dart';
-import 'package:cobalagi/features/profiles/view/profile_avatar.dart';
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:cobalagi/features/story/data/story_art.dart';
 import 'package:cobalagi/features/story/data/story_scene.dart';
 import 'package:cobalagi/features/story/view/story_player.dart';
@@ -44,7 +44,7 @@ class _StoryShelfScreenState extends State<StoryShelfScreen> {
         if (!mounted) return;
         setState(
           () => _art = art.withEmblem(
-            profile == null ? null : avatarEmblem(profile.avatar),
+            profile == null ? null : Avatar.of(profile.avatar),
           ),
         );
       },

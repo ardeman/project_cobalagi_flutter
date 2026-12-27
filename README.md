@@ -134,6 +134,7 @@ click_counter/     Cloudflare Worker counting the site's download clicks
 assets/config/     Skill map, learning thresholds, placement rules, warm-up games, demos, donations
 assets/levels/     Hand-made lesson packs, one per concept
 assets/audio/      Voice clips (<language>/<clipId>.mp3), sfx/ and music/
+assets/avatars/    The emoji players pick, still and moving (see its README)
 assets/fonts/      Fredoka for all text, DynaPuff for the names (built, with the website's copies, by tool/build_fonts.py)
 android/ ios/ web/ macos/ linux/ windows/   Platform runners, mostly generated
 ```

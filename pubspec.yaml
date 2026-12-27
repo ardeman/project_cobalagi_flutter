@@ -53,6 +53,8 @@ flutter:
     - assets/audio/su/
     - assets/audio/music/
     - assets/audio/sfx/
+    - assets/avatars/moving/
+    - assets/avatars/still/
     - assets/config/
     - assets/fonts/OFL-DynaPuff.txt
     - assets/fonts/OFL-Fredoka.txt

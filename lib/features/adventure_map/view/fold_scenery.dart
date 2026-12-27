@@ -4,7 +4,7 @@ import 'package:cobalagi/core/character/koba_head.dart';
 import 'package:cobalagi/features/adventure_map/view/space_map.dart';
 import 'package:cobalagi/features/learning/cubit/learning_cubit.dart';
 import 'package:cobalagi/features/profiles/cubit/profiles_cubit.dart';
-import 'package:cobalagi/features/profiles/view/profile_avatar.dart';
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:cobalagi/learning/story.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -70,7 +70,7 @@ class _Landed extends StatelessWidget {
               finished: graph.indexOf(learner.currentConcept),
               planets: graph.concepts.length,
             ),
-      emblem: profile == null ? null : avatarEmblem(profile.avatar),
+      emblem: profile == null ? null : Avatar.of(profile.avatar),
     );
   }
 }

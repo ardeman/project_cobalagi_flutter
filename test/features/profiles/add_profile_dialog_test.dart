@@ -1,8 +1,18 @@
+import 'package:cobalagi/core/entitlement/entitlement_cubit.dart';
+import 'package:cobalagi/core/entitlement/entitlement_service.dart';
+import 'package:cobalagi/core/entitlement/plan.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cobalagi/app/l10n/app_localizations.dart';
 import 'package:cobalagi/features/profiles/view/add_profile_dialog.dart';
 import 'package:cobalagi/features/profiles/view/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// Under the free plan, as the avatars read it.
+Widget _withPlan(Widget app) => BlocProvider(
+  create: (_) => EntitlementCubit(const StaticEntitlementService(Plan.free)),
+  child: app,
+);
 
 void main() {
   testWidgets('Enter after the name does not add the player yet', (
@@ -11,16 +21,18 @@ void main() {
     (String, int)? result;
     var closed = false;
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Builder(
-          builder: (context) => TextButton(
-            onPressed: () async {
-              result = await showProfileDialog(context);
-              closed = true;
-            },
-            child: const Text('open'),
+      _withPlan(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                result = await showProfileDialog(context);
+                closed = true;
+              },
+              child: const Text('open'),
+            ),
           ),
         ),
       ),
@@ -47,17 +59,19 @@ void main() {
   ) async {
     (String, int)? result;
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Builder(
-          builder: (context) => TextButton(
-            onPressed: () async => result = await showProfileDialog(
-              context,
-              nickname: 'Eclo',
-              avatar: 3,
+      _withPlan(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async => result = await showProfileDialog(
+                context,
+                nickname: 'Eclo',
+                avatar: 3,
+              ),
+              child: const Text('open'),
             ),
-            child: const Text('open'),
           ),
         ),
       ),
@@ -75,13 +89,15 @@ void main() {
 
   testWidgets('the avatars come before the name', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Builder(
-          builder: (context) => TextButton(
-            onPressed: () => showProfileDialog(context),
-            child: const Text('open'),
+      _withPlan(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showProfileDialog(context),
+              child: const Text('open'),
+            ),
           ),
         ),
       ),

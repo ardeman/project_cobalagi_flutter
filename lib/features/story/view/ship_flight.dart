@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,7 +37,7 @@ class ParkedShip extends StatefulWidget {
   final double fill;
 
   /// The commander's emblem on the ship's hull ([StoryArt.emblem]).
-  final (IconData, Color)? emblem;
+  final Avatar? emblem;
 
   @override
   State<ParkedShip> createState() => _ParkedShipState();
@@ -138,7 +139,7 @@ class ShipFlight extends StatefulWidget {
   final VoidCallback onLanded;
 
   /// The commander's emblem on the ship's hull ([StoryArt.emblem]).
-  final (IconData, Color)? emblem;
+  final Avatar? emblem;
 
   final _FlightTimeline _timeline;
 

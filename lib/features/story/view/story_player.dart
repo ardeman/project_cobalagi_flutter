@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:cobalagi/core/widgets/name_text.dart';
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -36,7 +37,7 @@ class StoryPlayer extends StatefulWidget {
   final VoidCallback onDone;
 
   /// The commander's emblem on the ship's hull ([StoryArt.emblem]).
-  final (IconData, Color)? emblem;
+  final Avatar? emblem;
 
   @override
   State<StoryPlayer> createState() => _StoryPlayerState();

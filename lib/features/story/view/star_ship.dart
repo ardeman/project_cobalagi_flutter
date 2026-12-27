@@ -1,7 +1,7 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
-import 'package:flutter/widgets.dart' show IconData;
 
 import 'package:cobalagi/core/character/robot_face.dart';
 import 'package:cobalagi/features/story/data/story_art.dart';
@@ -84,7 +84,14 @@ void paintShip(
   }
 
   if (art.emblem case final emblem?) {
-    _paintEmblem(canvas, emblem, g.emblem, g.emblemRadius, mirror: mirror);
+    _paintEmblem(
+      canvas,
+      emblem.color,
+      art.avatarPictures[emblem.emoji]!,
+      g.emblem,
+      g.emblemRadius,
+      mirror: mirror,
+    );
   }
 
   // Koba looks out of the round window.
@@ -104,16 +111,16 @@ void paintShip(
 final _ink = Paint()..color = const Color(0xFF1F2340);
 final _rim = Paint()..color = const Color(0xFFFFFFFF);
 
-/// The commander's [emblem] as a round badge of radius [r] at [c], kept
+/// The commander's emblem ([picture] on [color]) as a round badge of radius [r] at [c], kept
 /// readable (not mirrored) when the ship faces left.
 void _paintEmblem(
   Canvas canvas,
-  (IconData, Color) emblem,
+  Color color,
+  ui.Image picture,
   Offset c,
   double r, {
   required bool mirror,
 }) {
-  final (icon, color) = emblem;
   canvas
     ..drawCircle(c, r + 2.5, _ink)
     ..drawCircle(c, r, _rim)
@@ -127,26 +134,18 @@ void _paintEmblem(
           colors: [Color.lerp(color, const Color(0xFFFFFFFF), 0.3)!, color],
         ).createShader(Rect.fromCircle(center: c, radius: r * 0.84)),
     );
-  final glyph = TextPainter(
-    text: TextSpan(
-      text: String.fromCharCode(icon.codePoint),
-      style: TextStyle(
-        fontFamily: icon.fontFamily,
-        package: icon.fontPackage,
-        fontSize: r * 1.1,
-        height: 1,
-        color: const Color(0xFFFFFFFF),
-      ),
-    ),
-    textDirection: TextDirection.ltr,
-  )..layout();
   canvas
     ..save()
     ..translate(c.dx, c.dy)
     ..scale(mirror ? -1 : 1, 1);
-  glyph.paint(canvas, Offset(-glyph.width / 2, -glyph.height / 2));
-  canvas.restore();
-  glyph.dispose();
+  canvas
+    ..drawImageRect(
+      picture,
+      Offset.zero & Size(picture.width.toDouble(), picture.height.toDouble()),
+      Rect.fromCircle(center: Offset.zero, radius: r * 0.6),
+      Paint()..filterQuality = FilterQuality.medium,
+    )
+    ..restore();
 }
 
 /// A five-pointed star of radius [r] around [c], for the stars Koba collects.

@@ -34,7 +34,7 @@ import '../../../learning/warm_up/warm_up.dart';
 import '../../learning/cubit/learning_cubit.dart';
 import '../../learning/view/concepts.dart';
 import '../../profiles/cubit/profiles_cubit.dart';
-import '../../profiles/view/profile_avatar.dart';
+import '../../profiles/data/avatar.dart';
 import 'space_map.dart';
 
 /// A child's home: one island per concept, with stars for mastery.
@@ -109,7 +109,7 @@ class _AdventureMapScreenState extends State<AdventureMapScreen> {
         finished: currentIndex,
         planets: concepts.length,
       ),
-      emblem: avatarEmblem(profile.avatar),
+      emblem: Avatar.of(profile.avatar),
       islands: [
         // Picture games before the coding islands, always open.
         MapIsland(

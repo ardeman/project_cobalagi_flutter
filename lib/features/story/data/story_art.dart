@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show IconData;
 
 /// The ship's four pictures (`assets/images/ship_<view>.webp`, exported from
 /// `branding/ship/` by `tool/ship/export.sh`).
@@ -108,7 +108,8 @@ final class StoryArt {
     this.robot,
     this.robotFront,
     this.robotBack,
-    this.robotTurn, [
+    this.robotTurn,
+    this.avatarPictures, [
     this.emblem,
   ]);
 
@@ -126,12 +127,15 @@ final class StoryArt {
   /// Koba turning on the spot, as in the puzzle (see `robotTurnFrame`).
   final ui.Image robotTurn;
 
-  /// The commander's emblem (their avatar's icon and colour), painted on the
+  /// Every avatar's still picture, small, by its [Avatar.emoji].
+  final Map<String, ui.Image> avatarPictures;
+
+  /// The commander's emblem (their avatar, always still), painted on the
   /// ship's hull: it is the child's ship too. None paints a plain hull.
-  final (IconData, Color)? emblem;
+  final Avatar? emblem;
 
   /// The same pictures with [emblem] on the ship.
-  StoryArt withEmblem((IconData, Color)? emblem) => emblem == this.emblem
+  StoryArt withEmblem(Avatar? emblem) => emblem == this.emblem
       ? this
       : StoryArt._(
           ships,
@@ -140,6 +144,7 @@ final class StoryArt {
           robotFront,
           robotBack,
           robotTurn,
+          avatarPictures,
           emblem,
         );
 
@@ -153,11 +158,16 @@ final class StoryArt {
       });
 
   static Future<StoryArt> _load(AssetBundle bundle) async {
-    Future<ui.Image> image(String name) async {
-      final data = await bundle.load('assets/images/$name');
-      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+    Future<ui.Image> asset(String path, {int? width}) async {
+      final data = await bundle.load(path);
+      final codec = await ui.instantiateImageCodec(
+        data.buffer.asUint8List(),
+        targetWidth: width,
+      );
       return (await codec.getNextFrame()).image;
     }
+
+    Future<ui.Image> image(String name) => asset('assets/images/$name');
 
     return StoryArt._(
       {for (final v in ShipView.values) v: await image('ship_${v.name}.webp')},
@@ -169,6 +179,7 @@ final class StoryArt {
       await image('robot_front.png'),
       await image('robot_back.png'),
       await image('robot_turn.webp'),
+      {for (final a in avatars) a.emoji: await asset(a.still, width: 80)},
     );
   }
 }

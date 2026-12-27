@@ -27,6 +27,14 @@ Ardeman.
 
 A fork that is sold, or changes them, must use its own.
 
+## Avatars: CC BY 4.0
+
+The avatars in `assets/avatars/` are
+[Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/) by
+Google, licensed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/legalcode),
+resized and compressed (see `assets/avatars/README.md`).
+
 ## Fonts: SIL Open Font License 1.1
 
 The fonts in `assets/fonts/` and `website/fonts/` keep their own license, in

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:flutter/material.dart';
 
 import 'package:cobalagi/app/l10n/app_localizations.dart';
@@ -78,7 +79,7 @@ class SpaceMap extends StatefulWidget {
   final EdgeInsets padding;
 
   /// The child's emblem, painted on Koba's ship ([StoryArt.emblem]).
-  final (IconData, Color)? emblem;
+  final Avatar? emblem;
 
   /// Opens an island's levels, once the ship has landed on it; never called
   /// for a locked island.
@@ -420,7 +421,7 @@ class LandedPlanet extends StatelessWidget {
 
   final String concept;
   final double fill;
-  final (IconData, Color)? emblem;
+  final Avatar? emblem;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(

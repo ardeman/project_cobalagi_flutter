@@ -13,7 +13,7 @@ import '../../learning/data/curriculum_repository.dart';
 import '../../learning/data/progress_repository.dart';
 import '../../profiles/cubit/profiles_cubit.dart';
 import '../../profiles/data/profile.dart';
-import '../../profiles/view/profile_avatar.dart';
+import '../../profiles/data/avatar.dart';
 import '../data/progress_transfer.dart';
 
 /// "Save progress" and "Load progress" for one child, on their progress
@@ -143,7 +143,7 @@ Future<void> loadPlayerFromFile(
   final profile = await context.read<ProfilesCubit>().add(
     nickname: file.nickname,
     // A newer app may have avatars this one hasn't.
-    avatar: file.avatar < avatarStyles.length ? file.avatar : 0,
+    avatar: file.avatar < avatars.length ? file.avatar : 0,
     maxProfiles: maxProfiles,
   );
   if (profile == null) return;

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../cubit/profiles_cubit.dart';
+import '../data/avatar.dart';
 import '../data/profile.dart';
 import 'profile_avatar.dart';
 import 'package:cobalagi/core/widgets/focus_tap.dart';
@@ -100,15 +101,15 @@ class _AddProfileDialogState extends State<_AddProfileDialog> {
     SizedBox(
       width: _pickerWidth(MediaQuery.sizeOf(context).width),
       child: Wrap(
-        spacing: 12,
-        runSpacing: 12,
+        spacing: 4,
+        runSpacing: 4,
         children: [
-          for (var i = 0; i < avatarStyles.length; i++)
+          for (var i = 0; i < avatars.length; i++)
             FocusTap(
               onTap: () => setState(() => _avatar = i),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 150),
-                padding: const EdgeInsets.all(4),
+                padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
@@ -118,7 +119,12 @@ class _AddProfileDialogState extends State<_AddProfileDialog> {
                         : Colors.transparent,
                   ),
                 ),
-                child: ProfileAvatar(avatar: i, size: 64),
+                child: ProfileAvatar(
+                  avatar: i,
+                  size: 52,
+                  // Only the picked one moves, so the dialog stays calm.
+                  still: i != _avatar,
+                ),
               ),
             ),
         ],
@@ -129,14 +135,14 @@ class _AddProfileDialogState extends State<_AddProfileDialog> {
   /// As many avatars a row as fit the dialog on a [screenWidth] screen,
   /// shared out evenly, so no row ends with one or two on their own.
   static double _pickerWidth(double screenWidth) {
-    const item = 64 + 2 * (4 + 4), gap = 12;
+    const item = 52 + 2 * (4 + 2), gap = 4;
     // The dialog's 40 inset and 24 padding on each side.
     final fit = ((screenWidth - 128 + gap) ~/ (item + gap)).clamp(
       1,
-      avatarStyles.length,
+      avatars.length,
     );
-    final rows = (avatarStyles.length / fit).ceil();
-    final perRow = (avatarStyles.length / rows).ceil();
+    final rows = (avatars.length / fit).ceil();
+    final perRow = (avatars.length / rows).ceil();
     return perRow * (item + gap) - gap.toDouble();
   }
 }

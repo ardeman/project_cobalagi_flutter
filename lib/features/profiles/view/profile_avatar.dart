@@ -1,37 +1,36 @@
+import 'package:cobalagi/core/entitlement/entitlement_cubit.dart';
+import 'package:cobalagi/core/entitlement/plan.dart';
+import 'package:cobalagi/features/profiles/data/avatar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// The space friends a child can pick, by the index saved in their profile.
-/// Keep the order and add new ones at the end: a profile stores only the
-/// index.
-const avatarStyles = <(IconData, Color)>[
-  (Icons.rocket_launch_rounded, Color(0xFFFF8A65)),
-  (Icons.smart_toy_rounded, Color(0xFFBA68C8)),
-  (Icons.public_rounded, Color(0xFF4FC3F7)),
-  (Icons.satellite_alt_rounded, Color(0xFF81C784)),
-  (Icons.nightlight_round, Color(0xFFFFC83D)),
-  (Icons.auto_awesome_rounded, Color(0xFF4DB6AC)),
-  (Icons.star_rounded, Color(0xFFF06292)),
-  (Icons.wb_sunny_rounded, Color(0xFFFFB74D)),
-  (Icons.bolt_rounded, Color(0xFF7986CB)),
-  (Icons.pets_rounded, Color(0xFFA1887F)),
-  (Icons.cruelty_free_rounded, Color(0xFF9575CD)),
-  (Icons.favorite_rounded, Color(0xFFE57373)),
-];
-
-/// The icon and colour of [avatar], also painted as the child's emblem on
-/// Koba's ship.
-(IconData, Color) avatarEmblem(int avatar) =>
-    avatarStyles[avatar % avatarStyles.length];
-
+/// A player's avatar: its emoji on its colour. The emoji moves while the
+/// family has the full plan, unless [still] or the device asks for reduced
+/// motion.
 class ProfileAvatar extends StatelessWidget {
-  const ProfileAvatar({super.key, required this.avatar, this.size = 96});
+  const ProfileAvatar({
+    super.key,
+    required this.avatar,
+    this.size = 96,
+    this.still = false,
+  });
 
   final int avatar;
   final double size;
+  final bool still;
 
   @override
   Widget build(BuildContext context) {
-    final (icon, color) = avatarEmblem(avatar);
+    final Avatar(:color, still: stillPicture, :moving) = Avatar.of(avatar);
+    final moves =
+        !still &&
+        !MediaQuery.disableAnimationsOf(context) &&
+        context.select<EntitlementCubit, bool>((c) => c.state == Plan.full);
+    final picture = Image.asset(
+      stillPicture,
+      excludeFromSemantics: true,
+      filterQuality: FilterQuality.medium,
+    );
     return Container(
       width: size,
       height: size,
@@ -44,7 +43,24 @@ class ProfileAvatar extends StatelessWidget {
         ),
         shape: BoxShape.circle,
       ),
-      child: Icon(icon, size: size * 0.55, color: Colors.white),
+      alignment: Alignment.center,
+      child: SizedBox.square(
+        dimension: size * 0.66,
+        child: !moves
+            ? picture
+            // Its frames repaint only this picture.
+            : RepaintBoundary(
+                child: Image.asset(
+                  moving,
+                  excludeFromSemantics: true,
+                  filterQuality: FilterQuality.medium,
+                  // The still picture until the first frame is ready.
+                  frameBuilder: (_, child, frame, _) =>
+                      frame == null ? picture : child,
+                  errorBuilder: (_, _, _) => picture,
+                ),
+              ),
+      ),
     );
   }
 }
