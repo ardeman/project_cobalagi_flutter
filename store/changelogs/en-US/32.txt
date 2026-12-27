@@ -1,0 +1,3 @@
+- A new look: rounder, friendlier letters, the same on every device.
+- The names Coba Lagi and Koba now have a lettering style of their own.
+- A child's progress report now opens correctly in Acehnese, Javanese and Sundanese.

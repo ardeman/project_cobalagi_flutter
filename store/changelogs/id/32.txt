@@ -1,0 +1,3 @@
+- Tampilan baru: huruf yang lebih bulat dan ramah, sama di semua perangkat.
+- Nama Coba Lagi dan Koba kini punya gaya huruf sendiri.
+- Laporan perkembangan anak kini terbuka dengan benar dalam bahasa Aceh, Jawa, dan Sunda.
