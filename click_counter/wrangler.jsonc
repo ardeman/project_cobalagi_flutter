@@ -7,8 +7,8 @@
   // Not under cobalagi.ardeman.com: that points to GitHub Pages, whose CAA
   // records stop Cloudflare from getting a certificate for names below it.
   "routes": [{ "pattern": "cobalagi-count.ardeman.com", "custom_domain": true }],
-  // Refreshes GitHub's download counts.
-  "triggers": { "crons": ["*/30 * * * *"] },
+  // Empty, not left out, so a deploy also removes the old schedule.
+  "triggers": { "crons": [] },
   "d1_databases": [
     {
       "binding": "DB",

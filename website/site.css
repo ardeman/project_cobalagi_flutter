@@ -555,7 +555,6 @@ footer { padding: 40px 0 48px; color: var(--space-muted); font-size: 0.95rem; }
 .stats-link { text-align: center; margin: 28px 0 0; }
 .stats-link a { display: inline-block; padding: 8px; color: var(--space-link); font-weight: 600; }
 #stats-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; }
-#stats-body[hidden] { display: none; }
 .stats section { padding: 0; }
 .stats h2 { font-size: 1.4rem; margin: 0; }
 .stats h3 { font-size: 1.05rem; margin: 32px 0 0; }

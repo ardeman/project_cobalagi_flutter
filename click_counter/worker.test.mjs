@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import worker, { BUTTONS, releaseRow } from './worker.js';
+import worker, { BUTTONS } from './worker.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -42,16 +42,10 @@ test('the statistics page places every button', () => {
   assert.deepEqual(Object.keys(vm.runInNewContext(`(${source})`)).sort(), [...BUTTONS].sort());
 });
 
-test('adds up a release per platform, without checksums or the Steam installer', () => {
-  const asset = (name, download_count) => ({ name, download_count });
-  assert.deepEqual(releaseRow({
-    tag_name: 'v1.0.0+1',
-    published_at: '2026-12-01T10:00:00Z',
-    assets: [
-      asset('cobalagi-arm64-v8a.apk', 3), asset('cobalagi-universal.apk', 2),
-      asset('CobaLagi-Windows-x64.zip', 4), asset('CobaLagi-x86_64.AppImage', 5),
-      asset('CobaLagi-macOS.zip', 6), asset('CobaLagi-Steam-Installer.desktop', 7),
-      asset('SHA256SUMS.txt', 8),
-    ],
-  }), { tag: 'v1.0.0+1', published: '2026-12-01', android: 5, windows: 4, linux: 5, macos: 6 });
+test('shares the totals with everyone', async () => {
+  const rows = [{ day: '2026-12-27', button: 'apple', count: 2 }];
+  const DB = { prepare: () => ({}), batch: async () => [{ results: [{ day: '2026-12-28' }] }, { results: rows }] };
+  const response = await worker.fetch(new Request('https://count.test/stats.json'), { DB });
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), '*');
+  assert.deepEqual(await response.json(), { today: '2026-12-28', clicks: rows });
 });

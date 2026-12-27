@@ -46,9 +46,9 @@
     <div class="sheet">
       <div class="wrap doc stats" id="stats" aria-live="polite">
         <noscript><p data-en="This page needs JavaScript to show the numbers.">Halaman ini memerlukan JavaScript untuk menampilkan angkanya.</p></noscript>
-        <p class="stats-note" id="stats-failed" hidden data-en="The numbers can’t be loaded right now. Please try again later.">Angkanya belum bisa dimuat. Coba lagi nanti, ya.</p>
-        <div id="stats-body" hidden>
-          <section>
+        <p class="stats-note" id="stats-failed" hidden data-en="Some numbers can’t be loaded right now. Please try again later.">Sebagian angka belum bisa dimuat. Coba lagi nanti, ya.</p>
+        <div id="stats-body">
+          <section id="stats-github" hidden>
             <h2 data-en="Downloads from GitHub">Unduhan dari GitHub</h2>
             <p class="stats-total" id="github-total"></p>
             <p class="stats-note" data-en="All releases so far, for Android, Windows, Linux and macOS. GitHub counts every download of a file, automated ones included. Google Play and the App Store aren’t in these numbers.">Semua rilis sejauh ini, untuk Android, Windows, Linux, dan macOS. GitHub menghitung setiap unduhan file, termasuk yang otomatis. Google Play dan App Store tidak termasuk dalam angka ini.</p>
@@ -58,7 +58,7 @@
               <div class="stats-scroll" id="github-releases"></div>
             </details>
           </section>
-          <section>
+          <section id="stats-clicks" hidden>
             <h2 data-en="Clicks on this website">Klik di situs ini</h2>
             <p class="stats-total" id="click-total"></p>
             <p class="stats-note" data-en="Clicks on the download buttons of this website in the last 30 days, counted since 27 December 2026. A click isn’t always a finished download.">Klik pada tombol unduh di situs ini dalam 30 hari terakhir, dihitung sejak 27 Desember 2026. Satu klik belum tentu satu unduhan yang selesai.</p>

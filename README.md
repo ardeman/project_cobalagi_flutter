@@ -311,7 +311,7 @@ flutter build windows --release   # → build/windows/x64/runner/Release/cobalag
 
 Clicks on its download buttons are counted by `click_counter/`, a Cloudflare Worker with a D1 database. Test it with `node --test click_counter/*.test.mjs`. After changing it, run `npx wrangler@4 deploy` in that folder (first `npx wrangler@4 d1 migrations apply cobalagi-clicks --remote` for a new migration).
 
-The statistics page (`website/stats.html`, `stats.js`) shows those clicks with GitHub's download counts, both from the Worker's `/stats.json`; the Worker refreshes GitHub's counts every half hour.
+The statistics page (`website/stats.html`, `stats.js`) shows those clicks (from the Worker's `/stats.json`) with GitHub's download counts, which `tool/website_downloads.sh` saves into the site as it is published: on every push and every three hours. Run that script before previewing the page. GitHub pauses the schedule after 60 days without activity in the repository; a push or starting the workflow by hand publishes fresh counts.
 
 ## Branding
 

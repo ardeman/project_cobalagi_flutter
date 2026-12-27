@@ -1,4 +1,6 @@
-// The statistics page: public totals from our own counter (click_counter/).
+// The statistics page: GitHub's download counts, saved with the website when it
+// is published (tool/website_downloads.sh), and clicks from our own counter
+// (click_counter/). One can fail without hiding the other.
 (function () {
   var FIRST_DAY = '2026-12-27';
   var DAYS = 30;
@@ -16,6 +18,7 @@
     id: { day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total' },
     en: { day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total' }
   };
+  var releases = null;
   var data = null;
 
   function $(id) { return document.getElementById(id); }
@@ -93,25 +96,28 @@
     return plot;
   }
 
-  function render() {
-    if (!data) return;
+  function renderGitHub() {
+    if (!releases) return;
     var words = WORDS[lang()];
-
     var keys = Object.keys(PLATFORMS);
     var github = {};
     var all = 0;
     keys.forEach(function (k) { github[PLATFORMS[k]] = 0; });
-    var releases = data.releases.map(function (r) {
+    var rows = releases.map(function (r) {
       var total = 0;
       keys.forEach(function (k) { github[PLATFORMS[k]] += r[k]; total += r[k]; });
       all += total;
       return [r.tag.replace(/^v(.+)\+(\d+)$/, '$1 ($2)'), total].concat(keys.map(function (k) { return r[k]; }));
     });
-    $('github-total').textContent = data.releases.length ? number(all) : '–';
+    $('github-total').textContent = number(all);
     show('github-platforms', bars(github));
     show('github-releases', table(
-      [words.release, words.total].concat(keys.map(function (k) { return PLATFORMS[k]; })), releases));
+      [words.release, words.total].concat(keys.map(function (k) { return PLATFORMS[k]; })), rows));
+  }
 
+  function renderClicks() {
+    if (!data) return;
+    var words = WORDS[lang()];
     var from = addDays(data.today, 1 - DAYS);
     if (from < FIRST_DAY) from = FIRST_DAY;
     var clicks = {};
@@ -133,10 +139,19 @@
       days.slice().reverse().map(function (d) { return [dayName(d[0], true), d[1]]; })));
   }
 
+  function load(url, section, use) {
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { use(d); $(section).hidden = false; })
+      .catch(function () { $(section).hidden = true; $('stats-failed').hidden = false; });
+  }
+
+  function render() { renderGitHub(); renderClicks(); }
   document.addEventListener('langchange', render);
   addEventListener('resize', render);
-  fetch('https://cobalagi-count.ardeman.com/stats.json')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { data = d; $('stats-body').hidden = false; render(); })
-    .catch(function () { $('stats-body').hidden = true; $('stats-failed').hidden = false; });
+  load('github.json', 'stats-github', function (d) { releases = d; renderGitHub(); });
+  load('https://cobalagi-count.ardeman.com/stats.json', 'stats-clicks', function (d) {
+    data = d;
+    renderClicks();
+  });
 })();

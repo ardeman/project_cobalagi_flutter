@@ -68,3 +68,6 @@ app.*.map.json
 
 # Click counter (local Cloudflare state)
 click_counter/.wrangler/
+
+# GitHub's download counts, saved when the website is published
+website/github.json
