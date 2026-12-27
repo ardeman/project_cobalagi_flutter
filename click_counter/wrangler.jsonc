@@ -1,0 +1,22 @@
+{
+  "name": "cobalagi-clicks",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Not under cobalagi.ardeman.com: that points to GitHub Pages, whose CAA
+  // records stop Cloudflare from getting a certificate for names below it.
+  "routes": [{ "pattern": "cobalagi-count.ardeman.com", "custom_domain": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cobalagi-clicks",
+      "database_id": "680d746e-e1c4-4bc4-b6b6-0483800ebcb8"
+    }
+  ],
+  // Errors only: invocation logs and traces would keep visitors' addresses.
+  "observability": {
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

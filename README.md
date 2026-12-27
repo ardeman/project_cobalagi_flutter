@@ -101,6 +101,8 @@ Separate projects (the promo video project, the Dahlunas payment service) are fo
 | Release build | `flutter build <apk\|appbundle\|ipa\|web\|macos\|linux\|windows>` |
 | Android APKs, one per architecture | `flutter build apk --release --split-per-abi` |
 | Publish a GitHub Release by hand (`--dry-run` builds only; `--latest` for a full release) | `tool/release_apks.sh` |
+| Download counts of the GitHub Releases, per platform | `tool/download_counts.sh` |
+| Clicks on the website's download buttons, last 30 days (or `7`, …) | `tool/click_counts.sh` |
 | Linux and Steam Deck AppImage | `tool/build_appimage.sh` |
 | Steam library artwork | `tool/steam_art.sh` |
 
@@ -128,6 +130,7 @@ tool/              Developer scripts: voice, sound, screenshots, releases, 3D mo
 branding/          Koba, the ship and the app icon (see branding/README.md)
 store/             Store listings, changelogs, releases.json and slide rendering
 website/           The site for cobalagi.ardeman.com
+click_counter/     Cloudflare Worker counting the site's download clicks
 assets/config/     Skill map, learning thresholds, placement rules, warm-up games, demos, donations
 assets/levels/     Hand-made lesson packs, one per concept
 assets/audio/      Voice clips (<language>/<clipId>.mp3), sfx/ and music/
@@ -305,6 +308,8 @@ flutter build windows --release   # → build/windows/x64/runner/Release/cobalag
 ## Website
 
 `website/` is published to [cobalagi.ardeman.com](https://cobalagi.ardeman.com) by GitHub Pages on every push to `master` that changes it (`.github/workflows/pages.yml`). Preview with `open website/index.html`, adding `?lang=en` or `?lang=id`.
+
+Clicks on its download buttons are counted by `click_counter/`, a Cloudflare Worker with a D1 database. Test it with `node --test click_counter/*.test.mjs`. After changing it, run `npx wrangler@4 deploy` in that folder (first `npx wrangler@4 d1 migrations apply cobalagi-clicks --remote` for a new migration).
 
 ## Branding
 

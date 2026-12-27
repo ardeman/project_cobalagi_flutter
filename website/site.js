@@ -67,6 +67,34 @@
   if (device) document.documentElement.dataset.device = device;
 })();
 
+// Counts clicks on the download buttons: only which button, never who (see
+// click_counter/). The link itself is untouched, so a download works even when
+// the counter doesn't.
+(function () {
+  function downloadButton(href, top) {
+    var name = /^https:\/\/apps\.apple\.com\//.test(href) ? 'apple'
+      : /^https:\/\/play\.google\.com\/store\//.test(href) ? 'play'
+      : !/\/releases\/download\//.test(href) ? ''
+      : /Windows/.test(href) ? 'windows'
+      : /\.AppImage$/.test(href) ? 'linux'
+      : /Steam-Installer/.test(href) ? 'steam'
+      : /arm64-v8a\.apk$/.test(href) ? 'apk-arm64'
+      : /universal\.apk$/.test(href) ? 'apk-universal'
+      : '';
+    return name && top ? name + '-top' : name;
+  }
+  function count(e) {
+    // A left click, or a middle click that opens a new tab.
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link || !navigator.sendBeacon) return;
+    var button = downloadButton(link.href, link.classList.contains('for-device'));
+    if (button) navigator.sendBeacon('https://cobalagi-count.ardeman.com/' + button);
+  }
+  document.addEventListener('click', count);
+  document.addEventListener('auxclick', count);
+})();
+
 // Slideshows. Without JavaScript they are rows to swipe or scroll; this adds
 // arrows, dots or tabs, keyboard keys and, where asked, gentle autoplay that
 // stops for good once the visitor takes over (and never runs for visitors
