@@ -1,7 +1,7 @@
 // Run with: node --test tool/*.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { countAll, countReport } from './app_store_downloads.mjs';
+import { countAll, countDays, countReport } from './app_store_downloads.mjs';
 
 const HEAD = 'Provider\tProduct Type Identifier\tUnits\tDeveloper Proceeds\tApple Identifier\tDevice';
 const row = (type, units, device, app = '6823508005') => `APPLE\t${type}\t${units}\t0\t${app}\t${device}`;
@@ -39,4 +39,21 @@ test('uses the yearly report for past years', async () => {
     return f === 'YEARLY' ? report(row('1F', 70, 'iPhone')) : null;
   }, '2027-01-02');
   assert.deepEqual([counts.iphone, asked], [70, ['YEARLY 2026', 'DAILY 2027-01-01']]);
+});
+
+test('asks only for new days and the last week, and keeps the days it has', async () => {
+  const known = { '2025-10-05': 8 };
+  for (let d = 1; d <= 20; d++) known[`2026-10-${String(d).padStart(2, '0')}`] = 1;
+  const asked = [];
+  const days = await countDays(async (f, d) => {
+    asked.push(d);
+    return d === '2026-10-20' ? report(row('1F', 5, 'iPhone'), row('F1', 1, 'Desktop')) : null;
+  }, '2026-10-23', known);
+  assert.deepEqual(asked, ['16', '17', '18', '19', '20', '21', '22'].map((d) => `2026-10-${d}`));
+  assert.deepEqual([days['2025-10-05'], days['2026-10-15'], days['2026-10-20'], days['2026-10-22']], [8, 1, 6, 0]);
+});
+
+test('without known days, asks from the first month', async () => {
+  const days = await countDays(async () => null, '2026-10-04');
+  assert.deepEqual(days, { '2026-10-01': 0, '2026-10-02': 0, '2026-10-03': 0 });
 });

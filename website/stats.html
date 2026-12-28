@@ -54,6 +54,17 @@
             <h2 data-en="All downloads">Semua unduhan</h2>
             <p class="stats-total" id="download-total"></p>
             <div class="stats-sources" id="download-sources"></div>
+            <div id="stats-history" hidden>
+              <h3 id="history-weekly" data-en="New downloads per week">Unduhan baru per minggu</h3>
+              <h3 id="history-monthly" hidden data-en="New downloads per month">Unduhan baru per bulan</h3>
+              <p class="stats-note" data-en="The latest numbers can still go up, because the stores report late.">Angka terbaru masih bisa naik karena laporan dari toko datang terlambat.</p>
+              <p class="stats-note" id="history-github" hidden></p>
+              <div id="history-chart"></div>
+              <details>
+                <summary data-en="New downloads as a table">Unduhan baru dalam tabel</summary>
+                <div class="stats-scroll" id="history-table"></div>
+              </details>
+            </div>
             <h3 data-en="Downloads per device">Unduhan per perangkat</h3>
             <div id="download-devices"></div>
             <details>

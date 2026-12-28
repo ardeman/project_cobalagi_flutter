@@ -18,10 +18,11 @@
   var PLATFORMS = { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'Mac' };
   var SOURCES = ['Google Play', 'App Store', 'GitHub'];
   var WORDS = {
-    id: { day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total', device: 'Perangkat', other: 'Lainnya' },
-    en: { day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total', device: 'Device', other: 'Other' }
+    id: { github: 'Unduhan GitHub masuk grafik ini sejak ', week: 'Minggu', month: 'Bulan', day: 'Hari', clicks: 'Klik', release: 'Rilis', total: 'Total', device: 'Perangkat', other: 'Lainnya' },
+    en: { github: 'GitHub downloads are in this chart since ', week: 'Week', month: 'Month', day: 'Day', clicks: 'Clicks', release: 'Release', total: 'Total', device: 'Device', other: 'Other' }
   };
   var releases = null;
+  var githubDays = null;
   var appStore = null;
   var googlePlay = null;
   var data = null;
@@ -94,8 +95,11 @@
     }
   }
 
-  function columns(days) {
-    var step = stepFor(Math.max.apply(null, days.map(function (d) { return d[1]; })));
+  // Columns in time order: each is { label, name, parts }, the label under the
+  // plot, the name in the tooltip, and parts as in bars, stacked from below.
+  function columns(items) {
+    function total(item) { return sum(item.parts.map(function (p) { return p[1]; })); }
+    var step = stepFor(Math.max.apply(null, items.map(total)));
     var plot = el('div', undefined, 'stats-plot');
     for (var i = 1; i <= 4; i++) {
       var line = plot.appendChild(el('div', undefined, 'line'));
@@ -103,15 +107,83 @@
       line.append(el('span', number(i * step)));
     }
     var cols = plot.appendChild(el('div', undefined, 'cols'));
-    var every = Math.ceil(days.length / (innerWidth < 600 ? 4 : 8));
-    days.forEach(function (d, i) {
+    var every = Math.ceil(items.length / (innerWidth < 600 ? 4 : 8));
+    items.forEach(function (item, i) {
       var col = cols.appendChild(el('div', undefined, 'col'));
-      col.append(el('i'), el('em', dayName(d[0]) + ': ' + number(d[1])));
-      col.firstChild.style.height = d[1] / (step * 4) * 100 + '%';
-      if (i < days.length / 2) col.classList.add('early');
-      if ((days.length - 1 - i) % every === 0) col.append(el('b', dayName(d[0])));
+      var stack = col.appendChild(el('div', undefined, 'stack'));
+      stack.style.height = total(item) / (step * 4) * 100 + '%';
+      var parts = item.parts.filter(function (p) { return p[1]; });
+      parts.forEach(function (p) {
+        var part = stack.appendChild(el('i', undefined, SOURCES.indexOf(p[0]) < 0 ? '' : 'source-' + SOURCES.indexOf(p[0])));
+        part.style.flexGrow = p[1];
+      });
+      var tip = col.appendChild(el('em', item.name + ': ' + number(total(item))));
+      parts.forEach(function (p) { if (p[0]) tip.append(el('br'), p[0] + ': ' + number(p[1])); });
+      if (i < items.length / 2) col.classList.add('early');
+      if ((items.length - 1 - i) % every === 0) col.append(el('b', item.label));
     });
     return plot;
+  }
+
+  // New downloads per day from GitHub's daily totals. The first day only
+  // starts the count, and a deleted file must not count as fewer downloads.
+  function newPerDay(totals) {
+    var days = {};
+    Object.keys(totals).sort().forEach(function (day, i, all) {
+      if (i) days[day] = Math.max(0, totals[day] - totals[all[i - 1]]);
+    });
+    return days;
+  }
+
+  // New downloads over time: per week (from Monday), or per month once there
+  // are more weeks than fit.
+  function renderHistory() {
+    var perDay = {};
+    if (googlePlay && googlePlay.days) perDay['Google Play'] = googlePlay.days;
+    if (appStore && appStore.days) perDay['App Store'] = appStore.days;
+    if (githubDays) perDay.GitHub = newPerDay(githubDays);
+    var sources = SOURCES.filter(function (s) { return perDay[s]; });
+    var days = [];
+    sources.forEach(function (s) {
+      days = days.concat(Object.keys(perDay[s]).filter(function (d) { return perDay[s][d]; }));
+    });
+    days.sort();
+    $('stats-history').hidden = !days.length;
+    if (!days.length) return;
+
+    function monday(day) { return addDays(day, -(new Date(day).getUTCDay() + 6) % 7); }
+    function first(day) { return day.slice(0, 8) + '01'; }
+    var last = new Date().toISOString().slice(0, 10);
+    if (last < days[days.length - 1]) last = days[days.length - 1];
+    var monthly = (Date.parse(last) - Date.parse(days[0])) / 864e5 > 26 * 7;
+    var start = monthly ? first : monday;
+    var counts = {};
+    for (var p = start(days[0]); p <= last; p = monthly ? first(addDays(p, 31)) : addDays(p, 7)) counts[p] = {};
+    sources.forEach(function (s) {
+      Object.keys(perDay[s]).forEach(function (d) {
+        var c = counts[start(d)];
+        if (c) c[s] = (c[s] || 0) + perDay[s][d];
+      });
+    });
+    function name(period, year) {
+      if (!monthly) return year ? dayName(period) + ' – ' + dayName(addDays(period, 6), true) : dayName(period);
+      return new Date(period).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'id-ID',
+        { month: 'short', year: year ? 'numeric' : '2-digit', timeZone: 'UTC' });
+    }
+    var words = WORDS[lang()];
+    var periods = Object.keys(counts);
+    $('history-github').hidden = !githubDays;
+    if (githubDays) $('history-github').textContent = words.github + dayName(Object.keys(githubDays).sort()[0], true) + '.';
+    $('history-weekly').hidden = monthly;
+    $('history-monthly').hidden = !monthly;
+    show('history-chart', columns(periods.map(function (p) {
+      return { label: name(p), name: name(p, true), parts: sources.map(function (s) { return [s, counts[p][s] || 0]; }) };
+    })));
+    show('history-table', table([monthly ? words.month : words.week, words.total].concat(sources),
+      periods.reverse().map(function (p) {
+        var row = sources.map(function (s) { return counts[p][s] || 0; });
+        return [name(p, true), sum(row)].concat(row);
+      })));
   }
 
   // Google Play, the App Store and GitHub together; a source that isn't there
@@ -184,7 +256,9 @@
     $('click-charts').hidden = !all;
     if (!all) return;
     show('click-platforms', bars(Object.keys(clicks).map(function (b) { return [b, [['', clicks[b]]]]; })));
-    show('click-days', columns(days));
+    show('click-days', columns(days.map(function (d) {
+      return { label: dayName(d[0]), name: dayName(d[0]), parts: [['', d[1]]] };
+    })));
     show('click-table', table([words.day, words.clicks],
       days.slice().reverse().map(function (d) { return [dayName(d[0], true), d[1]]; })));
   }
@@ -196,17 +270,19 @@
       .catch(function () { if (!optional) $('stats-failed').hidden = false; return null; });
   }
 
-  function render() { renderDownloads(); renderClicks(); }
+  function render() { renderDownloads(); renderHistory(); renderClicks(); }
   document.addEventListener('langchange', render);
   addEventListener('resize', render);
   // Together, so the total doesn't jump. The stores' numbers aren't there until
   // the website is published with access to them.
-  Promise.all([load('github.json'), load('google_play.json', true), load('app_store.json', true)])
+  Promise.all([load('github.json'), load('google_play.json', true), load('app_store.json', true), load('github_days.json', true)])
     .then(function (d) {
       releases = d[0];
       googlePlay = d[1];
       appStore = d[2];
+      githubDays = d[3];
       renderDownloads();
+      renderHistory();
       $('stats-downloads').hidden = !(releases || googlePlay || appStore);
     });
   load('https://cobalagi-count.ardeman.com/stats.json').then(function (d) {

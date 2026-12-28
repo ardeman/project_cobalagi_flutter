@@ -71,5 +71,6 @@ click_counter/.wrangler/
 
 # GitHub's, the App Store's and Google Play's download counts, saved when the website is published
 website/github.json
+website/github_days.json
 website/app_store.json
 website/google_play.json

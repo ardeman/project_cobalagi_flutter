@@ -607,7 +607,9 @@ footer { padding: 40px 0 48px; color: var(--space-muted); font-size: 0.95rem; }
 .stats-plot .line span { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); font-size: 0.8rem; color: var(--muted); }
 .stats-plot .cols { position: absolute; inset: 0; display: flex; }
 .stats-plot .col { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
-.stats-plot .col i { width: 100%; max-width: 24px; background: var(--teal-deep); border-radius: 4px 4px 0 0; }
+.stats-plot .stack { width: 100%; max-width: 24px; display: flex; flex-direction: column-reverse; gap: 2px; }
+.stats-plot .stack i { flex: 1 1 0; min-height: 2px; background: var(--source, var(--teal-deep)); }
+.stats-plot .stack i:last-child { border-radius: 4px 4px 0 0; }
 .stats-plot .col b { position: absolute; top: 100%; margin-top: 6px; font-weight: 400; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 .stats-plot .col em { display: none; position: absolute; right: 0; bottom: 100%; z-index: 1; padding: 4px 10px; border-radius: 10px; background: var(--text); color: var(--surface); font-style: normal; font-size: 0.85rem; white-space: nowrap; }
 .stats-plot .col.early em { right: auto; left: 0; }

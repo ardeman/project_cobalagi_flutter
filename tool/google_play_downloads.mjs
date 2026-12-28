@@ -1,5 +1,5 @@
 // Writes website/google_play.json: how many people installed Coba Lagi from
-// Google Play, for the statistics page (website/stats.html).
+// Google Play, in all and per day, for the statistics page (website/stats.html).
 // .github/workflows/pages.yml runs it each time it publishes the website, as a
 // service account that may only read Play Console's reports. They cover every
 // app of the account: read, write and print nothing but Coba Lagi's installs.
@@ -13,16 +13,20 @@ import { pathToFileURL } from 'node:url';
 const PREFIX = 'stats/installs/installs_com.ardeman.cobalagi_';
 const LIVE = 'https://cobalagi.ardeman.com/google_play.json';
 
-// Adds up a monthly overview report: people who installed the app, per day.
+// A monthly overview report's people who installed the app: { day: number }.
 export function countReport(text) {
   const [head, ...rows] = text.trim().split(/\r?\n/).map((line) => line.split(','));
+  const date = head.indexOf('Date');
   const at = head.indexOf('Daily User Installs');
-  if (at < 0) throw new Error('the report has no "Daily User Installs"');
-  return rows.reduce((sum, row) => {
+  if (date < 0 || at < 0) throw new Error('the report has no "Date" or "Daily User Installs"');
+  const days = {};
+  for (const row of rows) {
     const n = Number(row[at]);
     if (!Number.isInteger(n)) throw new Error('the report has a row without a number');
-    return sum + n;
-  }, 0);
+    if (!/^\d{4}-\d\d-\d\d$/.test(row[date])) throw new Error('the report has a row without a day');
+    days[row[date]] = (days[row[date]] ?? 0) + n;
+  }
+  return days;
 }
 
 // The monthly overview reports among the bucket's files.
@@ -48,13 +52,14 @@ async function main() {
     const list = await (await get(`?prefix=${encodeURIComponent(PREFIX)}&fields=items(name)&maxResults=1000`)).json();
     const names = overviews((list.items ?? []).map((item) => item.name));
     if (!names.length) throw new Error('Google has no install reports');
-    const counts = await Promise.all(names.map(async (name) => {
+    const months = await Promise.all(names.map(async (name) => {
       const bytes = await (await get(`/${encodeURIComponent(name)}?alt=media`)).arrayBuffer();
       return countReport(new TextDecoder('utf-16le').decode(bytes));
     }));
-    const total = { downloads: counts.reduce((a, b) => a + b, 0) };
-    writeFileSync(file, JSON.stringify(total) + '\n');
-    console.log('Google Play downloads:', total);
+    const days = Object.assign({}, ...months);
+    const downloads = Object.values(days).reduce((a, b) => a + b, 0);
+    writeFileSync(file, JSON.stringify({ downloads, days }) + '\n');
+    console.log('Google Play downloads:', downloads);
   } catch (error) {
     // Keep publishing, with the number the site shows now.
     console.log(`::warning::Google Play downloads not refreshed: ${error.message}`);

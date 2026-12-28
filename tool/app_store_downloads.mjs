@@ -1,5 +1,5 @@
 // Writes website/app_store.json: how many people downloaded Coba Lagi from the
-// App Store, per device, for the statistics page (website/stats.html).
+// App Store, per device and per day, for the statistics page (website/stats.html).
 // .github/workflows/pages.yml runs it each time it publishes the website, with
 // a key that may only read sales reports. Those reports cover every app of the
 // account, money included: write and print nothing but Coba Lagi's downloads.
@@ -67,6 +67,31 @@ export async function countAll(report, today) {
   return total;
 }
 
+// Downloads per day up to yesterday, for the history chart. [known] holds the
+// days the website already has: only new days and the last week, whose reports
+// may have come late, are asked again. Apple keeps daily reports for a year,
+// so older days live on in the website's own file.
+export async function countDays(report, today, known = {}) {
+  const before = (n) => new Date(Date.parse(today) - n * 864e5).toISOString().slice(0, 10);
+  const days = { ...known };
+  for (let n = 360; n >= 1; n--) {
+    const day = before(n);
+    if (day < `${FIRST_MONTH}-01` || (n > 7 && day in known)) continue;
+    const text = await report('DAILY', day);
+    days[day] = text === null ? 0 : Object.values(countReport(text)).reduce((a, b) => a + b, 0);
+  }
+  return days;
+}
+
+// The numbers the website shows now. When they can't be read this fails and
+// nothing is published, since publishing without them would lose old days.
+async function readLive() {
+  const response = await fetch(`${LIVE}?${Date.now()}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`the website answered ${response.status}`);
+  return response.json();
+}
+
 function token({ ASC_SALES_KEY, ASC_SALES_KEY_ID, ASC_ISSUER_ID }) {
   const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const now = Math.floor(Date.now() / 1000);
@@ -83,9 +108,10 @@ async function main() {
     console.log('No App Store key: the statistics page leaves the App Store out.');
     return;
   }
+  const live = await readLive();
   try {
     const authorization = `Bearer ${token(env)}`;
-    const report = async (frequency, date) => {
+    const ask = async (frequency, date) => {
       const query = new URLSearchParams({
         'filter[frequency]': frequency,
         'filter[reportDate]': date,
@@ -100,16 +126,22 @@ async function main() {
       if (!response.ok) throw new Error(`Apple answered ${response.status} for ${frequency} ${date}`);
       return gunzipSync(Buffer.from(await response.arrayBuffer())).toString();
     };
+    const answers = new Map();
+    const report = async (frequency, date) => {
+      const key = `${frequency} ${date}`;
+      if (!answers.has(key)) answers.set(key, await ask(frequency, date));
+      return answers.get(key);
+    };
     // Apple's days are Pacific time.
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
     const counts = await countAll(report, today);
-    writeFileSync(file, JSON.stringify(counts) + '\n');
+    const days = await countDays(report, today, live?.days);
+    writeFileSync(file, JSON.stringify({ ...counts, days }) + '\n');
     console.log('App Store downloads:', counts);
   } catch (error) {
     // Keep publishing, with the numbers the site shows now.
     console.log(`::warning::App Store downloads not refreshed: ${error.message}`);
-    const live = await fetch(LIVE).catch(() => null);
-    if (live?.ok) writeFileSync(file, JSON.stringify(await live.json()) + '\n');
+    if (live) writeFileSync(file, JSON.stringify(live) + '\n');
   }
 }
 
