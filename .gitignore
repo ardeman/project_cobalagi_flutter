@@ -74,3 +74,7 @@ website/github.json
 website/github_days.json
 website/app_store.json
 website/google_play.json
+
+# Agent skills linked from a folder on this Mac.
+/.agents/skills/app-store-screenshots
+/.cursor/skills/app-store-screenshots
