@@ -265,7 +265,7 @@ keyPassword=<password>
 
 ## Launch updates
 
-On Android the app asks Google Play for an update at launch and when it returns to the foreground. The splash waits up to two seconds; a later answer (within 30 seconds) shows on the player picker. The notice lets the child keep playing; updating needs the parent gate. Offline devices, missing stores and slow checks play on without a notice. Other platforms skip the check.
+On Android the app asks Google Play for an update at launch and when it returns to the foreground. The splash waits up to two seconds; a later answer (within 30 seconds) shows on the player picker. The notice lets the child keep playing; updating needs the parent gate. A skipped version isn't offered again, but the parent area's "Check for updates" button always asks. Offline devices, missing stores and slow checks play on without a notice. Other platforms skip the check.
 
 To test the real flow, install an older build from a Play test track, then make a higher version code available to that account ([Google's guide](https://developer.android.com/guide/playcore/in-app-updates/test)).
 

@@ -509,6 +509,25 @@ class AppLocalizationsAce extends AppLocalizations {
       'Kalon u keue! Boh blok u keue lam blok mata. Jih cuma jak u keue meunyo jalan di keue soh. Blok kah beu jeuet bak tiep-tiep peta!';
 
   @override
+  String get checkForUpdates => 'Kalon versi baro';
+
+  @override
+  String get updateUpToDate => 'Coba Lagi ka versi paleng baro.';
+
+  @override
+  String get updateCheckFailed =>
+      'Goh lom jeuet takalon versi baro. Peupaseti alat ka meusambong internet dan Coba Lagi dipasang dari Google Play.';
+
+  @override
+  String get updateAvailableParent => 'Versi baro Coba Lagi ka na.';
+
+  @override
+  String get updateLater => 'Eunteuk';
+
+  @override
+  String get updateNow => 'Peubaro';
+
+  @override
   String get updateAvailableTitle => 'Na versi baro';
 
   @override

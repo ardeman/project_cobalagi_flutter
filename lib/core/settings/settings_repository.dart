@@ -12,6 +12,7 @@ class SettingsRepository {
   static const _musicKey = 'music';
   static const _breakKey = 'breakMinutes';
   static const _hintArrowsKey = 'hintArrowsFollowRoad';
+  static const _skippedUpdateKey = 'skippedUpdate';
 
   /// Language code chosen in the parent area, or null to follow the device.
   Future<String?> loadLanguageCode() async =>
@@ -69,4 +70,11 @@ class SettingsRepository {
 
   Future<void> saveHintArrowsFollowRoad(bool on) =>
       _store.record(_hintArrowsKey).put(_db, on);
+
+  /// The build whose update notice was skipped; 0 when none was.
+  Future<int> loadSkippedUpdate() async =>
+      await _store.record(_skippedUpdateKey).get(_db) as int? ?? 0;
+
+  Future<void> saveSkippedUpdate(int build) =>
+      _store.record(_skippedUpdateKey).put(_db, build);
 }

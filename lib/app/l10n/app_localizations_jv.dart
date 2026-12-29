@@ -511,6 +511,25 @@ class AppLocalizationsJv extends AppLocalizations {
       'Delengen ngarep! Selehna blok maju ing njero blok mripat. Blok kuwi mung maju yen dalan ing ngarep kosong. Blokmu kudu kasil ing saben peta!';
 
   @override
+  String get checkForUpdates => 'Cek versi anyar';
+
+  @override
+  String get updateUpToDate => 'Coba Lagi wis versi paling anyar.';
+
+  @override
+  String get updateCheckFailed =>
+      'Durung bisa ngecek versi anyar. Pastekna piranti nyambung internet lan Coba Lagi dipasang saka Google Play.';
+
+  @override
+  String get updateAvailableParent => 'Versi paling anyar Coba Lagi wis ana.';
+
+  @override
+  String get updateLater => 'Mengko';
+
+  @override
+  String get updateNow => 'Anyari';
+
+  @override
   String get updateAvailableTitle => 'Ana nganyari';
 
   @override

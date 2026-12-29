@@ -509,6 +509,25 @@ class AppLocalizationsMin extends AppLocalizations {
       'Caliak ka muko! Latakan blok maju di dalam blok mato. Inyo maju kalau jalan di muko kosong sajo. Blokmu harus barasil di tiok peta!';
 
   @override
+  String get checkForUpdates => 'Cek pambaruan';
+
+  @override
+  String get updateUpToDate => 'Coba Lagi alah versi paliang baru.';
+
+  @override
+  String get updateCheckFailed =>
+      'Alun bisa mancek pambaruan. Pastikan paranti tasambuang ka internet dan Coba Lagi dipasang dari Google Play.';
+
+  @override
+  String get updateAvailableParent => 'Versi tabaru Coba Lagi alah tasadio.';
+
+  @override
+  String get updateLater => 'Beko';
+
+  @override
+  String get updateNow => 'Pabarui';
+
+  @override
   String get updateAvailableTitle => 'Ado pambaruan';
 
   @override

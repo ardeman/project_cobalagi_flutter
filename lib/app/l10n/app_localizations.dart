@@ -1030,6 +1030,42 @@ abstract class AppLocalizations {
   /// **'Look ahead! Put a move inside the eye block. It moves only when the path is clear. Your blocks must work on every map!'**
   String get playGoalConditions;
 
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Coba Lagi is up to date.'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check for updates. Make sure the device is online and Coba Lagi was installed from Google Play.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateAvailableParent.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of Coba Lagi is ready.'**
+  String get updateAvailableParent;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
   /// No description provided for @updateAvailableTitle.
   ///
   /// In en, this message translates to:

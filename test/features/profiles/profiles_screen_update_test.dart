@@ -22,45 +22,54 @@ class _Update implements AppUpdateService {
 }
 
 void main() {
-  testWidgets('an update found after the splash is offered on the picker', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1280, 800);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    final (profiles, updates) = (await tester.runAsync(() async {
-      final db = await newDatabaseFactoryMemory().openDatabase('t.db');
-      final profiles = ProfilesCubit(ProfileRepository(db));
-      await profiles.load();
-      final updates = AppUpdateCubit(_Update());
-      await updates.check();
-      return (profiles, updates);
-    }))!;
-    addTearDown(profiles.close);
-    addTearDown(updates.close);
-    final entitlement = EntitlementCubit(
-      const StaticEntitlementService(Plan.free),
-    );
-    addTearDown(entitlement.close);
-    await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: profiles),
-          BlocProvider.value(value: updates),
-          BlocProvider.value(value: entitlement),
-        ],
-        child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: Locale('en'),
-          home: ProfilesScreen(),
+  for (final back in [false, true]) {
+    testWidgets('an update found after the splash is offered on the picker and '
+        'skipped with ${back ? 'the back button' : 'Continue playing'}', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final (profiles, updates) = (await tester.runAsync(() async {
+        final db = await newDatabaseFactoryMemory().openDatabase('t.db');
+        final profiles = ProfilesCubit(ProfileRepository(db));
+        await profiles.load();
+        final updates = AppUpdateCubit(_Update());
+        await updates.check();
+        return (profiles, updates);
+      }))!;
+      addTearDown(profiles.close);
+      addTearDown(updates.close);
+      final entitlement = EntitlementCubit(
+        const StaticEntitlementService(Plan.free),
+      );
+      addTearDown(entitlement.close);
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: profiles),
+            BlocProvider.value(value: updates),
+            BlocProvider.value(value: entitlement),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale('en'),
+            home: ProfilesScreen(),
+          ),
         ),
-      ),
-    );
-    await tester.pump();
-    expect(find.text('An update is available'), findsOneWidget);
-    await tester.tap(find.text('Continue playing'));
-    await tester.pump();
-    expect(find.text('An update is available'), findsNothing);
-  });
+      );
+      await tester.pump();
+      expect(find.text('An update is available'), findsOneWidget);
+      if (back) {
+        expect(await tester.binding.handlePopRoute(), isTrue);
+        // The cubit's change reaches the screen a frame later.
+        await tester.pump();
+      } else {
+        await tester.tap(find.text('Continue playing'));
+      }
+      await tester.pump();
+      expect(find.text('An update is available'), findsNothing);
+    });
+  }
 }

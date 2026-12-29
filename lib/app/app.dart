@@ -80,7 +80,10 @@ class _CobaLagiAppState extends State<CobaLagiApp> with WidgetsBindingObserver {
   final _playClock = PlayClock()..attach();
 
   /// Asks the store for an update at launch, and again on coming back.
-  late final _updates = AppUpdateCubit(widget.updates)..check();
+  late final _updates = AppUpdateCubit(
+    widget.updates,
+    settings: widget.settings,
+  )..check();
 
   @override
   void initState() {

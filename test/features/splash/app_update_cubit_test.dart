@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:cobalagi/core/settings/settings_repository.dart';
 import 'package:cobalagi/features/splash/cubit/app_update_cubit.dart';
 import 'package:cobalagi/features/splash/data/app_update_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sembast/sembast_memory.dart';
 
 class FakeUpdateService implements AppUpdateService {
   Future<AvailableUpdate?> Function() onCheck = () async => null;
@@ -64,21 +66,54 @@ void main() {
     },
   );
 
-  test('continue playing hides the notice; checking again keeps it', () async {
-    var asked = 0;
+  test('continue playing hides the notice until a newer version', () async {
+    var build = 6;
     final service = FakeUpdateService()
-      ..onCheck = () async {
-        asked++;
-        return const AvailableUpdate(buildNumber: 6);
-      };
+      ..onCheck = () async => AvailableUpdate(buildNumber: build);
     final cubit = AppUpdateCubit(service);
     addTearDown(cubit.close);
     await cubit.check();
     cubit.dismiss();
     expect(cubit.state.offered, isFalse);
-    // Coming back to the app: the known update isn't asked for again.
+    // Coming back to the app: the same version stays away.
     await cubit.check();
-    expect(asked, 1);
+    expect(cubit.state.offered, isFalse);
+    build = 7;
+    await cubit.check();
+    expect(cubit.state.offered, isTrue);
+  });
+
+  test('a skipped version stays skipped after a restart', () async {
+    final db = await newDatabaseFactoryMemory().openDatabase('t.db');
+    final settings = SettingsRepository(db);
+    Future<AppUpdateCubit> launch(int build) async {
+      final service = FakeUpdateService()
+        ..onCheck = () async => AvailableUpdate(buildNumber: build);
+      final cubit = AppUpdateCubit(service, settings: settings);
+      addTearDown(cubit.close);
+      await cubit.check();
+      return cubit;
+    }
+
+    final first = await launch(6);
+    expect(first.state.offered, isTrue);
+    await first.dismiss();
+    expect((await launch(6)).state.offered, isFalse);
+    expect((await launch(7)).state.offered, isTrue);
+  });
+
+  test('skipping while the store opens keeps the notice away', () async {
+    final opening = Completer<bool>();
+    final service = FakeUpdateService()
+      ..onCheck = (() async => const AvailableUpdate(buildNumber: 6))
+      ..onOpen = () => opening.future;
+    final cubit = AppUpdateCubit(service);
+    addTearDown(cubit.close);
+    await cubit.check();
+    final opened = cubit.openUpdate();
+    await cubit.dismiss();
+    opening.complete(false);
+    await opened;
     expect(cubit.state.offered, isFalse);
   });
 

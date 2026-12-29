@@ -117,6 +117,17 @@ void main() {
     expect(updates.opened, 0);
   });
 
+  testWidgets("Android's back button skips the launch update", (tester) async {
+    final updates = AvailableUpdateService();
+    await pumpApp(tester, updates: updates);
+    expect(find.text('An update is available'), findsOneWidget);
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.text('An update is available'), findsNothing);
+    expect(find.text("Who's playing?"), findsOneWidget);
+    expect(updates.opened, 0);
+  });
+
   testWidgets('launch notice can be skipped on a small portrait phone', (
     tester,
   ) async {

@@ -512,6 +512,25 @@ class AppLocalizationsSu extends AppLocalizations {
       'Tempo ka hareup! Teundeun blok maju di jero blok panon. Eta ngan maju lamun jalan di hareup kosong. Blok maneh kudu hasil di unggal peta!';
 
   @override
+  String get checkForUpdates => 'Cek pembaruan';
+
+  @override
+  String get updateUpToDate => 'Coba Lagi geus versi panganyarna.';
+
+  @override
+  String get updateCheckFailed =>
+      'Can bisa mariksa pembaruan. Pastikeun alatna nyambung ka internet jeung Coba Lagi dipasang tina Google Play.';
+
+  @override
+  String get updateAvailableParent => 'Versi panganyarna Coba Lagi geus aya.';
+
+  @override
+  String get updateLater => 'Engke';
+
+  @override
+  String get updateNow => 'Apdet';
+
+  @override
   String get updateAvailableTitle => 'Aya pembaruan';
 
   @override

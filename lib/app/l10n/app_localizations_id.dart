@@ -509,6 +509,25 @@ class AppLocalizationsId extends AppLocalizations {
       'Lihat ke depan! Taruh balok maju di dalam balok mata. Ia maju hanya jika jalan di depan kosong. Blokmu harus berhasil di setiap peta!';
 
   @override
+  String get checkForUpdates => 'Cek pembaruan';
+
+  @override
+  String get updateUpToDate => 'Coba Lagi sudah versi terbaru.';
+
+  @override
+  String get updateCheckFailed =>
+      'Belum bisa mengecek pembaruan. Pastikan perangkat tersambung ke internet dan Coba Lagi dipasang dari Google Play.';
+
+  @override
+  String get updateAvailableParent => 'Versi terbaru Coba Lagi sudah tersedia.';
+
+  @override
+  String get updateLater => 'Nanti';
+
+  @override
+  String get updateNow => 'Perbarui';
+
+  @override
   String get updateAvailableTitle => 'Pembaruan tersedia';
 
   @override

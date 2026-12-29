@@ -20,6 +20,7 @@ import '../../learning/data/progress_repository.dart';
 import '../../profiles/cubit/profiles_cubit.dart';
 import '../../profiles/data/profile.dart';
 import '../../profiles/view/profile_avatar.dart';
+import 'check_updates_button.dart';
 import 'donation_sheet.dart';
 import 'language_picker.dart';
 import 'placement_dialog.dart';
@@ -184,6 +185,7 @@ class ParentScreen extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 32),
+              const CheckUpdatesButton(),
               const AppVersionText(),
             ],
           ),

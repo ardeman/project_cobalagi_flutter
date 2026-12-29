@@ -522,6 +522,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Look ahead! Put a move inside the eye block. It moves only when the path is clear. Your blocks must work on every map!';
 
   @override
+  String get checkForUpdates => 'Check for updates';
+
+  @override
+  String get updateUpToDate => 'Coba Lagi is up to date.';
+
+  @override
+  String get updateCheckFailed =>
+      'Could not check for updates. Make sure the device is online and Coba Lagi was installed from Google Play.';
+
+  @override
+  String get updateAvailableParent => 'A newer version of Coba Lagi is ready.';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
   String get updateAvailableTitle => 'An update is available';
 
   @override
